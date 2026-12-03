@@ -178,6 +178,15 @@ textarea{min-height:60px;resize:vertical}
 .th{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;font-weight:600;line-height:1.15;color:var(--mut);font-variant-numeric:tabular-nums}
 .th .x{color:var(--warn)}
 .legend .th{display:inline-flex;flex-direction:row;vertical-align:middle}
+.tk{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:1px;font-size:13px;line-height:1.1;max-width:60px}
+fieldset.tasks{border:1px solid var(--line);border-radius:12px;padding:8px 12px 12px;margin:0;display:grid;gap:8px}
+fieldset.tasks legend{font-weight:600;padding:0 6px}
+.ti{width:22px;text-align:center;font-size:18px}
+.tlist{display:grid;gap:8px}.trow{display:flex;align-items:center;gap:8px}.trow .ck{flex:1}
+.tdel{min-height:34px;padding:0 12px;color:var(--mut)}
+#e-addd summary{cursor:pointer;color:var(--mut);padding:4px 0}
+.addt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;margin-top:6px}
+.addt select{font-size:20px;padding:4px 6px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .task .ic3{font-size:17px;width:20px;text-align:center}
 .sub.bad,.bad,.task .v.red{color:var(--warn)}
@@ -204,6 +213,7 @@ textarea{min-height:60px;resize:vertical}
  .sec{margin-bottom:8px}
  .tabs button{font-size:15px;padding:8px 10px}
  .th{font-size:10.5px}
+ .tk{font-size:11px;max-width:34px}
 }
 @supports not (color:light-dark(#000,#fff)){
 :root{color-scheme:light;--bg:#ffffff;--ink:#1f1714;--mut:#6d5f57;--soil:#3a2620;--soil2:#4b332b;--pink:#ff8fa8;--sand:#f7f1eb;--line:#e7ddd4;--warn:#d6333a;--hatch:#b9aca4}
@@ -257,6 +267,7 @@ textarea{min-height:60px;resize:vertical}
     <span class="fm"><svg><use href="#bowl"/></svg>Food (to do)</span>
     <span class="fm ok"><svg><use href="#bowl"/></svg>Food changed</span>
     <span><i style="background:var(--warn);width:10px;height:10px;border-radius:50%"></i>Issue noted</span>
+    <span>🧽 🚽 … Tasks ticked in the day's form</span>
     <span><span class="th">28.5°<span>&nbsp;52%</span></span>&nbsp;Room temperature, humidity (red = outside 28–31 °C or 40–60 %)</span>
     <span><i style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--warn) 30%,var(--bg)) 0 4px,var(--bg) 4px 8px);border:1px solid var(--warn)"></i>Needs someone</span>
    </div></details>
@@ -310,9 +321,15 @@ textarea{min-height:60px;resize:vertical}
   <label for="e-duty">On duty (initials, separated by commas)<input id="e-duty" autocomplete="off"></label>
   <label for="e-train">Training / sign-off<input id="e-train" autocomplete="off" placeholder="e.g. ZG1, CC signoff"></label>
   <div id="e-menu" class="facts"></div>
-  <label class="ck" for="e-food"><input type="checkbox" id="e-food">Food changed this day</label>
-  <div class="two"><label for="e-temp">Room temperature (°C)<input id="e-temp" inputmode="decimal" autocomplete="off" placeholder="28–31"></label><label for="e-hum">Humidity (%)<input id="e-hum" inputmode="decimal" autocomplete="off" placeholder="40–60"></label></div>
-  <p class="sub" id="e-climate" style="margin:-4px 0 0"></p>
+  <fieldset class="tasks"><legend>Done this day</legend>
+   <label class="ck" for="e-food"><input type="checkbox" id="e-food"><span class="ti" aria-hidden="true">🍲</span>Food changed</label>
+   <div id="e-tasks" class="tlist"></div>
+   <details id="e-addd"><summary>＋ Add a task</summary>
+    <div class="addt"><select id="e-icon" aria-label="Icon"></select><input id="e-tname" autocomplete="off" placeholder="Task name, e.g. Weighing" aria-label="Task name"><button type="button" id="e-tadd">Add</button></div>
+   </details>
+   <div class="two"><label for="e-temp">🌡 Temperature (°C)<input id="e-temp" inputmode="decimal" autocomplete="off" placeholder="28–31"></label><label for="e-hum">💨 Humidity (%)<input id="e-hum" inputmode="decimal" autocomplete="off" placeholder="40–60"></label></div>
+   <p class="sub" id="e-climate" style="margin:0"></p>
+  </fieldset>
   <label for="e-wash">Cage wash<input id="e-wash" list="washes" autocomplete="off"></label>
   <datalist id="washes"><option value="Colony 1-toilet"><option value="Colony 1-whole colony"><option value="Colony 2-toilet"><option value="Colony 2-whole colony"><option value="Colony 3-toilet"><option value="Colony 3-whole colony"></datalist>
   <label for="e-iss">Issues seen (animals, food, equipment)<textarea id="e-iss"></textarea></label>
@@ -356,6 +373,13 @@ const bowl='<svg><use href="#bowl"/></svg>';
 const D7=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const DEFMENU={Mon:['ProNutro Mix','Sweet potato','Apple','Celery'],Tue:['White potato','Carrot','Lettuce'],Wed:['ProNutro Mix','Sweet potato','Cucumber','Celery'],Thu:['White potato','Apple','Lettuce'],Fri:['ProNutro Mix','Sweet potato','Squash','Carrot'],Sat:['Corn (include cob)','Carrot','Grapes'],Sun:['Sweet potato','Pears or Squash','Banana, no peel']};
 let menu={...DEFMENU},medit=false;
+// Day tasks shown as icons in the calendar corner. The list is shared (settings/tasks); people can add their own.
+const DEFTASKS=[{id:'whole',label:'Whole cage cleaned',icon:'🧽'},{id:'toilet',label:'Toilet cage cleaned',icon:'🚽'}];
+const ICONS=['🧽','🚽','🧹','🪣','💊','💉','⚖️','🩺','🐀','🧪','📦','🔧','✂️','🧤','📝','⭐','❗','✅'];
+let tasks=DEFTASKS.map(t=>({...t}));
+const tasksOf=d=>Array.isArray(d.tasks)?d.tasks.map(String):[];
+const taskIcons=d=>tasksOf(d).map(id=>tasks.find(t=>t.id===id)).filter(Boolean).map(t=>`<span title="${esc(t.label)}">${esc(t.icon)}</span>`).join('');
+const isDef=id=>DEFTASKS.some(t=>t.id===id);
 const FC=[['pronutro','#9c6b4a'],['sweet','#e8590c'],['white potato','#c9b37e'],['potato','#c9b37e'],['apple','#e03131'],['celery','#74b816'],['carrot','#f76707'],['lettuce','#94d82d'],['cucumber','#2b8a3e'],['squash','#f2b705'],['corn','#fcc419'],['grape','#7048e8'],['pear','#a9c23f'],['banana','#ffd43b']];
 const fcol=f=>{const l=String(f).toLowerCase();for(const[k,c]of FC)if(l.includes(k))return c;return'#868e96'};
 const wdOf=k=>D7[(dOf(k).getDay()+6)%7];
@@ -393,7 +417,7 @@ function renderCal(){
   const d=days[k]||{},duty=dutyOf(k),aw=awayOn(k),conf=duty.some(p=>aw.includes(p));
   const cls=[dd.getMonth()!==m?'out':'',k<t?'past':'',k===t?'today':'',!duty.length&&k>=t&&dd.getMonth()===m?'open':'',conf?'conf':''].join(' ');
   h+=`<button class="cell ${cls}" data-day="${k}" aria-label="${nice(k)}: ${esc(duty.join(', ')||'nobody')}">
-   <span class="top"><span class="dn">${dd.getDate()}</span>${d.issues?'<span class="isd" title="Issue noted"></span>':''}<span class="mk">${d.wash?`<span class="wm" title="${esc(d.wash)}">${drop}<span>${esc(washShort(d.wash))}</span></span>`:''}<span class="fm${d.food?' ok':''}" title="${d.food?'Food changed':'Food to change'}: ${esc(menuOf(k).join(', '))}">${bowl}<span>Food</span></span>${climate(d)}</span></span>
+   <span class="top"><span class="dn">${dd.getDate()}</span>${d.issues?'<span class="isd" title="Issue noted"></span>':''}<span class="mk">${d.wash?`<span class="wm" title="${esc(d.wash)}">${drop}<span>${esc(washShort(d.wash))}</span></span>`:''}<span class="fm${d.food?' ok':''}" title="${d.food?'Food changed':'Food to change'}: ${esc(menuOf(k).join(', '))}">${bowl}<span>Food</span></span>${taskIcons(d)?`<span class="tk">${taskIcons(d)}</span>`:''}${climate(d)}</span></span>
    ${d.train?`<span class="tg">+ ${esc(d.train)}</span>`:''}
    <span class="ppl cp">${duty.length?duty.map(p=>chip(p,aw.includes(p)?'':'')).join(''):(k>=t&&dd.getMonth()===m?'<span class="need">Needs someone</span>':'')}</span></button>`;
  }
@@ -466,13 +490,27 @@ function openDay(k){
  $('#e-h').textContent=nice(k);
  $('#e-info').innerHTML=(duty.length?duty.map(p=>chip(p)).join(''):'<span class="need">Needs someone</span>')+(aw.length?aw.map(p=>`<span class="ac">${esc(p)}</span>`).join('')+'<span class="sub">away</span>':'');
  $('#e-menu').innerHTML=menuOf(k).map(f=>fp(f,dcol(k))).join('');
- $('#e-duty').value=duty.join(', ');$('#e-train').value=d.train||'';$('#e-wash').value=d.wash||'';$('#e-food').checked=!!d.food;$('#e-temp').value=d.temp||'';$('#e-hum').value=d.hum||'';chkClimate();$('#e-iss').value=d.issues||'';$('#e-note').value=d.note||'';
+ $('#e-duty').value=duty.join(', ');$('#e-train').value=d.train||'';$('#e-wash').value=d.wash||'';$('#e-food').checked=!!d.food;renderTasks(tasksOf(d));$('#e-addd').open=false;$('#e-tname').value='';$('#e-temp').value=d.temp||'';$('#e-hum').value=d.hum||'';chkClimate();$('#e-iss').value=d.issues||'';$('#e-note').value=d.note||'';
  ['#e-duty','#e-train','#e-food','#e-temp','#e-hum','#e-wash','#e-iss','#e-note'].forEach(s=>$(s).disabled=!canWrite);$('#e-save').hidden=!canWrite;
  $('#e-take').hidden=!(canWrite&&me&&k>=tk()&&!duty.includes(me)&&!aw.includes(me));
+ $('#e-addd').hidden=!canWrite;
  const g=$('#dlg');if(g.showModal)g.showModal();else g.setAttribute('open','');
  if(focusClimate){focusClimate=false;setTimeout(()=>$('#e-temp').focus(),50)}
 }
 let focusClimate=false;
+function loadTasks(s){if(s.exists){const v=s.data()||{};if(Array.isArray(v.list))tasks=v.list.filter(t=>t&&t.id&&t.label).map(t=>({id:String(t.id),label:String(t.label),icon:String(t.icon||'✅')}))}render()}
+function renderTasks(on){
+ $('#e-tasks').innerHTML=tasks.map(t=>`<div class="trow"><label class="ck"><input type="checkbox" data-task="${esc(t.id)}"${on.includes(t.id)?' checked':''}${canWrite?'':' disabled'}><span class="ti" aria-hidden="true">${esc(t.icon)}</span>${esc(t.label)}</label>${!isDef(t.id)&&canWrite?`<button type="button" class="tdel" data-tdel="${esc(t.id)}" aria-label="Remove ${esc(t.label)} from the list">×</button>`:''}</div>`).join('');
+ if(!$('#e-icon').options.length)$('#e-icon').innerHTML=ICONS.map(i=>`<option>${i}</option>`).join('');
+}
+const ticked=()=>[...document.querySelectorAll('#e-tasks [data-task]:checked')].map(x=>x.dataset.task);
+async function saveTasks(){try{await db.doc('settings/tasks').set({list:tasks});st('')}catch(x){st('Could not save the task list.')}}
+$('#e-tadd').addEventListener('click',()=>{const label=$('#e-tname').value.trim();if(!label){$('#e-tname').focus();return}
+ const on=ticked(),id='t'+Date.now().toString(36);tasks=[...tasks,{id,label,icon:$('#e-icon').value||'✅'}];
+ renderTasks([...on,id]);$('#e-tname').value='';$('#e-addd').open=false;saveTasks()});
+$('#e-tasks').addEventListener('click',e=>{const b=e.target.closest('[data-tdel]');if(!b)return;e.preventDefault();
+ const t=tasks.find(x=>x.id===b.dataset.tdel);if(!t||!confirm(`Remove "${t.label}" from the task list? Days already ticked keep their record.`))return;
+ const on=ticked();tasks=tasks.filter(x=>x.id!==t.id);renderTasks(on);saveTasks()});
 function chkClimate(){const t=$('#e-temp').value,h=$('#e-hum').value,m=[];
  if(outT(t))m.push(`Temperature is outside ${TR[0]}–${TR[1]} °C.`);if(outH(h))m.push(`Humidity is outside ${HR[0]}–${HR[1]} %.`);
  $('#e-climate').textContent=m.join(' ');$('#e-climate').className='sub'+(m.length?' bad':'')}
@@ -484,8 +522,8 @@ $('#ef').addEventListener('submit',e=>{
  e.preventDefault();const k=editing,old=days[k]||{};
  const duty=$('#e-duty').value.split(/[,+/]/).map(s=>s.trim()).filter(Boolean).map(s=>s.length<=3?s.toUpperCase():s);
  const o=dutyOf(k).join(', '),n=duty.join(', ');
- const d={duty,food:$('#e-food').checked||'',train:$('#e-train').value.trim(),temp:String(num($('#e-temp').value)??''),hum:String(num($('#e-hum').value)??''),wash:$('#e-wash').value.trim(),issues:$('#e-iss').value.trim(),note:$('#e-note').value.trim(),was:o&&o!==n?'was '+o:(old.was||'')};
- Object.keys(d).forEach(x=>{if(d[x]==='')delete d[x]});
+ const d={duty,food:$('#e-food').checked||'',train:$('#e-train').value.trim(),tasks:ticked(),temp:String(num($('#e-temp').value)??''),hum:String(num($('#e-hum').value)??''),wash:$('#e-wash').value.trim(),issues:$('#e-iss').value.trim(),note:$('#e-note').value.trim(),was:o&&o!==n?'was '+o:(old.was||'')};
+ Object.keys(d).forEach(x=>{if(d[x]===''||(Array.isArray(d[x])&&x!=='duty'&&!d[x].length))delete d[x]});
  $('#dlg').close();save(k,d);
 });
 document.addEventListener('click',async e=>{
@@ -529,7 +567,7 @@ setInterval(()=>{if(tk()!==lastDay){lastDay=tk();render()}},60000);
 
 // ---------- CSV export / import ----------
 const WDF=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const CSVH=['Date','Weekday','On duty','Training','Cage wash','Food menu','Food changed','Temp (°C)','Humidity (%)','Issues','Note','Swapped','Away'];
+const CSVH=['Date','Weekday','On duty','Training','Cage wash','Food menu','Food changed','Tasks done','Temp (°C)','Humidity (%)','Issues','Note','Swapped','Away'];
 const cq=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\r\n]/.test(v)||v!==v.trim()?'"'+v.replace(/"/g,'""')+'"':v};
 function exportKeys(r){
  const t=tk(),dk=Object.keys(days).sort();let lo=dk[0]||t,hi=dk[dk.length-1]||t;
@@ -541,7 +579,7 @@ function exportKeys(r){
 function buildCSV(r){
  const rows=[CSVH.join(',')];
  for(const k of exportKeys(r)){const d=days[k]||{};
-  rows.push([k,WDF[dOf(k).getDay()],dutyOf(k).join(', '),d.train,d.wash,menuOf(k).join(', '),d.food?'yes':'',d.temp,d.hum,d.issues,d.note,d.was,awayOn(k).join(', ')].map(cq).join(','))}
+  rows.push([k,WDF[dOf(k).getDay()],dutyOf(k).join(', '),d.train,d.wash,menuOf(k).join(', '),d.food?'yes':'',tasksOf(d).map(id=>tasks.find(t=>t.id===id)?.label||id).join(', '),d.temp,d.hum,d.issues,d.note,d.was,awayOn(k).join(', ')].map(cq).join(','))}
  return '﻿'+rows.join('\r\n')+'\r\n';
 }
 function parseCSV(txt){
@@ -568,17 +606,17 @@ function readFile(rows){
  const map={};let hasAway=false,fmt='';
  if(col('date')>=0&&col('on duty')>=0){fmt='Exported roster';hasAway=col('away')>=0;
   for(const r of rows.slice(1)){const k=pDate(r[col('date')]);if(!k)continue;const g=n=>col(n)>=0?unq(r[col(n)]):'';
-   map[k]={duty:splitPeople(g('On duty')),train:g('Training'),wash:g('Cage wash'),food:/^(y|yes|true|1|x|done|✓)/i.test(g('Food changed')),temp:String(num(g('Temp (°C)'))??''),hum:String(num(g('Humidity (%)'))??''),issues:g('Issues'),note:g('Note'),was:g('Swapped'),away:hasAway?splitPeople(g('Away')):[]}}}
+   map[k]={duty:splitPeople(g('On duty')),train:g('Training'),wash:g('Cage wash'),food:/^(y|yes|true|1|x|done|✓)/i.test(g('Food changed')),tasks:col('tasks done')>=0?g('Tasks done').split(/\s*[,;]\s*/).filter(Boolean).map(l=>tasks.find(t=>t.label.toLowerCase()===l.toLowerCase())?.id).filter(Boolean):tasksOf(days[k]||{}),temp:String(num(g('Temp (°C)'))??''),hum:String(num(g('Humidity (%)'))??''),issues:g('Issues'),note:g('Note'),was:g('Swapped'),away:hasAway?splitPeople(g('Away')):[]}}}
  else if(col('person')>=0){fmt='Old roster sheet';hasAway=true;const di=col('date'),pi=col('person'),wi=col('cage wash schedule'),ii=col('issues?');
   for(const r of rows.slice(1)){const k=pDate(r[di]);if(!k)continue;const o=oldPerson(r[pi]),w=unq(r[wi]),is=unq(r[ii]);
    const aw=[];r.forEach((c,i)=>{if(h[i]&&h[i].startsWith('note here')){const m=/^\s*(\w+)\s*-\s*not available/i.exec(c||'');if(m)aw.push(m[1].toUpperCase())}});
-   map[k]={duty:o.duty,train:o.train,wash:/^colony/i.test(w)?w:'',note:/^colony/i.test(w)?'':w,issues:/^was /i.test(is)?'':is,was:/^was /i.test(is)?is:(days[k]?.was||''),food:!!days[k]?.food,temp:days[k]?.temp||'',hum:days[k]?.hum||'',away:aw}}}
+   map[k]={duty:o.duty,train:o.train,wash:/^colony/i.test(w)?w:'',note:/^colony/i.test(w)?'':w,issues:/^was /i.test(is)?'':is,was:/^was /i.test(is)?is:(days[k]?.was||''),food:!!days[k]?.food,tasks:tasksOf(days[k]||{}),temp:days[k]?.temp||'',hum:days[k]?.hum||'',away:aw}}}
  else return null;
  return{map,hasAway,fmt};
 }
-const FIELDS=['train','wash','issues','note','was','temp','hum'];
+const FIELDS=['train','wash','issues','note','was','temp','hum','tasks'];
 const sig=d=>JSON.stringify([(Array.isArray(d.duty)?d.duty.map(String):[]).join(','),!!d.food,...FIELDS.map(f=>String(d[f]||''))]);
-const emptyDay=d=>!(d.duty.length||d.food||FIELDS.some(f=>d[f]));
+const emptyDay=d=>!(d.duty.length||d.food||FIELDS.some(f=>Array.isArray(d[f])?d[f].length:d[f]));
 function rangesOf(ks){ks=[...new Set(ks)].sort();const r=[];for(const k of ks){const l=r[r.length-1];if(l&&add(l.to,1)===k)l.to=k;else r.push({from:k,to:k})}return r}
 function planImport(f){
  const ch=[];for(const k of Object.keys(f.map).sort()){const n=f.map[k],o=days[k];
@@ -616,7 +654,7 @@ async function applyPlan(){
  if(!plan||!db)return;const{ch,aw}=plan;plan=null;const el=$('#i-prev');const total=ch.length+aw.reduce((s,a)=>s+a.del.length+a.add.length,0);let n=0,fail=0;
  const tick=()=>{el.innerHTML=`<p class="sub">Saving ${n} of ${total}…</p>`};tick();
  const run=async f=>{try{await f()}catch(x){fail++;if(x?.code==='invalid_argument'){canWrite=false}}n++;tick();await new Promise(r=>setTimeout(r,60))};
- for(const c of ch){const d={...c.nd};Object.keys(d).forEach(x=>{if(d[x]===''||d[x]===false)delete d[x]});
+ for(const c of ch){const d={...c.nd};Object.keys(d).forEach(x=>{if(d[x]===''||d[x]===false||(Array.isArray(d[x])&&x!=='duty'&&!d[x].length))delete d[x]});
   await run(()=>c.type==='cleared'?db.doc('days/'+c.k).delete():db.doc('days/'+c.k).set({...d,date:c.k,updated:Date.now()}))}
  for(const a of aw){for(const id of a.del)await run(()=>db.collection('away').doc(id).delete());
   for(const r of a.add)await run(()=>db.collection('away').add({who:a.who,from:r.from,to:r.to,why:r.why,at:Date.now()}))}
@@ -627,15 +665,21 @@ render();
 try{showTab(localStorage.getItem('nmr_tab')||'mine')}catch(e){showTab('mine')}
 try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
 (()=>{
- const API="https://script.google.com/macros/s/AKfycbw0T1Pi7vndB20Q26Se21v4T0DWrI1vVYTi2EJEvjmYHpVuMO2ovEYB3y5G7Tx2MPum/exec";const call=async(fn,...a)=>{const r=fn==='getAll'?await fetch(API+'?api=all&t='+Date.now(),{cache:'no-store'}):await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,path:a[0],obj:a[1]??null})});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error);return j.result};
+ const API="https://script.google.com/macros/s/AKfycbw0T1Pi7vndB20Q26Se21v4T0DWrI1vVYTi2EJEvjmYHpVuMO2ovEYB3y5G7Tx2MPum/exec";const KEY=()=>{try{return localStorage.getItem('nmr_key')||''}catch(e){return''}};const call=async(fn,...a)=>{const r=fn==='getAll'?await fetch(API+'?api=all&key='+encodeURIComponent(KEY())+'&t='+Date.now(),{cache:'no-store'}):await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,path:a[0],obj:a[1]??null,key:KEY()})});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error);return j.result};
+ const KEYMSG=()=>{let k='';try{k=localStorage.getItem('nmr_key')||''}catch(e){}return k?'That password did not work. Ask the lab for the current one.':'Enter the lab password. You only need to do this once on this device.'};
  let store={},loaded=false;const subs=[];
  const notify=()=>{if(loaded)subs.forEach(f=>f())};
  const coll=c=>({docs:Object.keys(store).filter(p=>p.startsWith(c+'/')&&p.split('/').length===2).map(p=>({id:p.slice(c.length+1),data:()=>store[p]})),metadata:{fromCache:false}});
  let busy=0;
+ const askKey=m=>{if(document.getElementById('lk'))return;const d=document.createElement('div');d.id='lk';
+  d.style.cssText='position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px';
+  d.innerHTML='<form style="display:grid;gap:12px;width:100%;max-width:360px"><h2 style="margin:0">NMR care roster</h2><p class="sub" style="margin:0">'+m+'</p><input type="password" id="lkp" autocomplete="current-password" placeholder="Lab password" required><button class="pri">Open the roster</button></form>';
+  document.body.appendChild(d);d.querySelector('form').onsubmit=e=>{e.preventDefault();try{localStorage.setItem('nmr_key',d.querySelector('#lkp').value.trim())}catch(x){}d.remove();refresh()};setTimeout(()=>d.querySelector('#lkp').focus(),50)};
+ const pw=x=>String(x&&x.message||x)==='password';
  const keep=()=>{try{localStorage.setItem('nmr_cache',JSON.stringify(store))}catch(e){}};
- const refresh=async()=>{if(busy)return;try{const s=await call('getAll');if(busy)return;store=s||{};loaded=true;keep();if($('#status').textContent.startsWith("Can't"))st('');notify()}catch(x){st("Can't reach the roster right now. It may be out of date; check your connection.")}};
+ const refresh=async()=>{if(busy)return;try{const s=await call('getAll');if(busy)return;store=s||{};loaded=true;keep();if($('#status').textContent.startsWith("Can't"))st('');notify()}catch(x){if(pw(x)){try{localStorage.removeItem('nmr_cache')}catch(e){}askKey(KEYMSG())}else st("Can't reach the roster right now. It may be out of date; check your connection.")}};
  const write=async(p,d)=>{busy++;if(d===null)delete store[p];else store[p]=d;notify();
-  try{await call(d===null?'del':'put',p,d)}catch(x){busy--;await refresh();throw x}busy--;keep()};
+  try{await call(d===null?'del':'put',p,d)}catch(x){busy--;if(pw(x)){askKey(KEYMSG());throw x}await refresh();throw x}busy--;keep()};
  const doc=p=>({set:d=>write(p,JSON.parse(JSON.stringify(d))),delete:()=>write(p,null),
   onSnapshot(cb){subs.push(()=>cb({exists:p in store,data:()=>store[p],metadata:{fromCache:false}}))}});
  db={doc,collection:c=>({doc:id=>doc(c+'/'+id),
@@ -645,6 +689,7 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
  if(!loaded)st('Loading the roster…');
  db.collection('days').onSnapshot(s=>{const n={};s.docs.forEach(x=>{const v=x.data();if(v&&/^\d{4}-\d\d-\d\d$/.test(x.id))n[x.id]=v});days=n;render()});
  db.doc('settings/menu').onSnapshot(s=>{if(s.exists){const v=s.data()||{};const m={...DEFMENU};D7.forEach(w=>{if(Array.isArray(v[w]))m[w]=v[w].map(String)});menu=m}else menu={...DEFMENU};if(!medit)render()});
+ db.doc('settings/tasks').onSnapshot(s=>loadTasks(s));
  db.collection('away').onSnapshot(s=>{away=s.docs.map(x=>{const v=x.data()||{};const f=String(v.from||'');return{id:x.id,who:String(v.who||''),from:f,to:String(v.to||f),why:String(v.why||'')}}).filter(a=>a.who&&a.from);render()});
  notify();
  refresh().then(()=>{if($('#status').textContent.startsWith('Loading'))st('')});
