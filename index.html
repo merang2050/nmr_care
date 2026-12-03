@@ -666,15 +666,29 @@ try{showTab(localStorage.getItem('nmr_tab')||'mine')}catch(e){showTab('mine')}
 try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
 (()=>{
  const API="https://script.google.com/macros/s/AKfycbw0T1Pi7vndB20Q26Se21v4T0DWrI1vVYTi2EJEvjmYHpVuMO2ovEYB3y5G7Tx2MPum/exec";const KEY=()=>{try{return localStorage.getItem('nmr_key')||''}catch(e){return''}};const call=async(fn,...a)=>{const r=fn==='getAll'?await fetch(API+'?api=all&key='+encodeURIComponent(KEY())+'&t='+Date.now(),{cache:'no-store'}):await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,path:a[0],obj:a[1]??null,key:KEY()})});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error);return j.result};
- const KEYMSG=()=>{let k='';try{k=localStorage.getItem('nmr_key')||''}catch(e){}return k?'That password did not work. Ask the lab for the current one.':'Enter the lab password. You only need to do this once on this device.'};
+ const KEYMSG=()=>{let k='';try{k=localStorage.getItem('nmr_key')||''}catch(e){}return k?'Your saved login no longer works. Ask the lab for the current username and password.':'Log in with the lab username and password. Your phone or browser can save them, so you only type them once.'};
  let store={},loaded=false;const subs=[];
  const notify=()=>{if(loaded)subs.forEach(f=>f())};
  const coll=c=>({docs:Object.keys(store).filter(p=>p.startsWith(c+'/')&&p.split('/').length===2).map(p=>({id:p.slice(c.length+1),data:()=>store[p]})),metadata:{fromCache:false}});
  let busy=0;
  const askKey=m=>{if(document.getElementById('lk'))return;const d=document.createElement('div');d.id='lk';
-  d.style.cssText='position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px';
-  d.innerHTML='<form style="display:grid;gap:12px;width:100%;max-width:360px"><h2 style="margin:0">NMR care roster</h2><p class="sub" style="margin:0">'+m+'</p><input type="password" id="lkp" autocomplete="current-password" placeholder="Lab password" required><button class="pri">Open the roster</button></form>';
-  document.body.appendChild(d);d.querySelector('form').onsubmit=e=>{e.preventDefault();try{localStorage.setItem('nmr_key',d.querySelector('#lkp').value.trim())}catch(x){}d.remove();refresh()};setTimeout(()=>d.querySelector('#lkp').focus(),50)};
+  d.style.cssText='position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto';
+  d.innerHTML='<form method="post" action="#" style="display:grid;gap:12px;width:100%;max-width:360px"><h2 style="margin:0">NMR care roster</h2><p class="sub" id="lkm" style="margin:0">'+m+'</p>'
+   +'<label for="lku">Username<input id="lku" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>'
+   +'<label for="lkp">Password<input type="password" id="lkp" name="password" autocomplete="current-password" required></label>'
+   +'<button class="pri" type="submit">Log in</button></form>';
+  document.body.appendChild(d);
+  const f=d.querySelector('form'),u=d.querySelector('#lku'),p=d.querySelector('#lkp'),msg=d.querySelector('#lkm'),b=f.querySelector('button');
+  try{u.value=localStorage.getItem('nmr_user')||''}catch(e){}
+  f.onsubmit=async e=>{e.preventDefault();const user=u.value.trim(),pass=p.value;
+   try{localStorage.setItem('nmr_key',user+'\n'+pass);localStorage.setItem('nmr_user',user)}catch(x){}
+   b.disabled=true;msg.style.color='';msg.textContent='Checking…';
+   try{const s=await call('getAll');store=s||{};loaded=true;keep();
+    // Chrome/Android: offer to save the login. Safari/iPhone offers by itself when the form goes away.
+    if(window.PasswordCredential&&navigator.credentials){try{await navigator.credentials.store(new PasswordCredential({id:user,password:pass,name:'NMR care roster'}))}catch(x){}}
+    d.remove();st('');notify()}
+   catch(x){b.disabled=false;msg.style.color='var(--warn)';msg.textContent=pw(x)?'That username or password did not work. Ask the lab for the current ones.':"Can't reach the roster right now. Check your connection and try again."}};
+  setTimeout(()=>(u.value?p:u).focus(),50)};
  const pw=x=>String(x&&x.message||x)==='password';
  const keep=()=>{try{localStorage.setItem('nmr_cache',JSON.stringify(store))}catch(e){}};
  const refresh=async()=>{if(busy)return;try{const s=await call('getAll');if(busy)return;store=s||{};loaded=true;keep();if($('#status').textContent.startsWith("Can't"))st('');notify()}catch(x){if(pw(x)){try{localStorage.removeItem('nmr_cache')}catch(e){}askKey(KEYMSG())}else st("Can't reach the roster right now. It may be out of date; check your connection.")}};
