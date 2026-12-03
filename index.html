@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -22,13 +22,13 @@ body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-se
 h1,h2,h3,.big,.dn{font-family:Rubik,Inter,sans-serif}
 .band{padding-block:clamp(20px,3vw,40px);padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
 .wrap{max-width:1240px;margin:0 auto}
-header{background:var(--soil);color:#f7ece6}
+header{background:#f7f1eb;color:var(--ink);border-bottom:1px solid var(--line)}
 .hd{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}
 h1{margin:0;font-size:clamp(28px,4vw,40px);line-height:1.05;letter-spacing:-.02em}
 h2{margin:0;font-size:clamp(24px,3vw,30px);letter-spacing:-.01em;line-height:1.1}
 select,input,textarea,button{font:inherit;font-size:16px}
 select,input,textarea{border:1px solid var(--line);border-radius:8px;padding:9px 10px;background:var(--bg);color:var(--ink);min-height:44px}
-header select{background:var(--soil2);color:#fff;border-color:#6b5048}
+header select{background:#fff;color:var(--ink);border-color:var(--line)}
 button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .pri{background:var(--pink);border-color:var(--pink);color:#2a1014;font-weight:600}
@@ -39,7 +39,7 @@ button{min-height:44px;border-radius:8px;border:1px solid var(--line);background
 .bc{font-family:Rubik,sans-serif;font-weight:700;font-size:clamp(28px,3.4vw,40px);line-height:1;padding:8px 14px;border-radius:10px;background:var(--c);color:#fff;box-shadow:0 0 0 2px rgb(255 255 255/.25)}
 .big.none{font-family:Rubik,sans-serif;font-weight:700;color:#ffb4b4;font-size:24px}
 .sm{margin:0;font-size:15px;color:#efe2dc}
-.pn{background:light-dark(#e9e7e5,#3d3a38);--pt:light-dark(#2b2421,#f1ece8);--pm:light-dark(#5e544f,#c9c0ba)}
+.pn{background:#fff;box-shadow:0 0 0 1px var(--line),0 1px 3px rgb(0 0 0/.05);--pt:light-dark(#2b2421,#f1ece8);--pm:light-dark(#5e544f,#c9c0ba)}
 .pn .lab{color:var(--pm)}
 .pn .sm,.pn .hn,.pn .task{color:var(--pt)}
 .pn .task{border-top-color:light-dark(rgb(0 0 0/.1),rgb(255 255 255/.12))}
@@ -175,9 +175,39 @@ textarea{min-height:60px;resize:vertical}
 .foot{color:var(--mut);font-size:14px;margin:0}
 @media(max-width:720px){.cell{min-height:92px;padding:4px}.top{gap:3px}.today .dn{padding:0 5px}.isd{width:8px;height:8px;margin-top:5px}.wm span,.fm span,.tg,.awy{display:none}.chip{font-size:13px;padding:1px 4px}.wh{padding:4px;text-align:center}}
 @media(prefers-reduced-motion:no-preference){.cell.today{transition:box-shadow .3s}}
+.th{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;font-weight:600;line-height:1.15;color:var(--mut);font-variant-numeric:tabular-nums}
+.th .x{color:var(--warn)}
+.legend .th{display:inline-flex;flex-direction:row;vertical-align:middle}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.task .ic3{font-size:17px;width:20px;text-align:center}
+.sub.bad,.bad,.task .v.red{color:var(--warn)}
+/* Section nav: one section at a time, so the page stays short. Phone: fixed bar at the bottom, like an app. */
+.views{display:flex;gap:8px;position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0;margin-bottom:8px}
+.views button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Rubik,Inter,sans-serif;font-weight:600;font-size:17px;background:var(--sand);border-color:var(--line);color:var(--mut)}
+.views button[aria-current]{background:var(--soil);border-color:var(--soil);color:#fff}
+.view[hidden]{display:none}
+.lgd{margin-top:10px}.lgd summary{cursor:pointer;color:var(--mut);font-size:15px;padding:6px 0}
+@media(max-width:720px){
+ body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
+ .views{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -2px 12px rgb(0 0 0/.08)}
+ .views button{flex-direction:column;gap:0;font-size:12.5px;line-height:1.2;padding:6px 2px;min-height:56px;border:0;background:none}
+ .views button span{font-size:20px}
+ .views button[aria-current]{background:var(--sand);color:var(--ink);border:0}
+ header.band{padding-block:14px 16px}
+ main.band{padding-block:6px 20px}
+ h1{font-size:24px}
+ .now{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
+ .now .pn:nth-child(2){grid-column:1/-1;order:-1}
+ .now .pn.duty{order:-2;grid-column:1/-1}
+ .pn{padding:10px 12px;border-radius:12px;gap:4px}
+ .bc{font-size:26px;padding:6px 12px}
+ .sec{margin-bottom:8px}
+ .tabs button{font-size:15px;padding:8px 10px}
+ .th{font-size:10.5px}
+}
 @supports not (color:light-dark(#000,#fff)){
 :root{color-scheme:light;--bg:#ffffff;--ink:#1f1714;--mut:#6d5f57;--soil:#3a2620;--soil2:#4b332b;--pink:#ff8fa8;--sand:#f7f1eb;--line:#e7ddd4;--warn:#d6333a;--hatch:#b9aca4}
-.pn{background:#e9e7e5;--pt:#2b2421;--pm:#5e544f}
+.pn{background:#fff;--pt:#2b2421;--pm:#5e544f}
 .pn .task{border-top-color:rgb(0 0 0/.1)}
 .pn .task .ic1{fill:#0b6aa8}
 .pn .hn.iss{background:#ffe3e3;color:#8a1c1c}
@@ -194,7 +224,7 @@ textarea{min-height:60px;resize:vertical}
  <div class="wrap">
   <div class="hd">
    <h1>NMR care roster</h1>
-   <label for="me" style="display:flex;gap:8px;align-items:center;color:#efe2dc;font-size:15px">I am <select id="me"></select></label>
+   <label for="me" style="display:flex;gap:8px;align-items:center;color:var(--mut);font-size:15px">I am <select id="me"></select></label>
   </div>
   <div class="now">
    <div class="pn duty"><p class="lab" id="tlab">On duty today</p><div class="big" id="tnames">Loading…</div><p class="sm" id="ttrain"></p></div>
@@ -205,43 +235,52 @@ textarea{min-height:60px;resize:vertical}
  </div>
 </header>
 <main class="band">
- <div class="wrap" style="display:grid;gap:clamp(28px,4vw,48px)">
-  <section>
-   <p id="status" role="status"></p>
+ <div class="wrap">
+  <nav class="views" aria-label="Sections">
+   <button data-view="cal" aria-current="page"><span aria-hidden="true">📅</span>Calendar</button>
+   <button data-view="food"><span aria-hidden="true">🥕</span>Food menu</button>
+   <button data-view="free"><span aria-hidden="true">🙋</span>Who's free</button>
+   <button data-view="more"><span aria-hidden="true">☰</span>More</button>
+  </nav>
+  <p id="status" role="status"></p>
+  <section class="view" id="v-cal">
    <div class="sec">
     <h2 id="mtitle">Month</h2>
     <label for="hl" style="display:flex;gap:6px;align-items:center">Highlight <select id="hl"><option value="">Everyone</option><option value="me">Only me</option></select></label>
     <div class="nav"><button id="prev" aria-label="Previous month">‹</button><button id="tod">Today</button><button id="next" aria-label="Next month">›</button></div>
    </div>
    <div class="cal" id="cal"></div>
-   <div class="legend">
+   <details class="lgd"><summary>What the symbols mean</summary><div class="legend">
     <span><i style="background:#1864ab"></i>Colour = person on duty</span>
     <span><i style="box-shadow:inset 0 0 0 2px var(--warn)"></i>Person on duty is marked away</span>
     <span><svg width="14" height="14" style="fill:#1c7ed6;vertical-align:-2px;margin-right:4px"><use href="#drop"/></svg>Cage wash</span>
     <span class="fm"><svg><use href="#bowl"/></svg>Food (to do)</span>
     <span class="fm ok"><svg><use href="#bowl"/></svg>Food changed</span>
     <span><i style="background:var(--warn);width:10px;height:10px;border-radius:50%"></i>Issue noted</span>
+    <span><span class="th">28.5°<span>&nbsp;52%</span></span>&nbsp;Room temperature, humidity (red = outside 28–31 °C or 40–60 %)</span>
     <span><i style="background:repeating-linear-gradient(135deg,color-mix(in srgb,var(--warn) 30%,var(--bg)) 0 4px,var(--bg) 4px 8px);border:1px solid var(--warn)"></i>Needs someone</span>
-   </div>
+   </div></details>
   </section>
-  <section>
+  <section class="view" id="v-food" hidden>
    <div class="sec"><h2>Weekly food menu</h2><span class="sub">From the colony label form. Today is outlined.</span><span id="mbtns" style="display:flex;gap:6px"></span></div>
    <div class="menu" id="menu"></div>
   </section>
-  <section>
+  <section class="view" id="v-free" hidden>
+   <div class="sec"><h2>Who's free</h2></div>
+   <div id="freep">
+    <p class="sub" style="margin:0 0 10px">Tap a start day and an end day in your row to mark yourself away. Tap a grey bar to see or remove it.</p>
+    <div class="tl"><div class="tlg" id="tl"></div></div>
+    <div class="selp" id="selp"></div>
+   </div>
+  </section>
+  <section class="view" id="v-more" hidden>
    <div class="tabs" role="tablist" aria-label="More views">
-    <button role="tab" data-tab="free" aria-selected="true">Who's free</button>
-    <button role="tab" data-tab="mine" aria-selected="false">My next shifts</button>
+    <button role="tab" data-tab="mine" aria-selected="true">My next shifts</button>
     <button role="tab" data-tab="counts" aria-selected="false">Shift counts</button>
     <button role="tab" data-tab="issues" aria-selected="false">Recent issues</button>
     <button role="tab" data-tab="io" aria-selected="false">Import / export</button>
    </div>
-   <div class="tp" id="tp-free" role="tabpanel">
-    <p class="sub" style="margin:0 0 10px">Click a start day and an end day in your row to mark yourself away. Click a grey bar to see or remove it.</p>
-    <div class="tl"><div class="tlg" id="tl"></div></div>
-    <div class="selp" id="selp"></div>
-   </div>
-   <div class="tp card" id="tp-mine" role="tabpanel" hidden><ul id="mine"></ul></div>
+   <div class="tp card" id="tp-mine" role="tabpanel"><ul id="mine"></ul></div>
    <div class="tp card" id="tp-counts" role="tabpanel" hidden><p class="sub" style="margin:0 0 10px">Shifts per person over the next 4 weeks.</p><div id="counts" style="display:grid;gap:8px;max-width:560px"></div></div>
    <div class="tp card" id="tp-issues" role="tabpanel" hidden><ul id="issues"></ul></div>
    <div class="tp card" id="tp-io" role="tabpanel" hidden>
@@ -272,6 +311,8 @@ textarea{min-height:60px;resize:vertical}
   <label for="e-train">Training / sign-off<input id="e-train" autocomplete="off" placeholder="e.g. ZG1, CC signoff"></label>
   <div id="e-menu" class="facts"></div>
   <label class="ck" for="e-food"><input type="checkbox" id="e-food">Food changed this day</label>
+  <div class="two"><label for="e-temp">Room temperature (°C)<input id="e-temp" inputmode="decimal" autocomplete="off" placeholder="28–31"></label><label for="e-hum">Humidity (%)<input id="e-hum" inputmode="decimal" autocomplete="off" placeholder="40–60"></label></div>
+  <p class="sub" id="e-climate" style="margin:-4px 0 0"></p>
   <label for="e-wash">Cage wash<input id="e-wash" list="washes" autocomplete="off"></label>
   <datalist id="washes"><option value="Colony 1-toilet"><option value="Colony 1-whole colony"><option value="Colony 2-toilet"><option value="Colony 2-whole colony"><option value="Colony 3-toilet"><option value="Colony 3-whole colony"></datalist>
   <label for="e-iss">Issues seen (animals, food, equipment)<textarea id="e-iss"></textarea></label>
@@ -295,6 +336,11 @@ const nice=k=>{const d=dOf(k);return WD[d.getDay()]+' '+MO[d.getMonth()]+' '+d.g
 const FIX={AG:'#d9480f',CC:'#1864ab',MG:'#2b8a3e',RX:'#862e9c',TH:'#a61e4d',XT:'#0b7285',ZG:'#6f4518'};
 const PAL=['#364fc7','#5c940d','#c92a2a','#5f3dc4','#087f5b','#495057','#9c36b5'];
 const col=p=>{if(FIX[p])return FIX[p];let h=0;for(const c of String(p))h=(h*31+c.charCodeAt(0))>>>0;return PAL[h%PAL.length]};
+const TR=[28,31],HR=[40,60]; // SOP alarm points: 28-31 °C, 40-60 % humidity
+const num=v=>{const x=parseFloat(String(v??'').replace(',','.'));return isFinite(x)?x:null};
+const outT=v=>{const x=num(v);return x!==null&&(x<TR[0]||x>TR[1])},outH=v=>{const x=num(v);return x!==null&&(x<HR[0]||x>HR[1])};
+const fmtT=v=>num(v)===null?'':num(v)+'°',fmtH=v=>num(v)===null?'':num(v)+'%';
+const climate=d=>(num(d.temp)!==null||num(d.hum)!==null)?`<span class="th" title="Room ${esc(fmtT(d.temp)||'?')}C, humidity ${esc(fmtH(d.hum)||'?')}"><span class="${outT(d.temp)?'x':''}">${esc(fmtT(d.temp))}</span><span class="${outH(d.hum)?'x':''}">${esc(fmtH(d.hum))}</span></span>`:'';
 const washShort=w=>{const m=/colony\s*(\d)\s*-?\s*(.*)/i.exec(w||'');return m?'C'+m[1]+' '+(/whole/i.test(m[2])?'whole':m[2].trim()):String(w||'')};
 let scrolled='',days={},away=[],db=null,canWrite=true,lastDay=tk(),hl='',sel=null,editing='';
 let cur=dOf(tk());cur.setDate(1);
@@ -326,8 +372,10 @@ function renderTop(){
  n.innerHTML=duty.length?duty.map(p=>`<span class="bc" style="--c:${col(p)}">${esc(p)}</span>`).join(''):'Nobody assigned yet';
  $('#ttrain').textContent=d.train?'Training: '+d.train:'';
  $('#ttasks').innerHTML=`<div class="task"><svg class="ic2"><use href="#bowl"/></svg><span><b>Food</b><span class="v">${esc(menuOf(t).join(', ')||'No menu set')}</span></span><button class="fbtn${d.food?' ok':''}" id="t-food"${canWrite?'':' disabled'}>${d.food?'Done ✓':'Mark done'}</button></div>
-  <div class="task"><svg class="ic1"><use href="#drop"/></svg><span><b>Cage wash</b><span class="v">${esc(d.wash||'None today')}</span></span><span></span></div>`;
+  <div class="task"><svg class="ic1"><use href="#drop"/></svg><span><b>Cage wash</b><span class="v">${esc(d.wash||'None today')}</span></span><span></span></div>
+  <div class="task"><span class="ic3" aria-hidden="true">🌡</span><span><b>Room</b><span class="v${outT(d.temp)||outH(d.hum)?' red':''}">${num(d.temp)!==null||num(d.hum)!==null?esc((fmtT(d.temp)||'?')+'C, humidity '+(fmtH(d.hum)||'?')):'Not recorded yet'}</span></span><button class="fbtn${num(d.temp)!==null&&num(d.hum)!==null?' ok':''}" id="t-room"${canWrite?'':' disabled'}>${num(d.temp)!==null&&num(d.hum)!==null?'Edit':'Record'}</button></div>`;
  const h=[];
+ if(outT(d.temp)||outH(d.hum))h.push(`<p class="hn iss">Room ${esc((fmtT(d.temp)||'?')+'C, '+(fmtH(d.hum)||'?'))} is outside the SOP range (${TR[0]}–${TR[1]} °C, ${HR[0]}–${HR[1]} % humidity).</p>`);
  if(d.issues)h.push(`<p class="hn iss">Issue: ${esc(d.issues)}</p>`);
  if(d.note)h.push(`<p class="hn">${esc(d.note)}</p>`);
  if(aw.length)h.push(`<p class="hn">Away today: ${esc(aw.join(', '))}</p>`);
@@ -345,7 +393,7 @@ function renderCal(){
   const d=days[k]||{},duty=dutyOf(k),aw=awayOn(k),conf=duty.some(p=>aw.includes(p));
   const cls=[dd.getMonth()!==m?'out':'',k<t?'past':'',k===t?'today':'',!duty.length&&k>=t&&dd.getMonth()===m?'open':'',conf?'conf':''].join(' ');
   h+=`<button class="cell ${cls}" data-day="${k}" aria-label="${nice(k)}: ${esc(duty.join(', ')||'nobody')}">
-   <span class="top"><span class="dn">${dd.getDate()}</span>${d.issues?'<span class="isd" title="Issue noted"></span>':''}<span class="mk">${d.wash?`<span class="wm" title="${esc(d.wash)}">${drop}<span>${esc(washShort(d.wash))}</span></span>`:''}<span class="fm${d.food?' ok':''}" title="${d.food?'Food changed':'Food to change'}: ${esc(menuOf(k).join(', '))}">${bowl}<span>Food</span></span></span></span>
+   <span class="top"><span class="dn">${dd.getDate()}</span>${d.issues?'<span class="isd" title="Issue noted"></span>':''}<span class="mk">${d.wash?`<span class="wm" title="${esc(d.wash)}">${drop}<span>${esc(washShort(d.wash))}</span></span>`:''}<span class="fm${d.food?' ok':''}" title="${d.food?'Food changed':'Food to change'}: ${esc(menuOf(k).join(', '))}">${bowl}<span>Food</span></span>${climate(d)}</span></span>
    ${d.train?`<span class="tg">+ ${esc(d.train)}</span>`:''}
    <span class="ppl cp">${duty.length?duty.map(p=>chip(p,aw.includes(p)?'':'')).join(''):(k>=t&&dd.getMonth()===m?'<span class="need">Needs someone</span>':'')}</span></button>`;
  }
@@ -393,12 +441,18 @@ function renderMenu(){
   return`<div class="md${w===tw?' td':''}"><h3>${w==='Mon'?'Monday':w==='Tue'?'Tuesday':w==='Wed'?'Wednesday':w==='Thu'?'Thursday':w==='Fri'?'Friday':w==='Sat'?'Saturday':'Sunday'}</h3>${medit?`<textarea id="m-${w}" aria-label="${w} menu, one item per line">${esc(it.join('\n'))}</textarea>`:it.map(f=>fp(f)).join('')}</div>`}).join('');
  $('#mbtns').innerHTML=!canWrite?'':medit?'<button class="pri" id="m-save">Save menu</button><button id="m-x">Cancel</button>':'<button id="m-edit">Edit menu</button>';
 }
+function showView(v){
+ if(!document.getElementById('v-'+v))v='cal';
+ document.querySelectorAll('[data-view]').forEach(x=>{if(x.dataset.view===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
+ document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);
+ try{localStorage.setItem('nmr_view',v)}catch(e){}
+ if(v==='free'){scrolled='';renderTl()}
+}
 function showTab(n){
- if(!document.getElementById('tp-'+n))n='free';
+ if(!document.getElementById('tp-'+n))n='mine';
  document.querySelectorAll('[data-tab]').forEach(x=>x.setAttribute('aria-selected',x.dataset.tab===n));
  document.querySelectorAll('.tp').forEach(x=>x.hidden=x.id!=='tp-'+n);
  try{localStorage.setItem('nmr_tab',n)}catch(e){}
- if(n==='free'){scrolled='';renderTl()}
 }
 function render(){renderMenu();renderTop();renderCal();renderTl();renderCards();renderMe()}
 
@@ -412,11 +466,17 @@ function openDay(k){
  $('#e-h').textContent=nice(k);
  $('#e-info').innerHTML=(duty.length?duty.map(p=>chip(p)).join(''):'<span class="need">Needs someone</span>')+(aw.length?aw.map(p=>`<span class="ac">${esc(p)}</span>`).join('')+'<span class="sub">away</span>':'');
  $('#e-menu').innerHTML=menuOf(k).map(f=>fp(f,dcol(k))).join('');
- $('#e-duty').value=duty.join(', ');$('#e-train').value=d.train||'';$('#e-wash').value=d.wash||'';$('#e-food').checked=!!d.food;$('#e-iss').value=d.issues||'';$('#e-note').value=d.note||'';
- ['#e-duty','#e-train','#e-food','#e-wash','#e-iss','#e-note'].forEach(s=>$(s).disabled=!canWrite);$('#e-save').hidden=!canWrite;
+ $('#e-duty').value=duty.join(', ');$('#e-train').value=d.train||'';$('#e-wash').value=d.wash||'';$('#e-food').checked=!!d.food;$('#e-temp').value=d.temp||'';$('#e-hum').value=d.hum||'';chkClimate();$('#e-iss').value=d.issues||'';$('#e-note').value=d.note||'';
+ ['#e-duty','#e-train','#e-food','#e-temp','#e-hum','#e-wash','#e-iss','#e-note'].forEach(s=>$(s).disabled=!canWrite);$('#e-save').hidden=!canWrite;
  $('#e-take').hidden=!(canWrite&&me&&k>=tk()&&!duty.includes(me)&&!aw.includes(me));
  const g=$('#dlg');if(g.showModal)g.showModal();else g.setAttribute('open','');
+ if(focusClimate){focusClimate=false;setTimeout(()=>$('#e-temp').focus(),50)}
 }
+let focusClimate=false;
+function chkClimate(){const t=$('#e-temp').value,h=$('#e-hum').value,m=[];
+ if(outT(t))m.push(`Temperature is outside ${TR[0]}–${TR[1]} °C.`);if(outH(h))m.push(`Humidity is outside ${HR[0]}–${HR[1]} %.`);
+ $('#e-climate').textContent=m.join(' ');$('#e-climate').className='sub'+(m.length?' bad':'')}
+$('#e-temp').addEventListener('input',chkClimate);$('#e-hum').addEventListener('input',chkClimate);
 $('#e-cancel').addEventListener('click',()=>$('#dlg').close());
 $('#e-take').addEventListener('click',()=>{const k=editing,du=dutyOf(k),aw=awayOn(k),d={...(days[k]||{})};
  const gone=du.filter(p=>aw.includes(p));d.duty=[...du.filter(p=>!aw.includes(p)),me];if(gone.length)d.was='was '+du.join(', ');$('#dlg').close();save(k,d)});
@@ -424,12 +484,13 @@ $('#ef').addEventListener('submit',e=>{
  e.preventDefault();const k=editing,old=days[k]||{};
  const duty=$('#e-duty').value.split(/[,+/]/).map(s=>s.trim()).filter(Boolean).map(s=>s.length<=3?s.toUpperCase():s);
  const o=dutyOf(k).join(', '),n=duty.join(', ');
- const d={duty,food:$('#e-food').checked||'',train:$('#e-train').value.trim(),wash:$('#e-wash').value.trim(),issues:$('#e-iss').value.trim(),note:$('#e-note').value.trim(),was:o&&o!==n?'was '+o:(old.was||'')};
+ const d={duty,food:$('#e-food').checked||'',train:$('#e-train').value.trim(),temp:String(num($('#e-temp').value)??''),hum:String(num($('#e-hum').value)??''),wash:$('#e-wash').value.trim(),issues:$('#e-iss').value.trim(),note:$('#e-note').value.trim(),was:o&&o!==n?'was '+o:(old.was||'')};
  Object.keys(d).forEach(x=>{if(d[x]==='')delete d[x]});
  $('#dlg').close();save(k,d);
 });
 document.addEventListener('click',async e=>{
  const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.view){showView(b.dataset.view);return}
  if(b.dataset.tab){showTab(b.dataset.tab);return}
  if(b.id==='i-ok'){applyPlan();return}
  if(b.id==='i-x'){plan=null;$('#i-prev').innerHTML='';$('#i-file').value='';return}
@@ -441,6 +502,7 @@ document.addEventListener('click',async e=>{
  if(b.id==='m-edit'){medit=true;renderMenu();return}
  if(b.id==='m-x'){medit=false;renderMenu();return}
  if(b.id==='m-save'){const m={};D7.forEach(w=>m[w]=$('#m-'+w).value.split(/\n|,/).map(x=>x.trim()).filter(Boolean));medit=false;try{await db.doc('settings/menu').set(m);st('')}catch(x){st('Could not save the menu.')}render();return}
+ if(b.id==='t-room'){focusClimate=true;openDay(tk());return}
  if(b.id==='t-food'){const k=tk(),d={...(days[k]||{})};if(d.food)delete d.food;else d.food=true;save(k,d);return}
  if(b.dataset.day){openDay(b.dataset.day);return}
  if(b.dataset.k){
@@ -467,7 +529,7 @@ setInterval(()=>{if(tk()!==lastDay){lastDay=tk();render()}},60000);
 
 // ---------- CSV export / import ----------
 const WDF=['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
-const CSVH=['Date','Weekday','On duty','Training','Cage wash','Food menu','Food changed','Issues','Note','Swapped','Away'];
+const CSVH=['Date','Weekday','On duty','Training','Cage wash','Food menu','Food changed','Temp (°C)','Humidity (%)','Issues','Note','Swapped','Away'];
 const cq=v=>{v=String(v??'');if(/^[=+\-@]/.test(v))v="'"+v;return /[",\r\n]/.test(v)||v!==v.trim()?'"'+v.replace(/"/g,'""')+'"':v};
 function exportKeys(r){
  const t=tk(),dk=Object.keys(days).sort();let lo=dk[0]||t,hi=dk[dk.length-1]||t;
@@ -479,7 +541,7 @@ function exportKeys(r){
 function buildCSV(r){
  const rows=[CSVH.join(',')];
  for(const k of exportKeys(r)){const d=days[k]||{};
-  rows.push([k,WDF[dOf(k).getDay()],dutyOf(k).join(', '),d.train,d.wash,menuOf(k).join(', '),d.food?'yes':'',d.issues,d.note,d.was,awayOn(k).join(', ')].map(cq).join(','))}
+  rows.push([k,WDF[dOf(k).getDay()],dutyOf(k).join(', '),d.train,d.wash,menuOf(k).join(', '),d.food?'yes':'',d.temp,d.hum,d.issues,d.note,d.was,awayOn(k).join(', ')].map(cq).join(','))}
  return '﻿'+rows.join('\r\n')+'\r\n';
 }
 function parseCSV(txt){
@@ -506,15 +568,15 @@ function readFile(rows){
  const map={};let hasAway=false,fmt='';
  if(col('date')>=0&&col('on duty')>=0){fmt='Exported roster';hasAway=col('away')>=0;
   for(const r of rows.slice(1)){const k=pDate(r[col('date')]);if(!k)continue;const g=n=>col(n)>=0?unq(r[col(n)]):'';
-   map[k]={duty:splitPeople(g('On duty')),train:g('Training'),wash:g('Cage wash'),food:/^(y|yes|true|1|x|done|✓)/i.test(g('Food changed')),issues:g('Issues'),note:g('Note'),was:g('Swapped'),away:hasAway?splitPeople(g('Away')):[]}}}
+   map[k]={duty:splitPeople(g('On duty')),train:g('Training'),wash:g('Cage wash'),food:/^(y|yes|true|1|x|done|✓)/i.test(g('Food changed')),temp:String(num(g('Temp (°C)'))??''),hum:String(num(g('Humidity (%)'))??''),issues:g('Issues'),note:g('Note'),was:g('Swapped'),away:hasAway?splitPeople(g('Away')):[]}}}
  else if(col('person')>=0){fmt='Old roster sheet';hasAway=true;const di=col('date'),pi=col('person'),wi=col('cage wash schedule'),ii=col('issues?');
   for(const r of rows.slice(1)){const k=pDate(r[di]);if(!k)continue;const o=oldPerson(r[pi]),w=unq(r[wi]),is=unq(r[ii]);
    const aw=[];r.forEach((c,i)=>{if(h[i]&&h[i].startsWith('note here')){const m=/^\s*(\w+)\s*-\s*not available/i.exec(c||'');if(m)aw.push(m[1].toUpperCase())}});
-   map[k]={duty:o.duty,train:o.train,wash:/^colony/i.test(w)?w:'',note:/^colony/i.test(w)?'':w,issues:/^was /i.test(is)?'':is,was:/^was /i.test(is)?is:(days[k]?.was||''),food:!!days[k]?.food,away:aw}}}
+   map[k]={duty:o.duty,train:o.train,wash:/^colony/i.test(w)?w:'',note:/^colony/i.test(w)?'':w,issues:/^was /i.test(is)?'':is,was:/^was /i.test(is)?is:(days[k]?.was||''),food:!!days[k]?.food,temp:days[k]?.temp||'',hum:days[k]?.hum||'',away:aw}}}
  else return null;
  return{map,hasAway,fmt};
 }
-const FIELDS=['train','wash','issues','note','was'];
+const FIELDS=['train','wash','issues','note','was','temp','hum'];
 const sig=d=>JSON.stringify([(Array.isArray(d.duty)?d.duty.map(String):[]).join(','),!!d.food,...FIELDS.map(f=>String(d[f]||''))]);
 const emptyDay=d=>!(d.duty.length||d.food||FIELDS.some(f=>d[f]));
 function rangesOf(ks){ks=[...new Set(ks)].sort();const r=[];for(const k of ks){const l=r[r.length-1];if(l&&add(l.to,1)===k)l.to=k;else r.push({from:k,to:k})}return r}
@@ -562,27 +624,31 @@ async function applyPlan(){
  el.innerHTML=fail?`<p class="sub bad">Imported with ${fail} of ${total} changes failing${canWrite?'. Try importing the same file again.':': you have view-only access.'}</p>`:`<p class="sub">Imported ${total} changes. Everyone sees them now.</p>`;
 }
 render();
-try{showTab(localStorage.getItem('nmr_tab')||'free')}catch(e){showTab('free')}
+try{showTab(localStorage.getItem('nmr_tab')||'mine')}catch(e){showTab('mine')}
+try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
 (()=>{
  const API="https://script.google.com/macros/s/AKfycbw0T1Pi7vndB20Q26Se21v4T0DWrI1vVYTi2EJEvjmYHpVuMO2ovEYB3y5G7Tx2MPum/exec";const call=async(fn,...a)=>{const r=fn==='getAll'?await fetch(API+'?api=all&t='+Date.now(),{cache:'no-store'}):await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,path:a[0],obj:a[1]??null})});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error);return j.result};
  let store={},loaded=false;const subs=[];
  const notify=()=>{if(loaded)subs.forEach(f=>f())};
  const coll=c=>({docs:Object.keys(store).filter(p=>p.startsWith(c+'/')&&p.split('/').length===2).map(p=>({id:p.slice(c.length+1),data:()=>store[p]})),metadata:{fromCache:false}});
  let busy=0;
- const refresh=async()=>{if(busy)return;try{const s=await call('getAll');if(busy)return;store=s||{};loaded=true;if($('#status').textContent.startsWith("Can't"))st('');notify()}catch(x){st("Can't reach the roster right now. It may be out of date; check your connection.")}};
+ const keep=()=>{try{localStorage.setItem('nmr_cache',JSON.stringify(store))}catch(e){}};
+ const refresh=async()=>{if(busy)return;try{const s=await call('getAll');if(busy)return;store=s||{};loaded=true;keep();if($('#status').textContent.startsWith("Can't"))st('');notify()}catch(x){st("Can't reach the roster right now. It may be out of date; check your connection.")}};
  const write=async(p,d)=>{busy++;if(d===null)delete store[p];else store[p]=d;notify();
-  try{await call(d===null?'del':'put',p,d)}catch(x){busy--;await refresh();throw x}busy--};
+  try{await call(d===null?'del':'put',p,d)}catch(x){busy--;await refresh();throw x}busy--;keep()};
  const doc=p=>({set:d=>write(p,JSON.parse(JSON.stringify(d))),delete:()=>write(p,null),
   onSnapshot(cb){subs.push(()=>cb({exists:p in store,data:()=>store[p],metadata:{fromCache:false}}))}});
  db={doc,collection:c=>({doc:id=>doc(c+'/'+id),
   add:async d=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);await write(c+'/'+id,JSON.parse(JSON.stringify(d)));return{id}},
   onSnapshot(cb){subs.push(()=>cb(coll(c)))}})};
- st('Loading the roster…');
+ try{const c=JSON.parse(localStorage.getItem('nmr_cache')||'null');if(c&&typeof c==='object'){store=c;loaded=true}}catch(e){}
+ if(!loaded)st('Loading the roster…');
  db.collection('days').onSnapshot(s=>{const n={};s.docs.forEach(x=>{const v=x.data();if(v&&/^\d{4}-\d\d-\d\d$/.test(x.id))n[x.id]=v});days=n;render()});
  db.doc('settings/menu').onSnapshot(s=>{if(s.exists){const v=s.data()||{};const m={...DEFMENU};D7.forEach(w=>{if(Array.isArray(v[w]))m[w]=v[w].map(String)});menu=m}else menu={...DEFMENU};if(!medit)render()});
  db.collection('away').onSnapshot(s=>{away=s.docs.map(x=>{const v=x.data()||{};const f=String(v.from||'');return{id:x.id,who:String(v.who||''),from:f,to:String(v.to||f),why:String(v.why||'')}}).filter(a=>a.who&&a.from);render()});
+ notify();
  refresh().then(()=>{if($('#status').textContent.startsWith('Loading'))st('')});
- setInterval(()=>{if(!document.hidden)refresh()},30000);
+ setInterval(()=>{if(!document.hidden)refresh()},60000);
  document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 })();
 }
