@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
+<meta name="nmr-build" content="20261204104442">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMR Clinic Care</title>
@@ -177,7 +178,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .btns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 textarea{min-height:60px;resize:vertical}
 .foot{color:var(--mut);font-size:14px;margin:0}
-@media(max-width:720px){.cell{min-height:92px;padding:4px}.top{gap:3px}.today .dn{padding:0 5px}.isd{width:8px;height:8px;margin-top:5px}.wm span,.fm span,.rm span,.tg,.awy{display:none}.chip{font-size:13px;padding:1px 4px}.wh{padding:4px;text-align:center}}
+@media(max-width:720px){.ch .ax{font-size:20px}.ch .bl{font-size:19px}.ch .pt{r:6}.ch .ln{stroke-width:2.5}.cell{min-height:92px;padding:4px}.top{gap:3px}.today .dn{padding:0 5px}.isd{width:8px;height:8px;margin-top:5px}.wm span,.fm span,.rm span,.tg,.awy{display:none}.chip{font-size:13px;padding:1px 4px}.wh{padding:4px;text-align:center}}
 @media(prefers-reduced-motion:no-preference){.cell.today{transition:box-shadow .3s}}
 .th{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;font-weight:600;line-height:1.15;color:var(--mut);font-variant-numeric:tabular-nums}
 .th .x{color:var(--warn)}
@@ -237,6 +238,13 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .camg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:860px}
 .qrc{display:grid;justify-items:center;gap:10px;text-align:center}.qr{width:min(240px,70vw);background:#fff;padding:8px;border-radius:12px;border:1px solid var(--line)}.qr svg{display:block;width:100%;height:auto}
 .camr{display:flex;gap:8px;align-items:center;margin-bottom:8px}.camb{flex:1;display:block;padding:14px 16px;border-radius:12px;background:var(--soil);color:#fff;font-weight:700;text-decoration:none;font-size:17px}
+.charts{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:12px}
+.ch{padding:12px 12px 6px}.chh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap;margin-bottom:4px}
+.ch svg{display:block;width:100%;height:auto;overflow:visible}
+.ch .band{fill:color-mix(in srgb,#2b8a3e 13%,transparent)}.ch .grid{stroke:var(--line);stroke-width:1}
+.ch .ax{font-size:13px;fill:var(--mut)}.ch .bl{font-size:12.5px;fill:#2b8a3e;font-weight:600}
+.ch .ln{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
+.ch .pt{fill:var(--bg);stroke:var(--ink);stroke-width:2;cursor:pointer}.ch .pt.bad{fill:var(--warn);stroke:var(--warn)}
 .rform{display:grid;gap:10px;max-width:520px}
 .rwrap{overflow-x:auto}.rtab{border-collapse:collapse;width:100%;max-width:720px;font-size:15px}
 .rtab th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
@@ -336,14 +344,15 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
    <div class="menu" id="menu"></div>
   </section>
   <section class="view" id="v-room" hidden>
-   <div class="sec"><h2>Room temperature &amp; humidity</h2><span class="sub">SOP range: 28–31 °C and 40–60 % humidity (alarm points). Record once a day.</span></div>
+   <div class="sec"><h2>Room temperature &amp; humidity</h2></div>
    <form class="card rform" id="r-form">
     <b id="r-day">Today</b>
     <div class="two"><label for="r-temp">🌡 Temperature (°C)<input id="r-temp" inputmode="decimal" autocomplete="off" placeholder="28–31"></label><label for="r-hum">💨 Humidity (%)<input id="r-hum" inputmode="decimal" autocomplete="off" placeholder="40–60"></label></div>
     <div class="btns" style="justify-content:flex-start;align-items:center"><button class="pri" id="r-save">Save</button><span class="sub" id="r-msg"></span></div>
    </form>
    <h3 style="margin:18px 0 8px">Last 30 days</h3>
-   <div class="rwrap"><table class="rtab"><thead><tr><th>Date</th><th>Temp</th><th>Humidity</th><th>On duty</th></tr></thead><tbody id="r-rows"></tbody></table></div>
+   <div class="charts"><div class="card ch" id="ch-temp"></div><div class="card ch" id="ch-hum"></div></div>
+   <details class="lgd" style="margin-top:10px"><summary>Show the numbers</summary><div class="rwrap"><table class="rtab"><thead><tr><th>Date</th><th>Temp</th><th>Humidity</th><th>On duty</th></tr></thead><tbody id="r-rows"></tbody></table></div></details>
   </section>
   <section class="view" id="v-free" hidden>
    <div class="sec"><h2>Who's free</h2></div>
@@ -619,6 +628,25 @@ function showTab(n){
  document.querySelectorAll('.tp').forEach(x=>x.hidden=x.id!=='tp-'+n);
  try{localStorage.setItem('nmr_tab',n)}catch(e){}
 }
+// Line chart of one reading over the last 30 days, with the SOP range as a band. Gaps where nothing was recorded.
+function roomChart(el,field,R,unit,title){const t=tk(),N=30,W=720,H=210,L=44,Rt=16,T=34,B=30,pw=W-L-Rt,ph=H-T-B;
+ const ks=[];for(let i=N-1;i>=0;i--)ks.push(add(t,-i));
+ const vals=ks.map(k=>num((days[k]||{})[field]));const got=vals.filter(v=>v!==null);
+ let lo=Math.min(R[0],...got),hi=Math.max(R[1],...got);const pad=(hi-lo)*.15||1;lo=Math.floor(lo-pad);hi=Math.ceil(hi+pad);
+ const X=i=>L+i*pw/(N-1),Y=v=>T+(hi-v)*ph/(hi-lo);
+ const step=[1,2,5,10,20].find(x=>(hi-lo)/x<=5)||20,ticks=[];for(let v=Math.ceil(lo/step)*step;v<=hi;v+=step)ticks.push(v);
+ let path='',pen=false;vals.forEach((v,i)=>{if(v===null){pen=false;return}path+=(pen?'L':'M')+X(i).toFixed(1)+' '+Y(v).toFixed(1);pen=true});
+ const out=v=>v<R[0]||v>R[1],last=got.length?vals.filter(v=>v!==null).at(-1):null,nOut=got.filter(out).length;
+ el.innerHTML=`<div class="chh"><b>${title}</b><span class="sub">${got.length?`latest ${last}${unit}${nOut?` · <span class="bad">${nOut} day${nOut>1?'s':''} out of range</span>`:' · all in range'}`:'no readings yet'}</span></div>
+ <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}, last 30 days">
+  <rect x="${L}" y="${Y(R[1])}" width="${pw}" height="${Y(R[0])-Y(R[1])}" class="band"/>
+  ${ticks.map(v=>`<line x1="${L}" x2="${W-Rt}" y1="${Y(v)}" y2="${Y(v)}" class="grid"/><text x="${L-6}" y="${Y(v)+4}" text-anchor="end" class="ax">${v}${unit}</text>`).join('')}
+  <text x="${W-Rt-4}" y="${Y(R[1])-5}" text-anchor="end" class="bl">SOP ${R[0]}–${R[1]}${unit}</text>
+  ${ks.map((k,i)=>i%7===(N-1)%7?`<text x="${X(i)}" y="${H-8}" text-anchor="middle" class="ax">${i===N-1?'Today':MO[dOf(k).getMonth()]+' '+dOf(k).getDate()}</text>`:'').join('')}
+  <path d="${path}" class="ln"/>
+  ${vals.map((v,i)=>v===null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===N-1?6:4.5}" class="pt${out(v)?' bad':''}" data-day="${ks[i]}"><title>${nice(ks[i])}: ${v}${unit}${out(v)?' (out of range)':''}</title></circle>`).join('')}
+ </svg>`}
+document.querySelector('.charts').addEventListener('click',e=>{const c=e.target.closest('circle[data-day]');if(c)openDay(c.dataset.day)});
 function renderRoom(){
  const t=tk(),d=days[t]||{},dt=dOf(t),f=$('#r-form');
  $('#r-day').textContent='Today, '+WD[dt.getDay()]+' '+MO[dt.getMonth()]+' '+dt.getDate();
@@ -627,13 +655,14 @@ function renderRoom(){
  const rows=[];for(let i=0;i<30;i++){const k=add(t,-i),v=days[k]||{},x=dOf(k);
   rows.push(`<tr><td><button class="lnk" data-day="${k}">${WD[x.getDay()]} ${MO[x.getMonth()]} ${x.getDate()}</button></td><td class="${outT(v.temp)?'bad':''}">${esc(fmtT(v.temp)?fmtT(v.temp)+'C':'–')}</td><td class="${outH(v.hum)?'bad':''}">${esc(fmtH(v.hum)||'–')}</td><td>${dutyOf(k).map(p=>chip(p)).join(' ')}</td></tr>`)}
  $('#r-rows').innerHTML=rows.join('');
+ roomChart($('#ch-temp'),'temp',TR,'°','🌡️ Temperature (°C)');roomChart($('#ch-hum'),'hum',HR,'%','💧 Humidity (%)');
 }
 $('#r-form').addEventListener('submit',e=>{e.preventDefault();if(!canWrite)return;const k=tk(),d={...(days[k]||{})};
  const tv=num($('#r-temp').value),hv=num($('#r-hum').value);if(tv===null)delete d.temp;else d.temp=String(tv);if(hv===null)delete d.hum;else d.hum=String(hv);
  const m=[];if(outT(d.temp))m.push(`temperature is outside ${TR[0]}–${TR[1]} °C`);if(outH(d.hum))m.push(`humidity is outside ${HR[0]}–${HR[1]} %`);
  $('#r-msg').textContent=m.length?'Saved. Note: '+m.join(' and ')+'.':'Saved.';$('#r-msg').className='sub'+(m.length?' bad':'');
  document.activeElement?.blur();save(k,d)});
-const DEFHELP="## Every day: 2 taps\n- **Today's tasks** shows only today's jobs: 🍲 food, 🌡️ temperature, 💧 humidity, and 🧽 whole cage or 🚽 toilet cage on cage-wash days. Tap an icon as you finish it, or tap **Done** at the bottom to mark them all. Tap again to undo.\n- Tap the 🌡️ reading next to **? Help** (or the **Room** tab), type the temperature (°C) and humidity (%), tap **Save**. SOP range: 28–31 °C and 40–60 %. A red warning means follow the SOP and tell the colony manager.\n\n## The top of the page\n- **I am**: pick your initials once. The calendar and Who's free then show only you; choose **Show: Everyone** to see the whole lab.\n- **On duty today** and **Tomorrow**: who is on duty, training, cage wash.\n- **Heads-up** appears only when something needs attention.\n- **Notes & reminders**: type a note, pick a date if it is a reminder, tap **Add**. It shows on that calendar day (📝) and in the spreadsheet. Whoever handles it taps **Taken care of**, which records their initials.\n\n## The tabs\n- **Calendar**: each day shows who is on duty, the cage wash, the food bowl (green when changed) and icons for jobs done, including 🌡️ and 💧 once the room is recorded. Tap a day to edit it.\n- **Food menu**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and the last 30 days.\n- **Who's free**: who is away and when.\n- **More**: my shifts, shift counts, issues, and Import / export.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Tap icons under **Done this day** to tick or untick them; change duty, training, cage wash, issues or a note.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Who's free**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Swap a day or ask for help\n- Set **I am** to your initials, open **Swaps**.\n- Choose **Swap my duty day** (someone takes it over) or **Help on a duty day** (someone joins you), pick the day, add a message, tap **Send request**.\n- Everyone sees it in Swaps (red number), in Heads-up and as 🔄 / 🙋 on the calendar day.\n- To take it: open **Swaps** and tap **I'll take this day** or **I'll join**. The roster updates by itself.\n\n## QR code and camera\n- **QR & cam** shows the QR code and link to share the app.\n- Tap a 📷 camera button to watch the animals. Add a camera link with **＋ Add a camera link**.\n\n## Spreadsheet\n- **More → Import / export → Download spreadsheet** gives one Excel file with every tab: Roster, Away, Notes, Requests, Food menu, Tasks.\n- Edit it in Excel and upload it with **Upload a spreadsheet or CSV**. The app lists every change first; nothing is saved until you tap **Import these changes**.\n- The Google Sheet updates after every change, and an Excel copy is saved to Google Drive every night.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: use a private / incognito window.";
+const DEFHELP="## Every day: 2 taps\n- **Today's tasks** shows only today's jobs: 🍲 food, 🌡️ temperature, 💧 humidity, and 🧽 whole cage or 🚽 toilet cage on cage-wash days. Tap an icon as you finish it, or tap **Done** at the bottom to mark them all. Tap again to undo.\n- Tap the 🌡️ reading next to **? Help** (or the **Room** tab), type the temperature (°C) and humidity (%), tap **Save**. SOP range (alarm points): 28–31 °C and 40–60 % humidity; record once a day. A red reading means follow the SOP and tell the colony manager.\n\n## The top of the page\n- **I am**: pick your initials once. The calendar and Who's free then show only you; choose **Show: Everyone** to see the whole lab.\n- **On duty today** and **Tomorrow**: who is on duty, training, cage wash.\n- **Heads-up** appears only when something needs attention.\n- **Notes & reminders**: type a note, pick a date if it is a reminder, tap **Add**. It shows on that calendar day (📝) and in the spreadsheet. Whoever handles it taps **Taken care of**, which records their initials.\n\n## The tabs\n- **Calendar**: each day shows who is on duty, the cage wash, the food bowl (green when changed) and icons for jobs done, including 🌡️ and 💧 once the room is recorded. Tap a day to edit it.\n- **Food menu**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and the last 30 days.\n- **Who's free**: who is away and when.\n- **More**: my shifts, shift counts, issues, and Import / export.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Tap icons under **Done this day** to tick or untick them; change duty, training, cage wash, issues or a note.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Who's free**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Swap a day or ask for help\n- Set **I am** to your initials, open **Swaps**.\n- Choose **Swap my duty day** (someone takes it over) or **Help on a duty day** (someone joins you), pick the day, add a message, tap **Send request**.\n- Everyone sees it in Swaps (red number), in Heads-up and as 🔄 / 🙋 on the calendar day.\n- To accept: open **Swaps** and tap **Accept**. The calendar changes the names by itself.\n\n## QR code and camera\n- **QR & cam** shows the QR code and link to share the app.\n- Tap a 📷 camera button to watch the animals. Add a camera link with **＋ Add a camera link**.\n\n## Spreadsheet\n- **More → Import / export → Download spreadsheet** gives one Excel file with every tab: Roster, Away, Notes, Requests, Food menu, Tasks.\n- Edit it in Excel and upload it with **Upload a spreadsheet or CSV**. The app lists every change first; nothing is saved until you tap **Import these changes**.\n- The Google Sheet updates after every change, and an Excel copy is saved to Google Drive every night.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: use a private / incognito window.";
 let helpText=DEFHELP;
 const loadHelp=s=>{const v=s.exists?s.data():null;helpText=v&&typeof v.text==='string'&&v.text.trim()?v.text:DEFHELP;if($('#help-ed').hidden)renderHelp()};
 const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
@@ -683,7 +712,7 @@ function renderSwaps(){const t=tk();
  const past=reqs.filter(r=>!(r.status==='open'&&r.day>=t)).sort((a,b)=>(b.byAt||b.at)-(a.byAt||a.at)).slice(0,12);
  const li=r=>{const op=r.status==='open'&&r.day>=t;
   return`<li class="rq ${op?'open':r.status}"><div><b>${r.type==='swap'?'🔄 Swap':'🙋 Help needed'}</b> · ${nice(r.day)} · ${chip(r.who)}<span class="nm">on duty: ${esc(dutyOf(r.day).join(', ')||'nobody')}</span>${r.note?`<span class="nt">“${esc(r.note)}”</span>`:''}${r.status==='taken'?`<span class="nd">✓ ${r.type==='swap'?'Taken over':'Joined'} by ${esc(r.by)}</span>`:r.status==='cancelled'?'<span class="nm">Cancelled</span>':!op?'<span class="nm">Day has passed</span>':''}</div>
-   <div class="btns">${op&&canWrite&&me!==r.who?`<button class="pri" data-qtake="${esc(r.id)}">${r.type==='swap'?"I'll take this day":"I'll join"}</button>`:''}${op&&canWrite?`<button data-qx="${esc(r.id)}">Cancel</button>`:''}</div></li>`};
+   <div class="btns">${op&&canWrite&&me!==r.who?`<button class="pri" data-qtake="${esc(r.id)}">Accept</button>`:''}${op&&canWrite?`<button data-qx="${esc(r.id)}">Cancel</button>`:''}</div></li>`};
  $('#q-open').innerHTML=open.length?open.map(li).join(''):'<li class="mu">No open requests.</li>';
  $('#q-done').innerHTML=past.length?past.map(li).join(''):'<li class="mu">Nothing yet.</li>';
  const bd=document.querySelector('[data-view=swap] .badge');bd.textContent=open.length;bd.hidden=!open.length}
@@ -695,7 +724,7 @@ $('#q-form').addEventListener('submit',async e=>{e.preventDefault();if(!canWrite
 $('#v-swap').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
  if(b.dataset.qtake){if(!me){st('Pick your initials in "I am" at the top first.');return}const r=reqs.find(x=>x.id===b.dataset.qtake);if(!r)return;
   const d={...(days[r.day]||{})},du=dutyOf(r.day);
-  if(!confirm(r.type==='swap'?`Take over ${r.who}'s duty on ${nice(r.day)}?`:`Join ${r.who} on duty on ${nice(r.day)}?`))return;
+  if(!confirm(r.type==='swap'?`Accept: you take over ${r.who}'s duty on ${nice(r.day)}. The calendar will show ${me} instead of ${r.who}.`:`Accept: you join ${r.who} on duty on ${nice(r.day)}. The calendar will show ${r.who} + ${me}.`))return;
   if(r.type==='swap'){d.duty=[...du.filter(p=>p!==r.who),...(du.includes(me)?[]:[me])];d.was='was '+du.join(', ')}else d.duty=du.includes(me)?du:[...du,me];
   try{await putOps([{path:'days/'+r.day,data:{...d,date:r.day,updated:Date.now()}},{path:'requests/'+r.id,data:{...reqDoc(r),status:'taken',by:me,byAt:Date.now()}}]);st('')}catch(x){st('Could not save. Try again.')}return}
  if(b.dataset.qx){const r=reqs.find(x=>x.id===b.dataset.qx);if(!r||!confirm('Cancel this request?'))return;
@@ -1055,5 +1084,6 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
 })();
 }
 </script>
+<script>(()=>{const B="20261204104442";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
