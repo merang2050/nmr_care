@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta name="nmr-build" content="20261204120950">
+<meta name="nmr-build" content="20261204121727">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMR Clinic Care</title>
@@ -1149,13 +1149,13 @@ render();
 try{showTab(localStorage.getItem('nmr_tab')||'mine')}catch(e){showTab('mine')}
 try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
 (()=>{
- const API="https://script.google.com/macros/s/AKfycbw0T1Pi7vndB20Q26Se21v4T0DWrI1vVYTi2EJEvjmYHpVuMO2ovEYB3y5G7Tx2MPum/exec";const KEY=()=>{try{return localStorage.getItem('nmr_key')||''}catch(e){return''}};const call=async(fn,...a)=>{const r=fn==='getAll'?await fetch(API+'?api=all&key='+encodeURIComponent(KEY())+'&t='+Date.now(),{cache:'no-store'}):await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,path:a[0],obj:a[1]??null,key:KEY()})});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error);return j.result};
+ const NEEDKEY=true;const API="https://script.google.com/macros/s/AKfycbw0T1Pi7vndB20Q26Se21v4T0DWrI1vVYTi2EJEvjmYHpVuMO2ovEYB3y5G7Tx2MPum/exec";const KEY=()=>{try{return localStorage.getItem('nmr_key')||''}catch(e){return''}};const call=async(fn,...a)=>{const r=fn==='getAll'?await fetch(API+'?api=all&key='+encodeURIComponent(KEY())+'&t='+Date.now(),{cache:'no-store'}):await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,path:a[0],obj:a[1]??null,key:KEY()})});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error);return j.result};
  const KEYMSG=()=>{let k='';try{k=localStorage.getItem('nmr_key')||''}catch(e){}return k?'Your saved login no longer works. Ask the lab for the current username and password.':'Log in with the lab username and password. Your phone or browser can save them, so you only type them once.'};
  let store={},loaded=false;const subs=[];
  const notify=()=>{if(loaded)subs.forEach(f=>f())};
  const coll=c=>({docs:Object.keys(store).filter(p=>p.startsWith(c+'/')&&p.split('/').length===2).map(p=>({id:p.slice(c.length+1),data:()=>store[p]})),metadata:{fromCache:false}});
  let busy=0;
- const askKey=m=>{if(document.getElementById('lk'))return;const d=document.createElement('div');d.id='lk';
+ const askKey=m=>{if(window.nmrVeil)window.nmrVeil(false);if(document.getElementById('lk'))return;const d=document.createElement('div');d.id='lk';
   d.style.cssText='position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto';
   d.innerHTML='<form method="post" action="#" style="display:grid;gap:12px;width:100%;max-width:360px"><h2 style="margin:0">NMR Clinic Care</h2><p class="sub" id="lkm" style="margin:0">'+m+'</p>'
    +'<label for="lku">Username<input id="lku" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>'
@@ -1175,7 +1175,7 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
   setTimeout(()=>(u.value?p:u).focus(),50)};
  const pw=x=>String(x&&x.message||x)==='password';
  const keep=()=>{try{localStorage.setItem('nmr_cache',JSON.stringify(store))}catch(e){}};
- const refresh=async()=>{if(busy)return;try{const s=await call('getAll');if(busy)return;store=s||{};loaded=true;keep();if($('#status').textContent.startsWith("Can't"))st('');notify()}catch(x){if(pw(x)){try{localStorage.removeItem('nmr_cache')}catch(e){}askKey(KEYMSG())}else st("Can't reach the roster right now. It may be out of date; check your connection.")}};
+ const refresh=async()=>{if(busy)return;if(NEEDKEY&&!KEY())return;try{const s=await call('getAll');if(busy)return;store=s||{};loaded=true;keep();veil(false);if($('#status').textContent.startsWith("Can't"))st('');notify()}catch(x){if(pw(x)){try{localStorage.removeItem('nmr_cache')}catch(e){}askKey(KEYMSG())}else{st("Can't reach the roster right now. It may be out of date; check your connection.");if(!loaded){veil(false);askKey("Can't reach the roster right now. Check your connection, then log in again.")}}}};
  const write=async(p,d)=>{busy++;if(d===null)delete store[p];else store[p]=d;notify();
   try{await call(d===null?'del':'put',p,d)}catch(x){busy--;if(pw(x)){askKey(KEYMSG());throw x}await refresh();throw x}busy--;keep()};
  const doc=p=>({set:d=>write(p,JSON.parse(JSON.stringify(d))),delete:()=>write(p,null),
@@ -1186,7 +1186,11 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
   add:async d=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);await write(c+'/'+id,JSON.parse(JSON.stringify(d)));return{id}},
   onSnapshot(cb){subs.push(()=>cb(coll(c)))}})};
  try{const c=JSON.parse(localStorage.getItem('nmr_cache')||'null');if(c&&typeof c==='object'){store=c;loaded=true}}catch(e){}
- if(!loaded)st('Loading the roster…');
+ const veil=on=>{let v=document.getElementById('ld');if(!on){if(v)v.remove();return}if(v||document.getElementById('lk'))return;v=document.createElement('div');v.id='ld';
+  v.style.cssText='position:fixed;inset:0;z-index:99;background:var(--bg);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:24px;text-align:center';
+  v.innerHTML='<h2 style="margin:0">NMR Clinic Care</h2><p class="sub" style="margin:0">Loading the roster…</p><p class="sub" style="margin:0;font-size:14px">On a weak connection this can take a little while.</p>';document.body.appendChild(v)};
+ window.nmrVeil=veil;
+ if(!loaded){st('Loading the roster…');if(NEEDKEY&&!KEY())askKey(KEYMSG());else veil(true)}
  db.collection('days').onSnapshot(s=>{const n={};s.docs.forEach(x=>{const v=x.data();if(v&&/^\d{4}-\d\d-\d\d$/.test(x.id))n[x.id]=v});days=n;render()});
  db.doc('settings/menu').onSnapshot(s=>{if(s.exists){const v=s.data()||{};const m={...DEFMENU};D7.forEach(w=>{if(Array.isArray(v[w]))m[w]=v[w].map(String)});menu=m}else menu={...DEFMENU};if(!medit)render()});
  db.doc('settings/tasks').onSnapshot(s=>loadTasks(s));
@@ -1206,6 +1210,6 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
 })();
 }
 </script>
-<script>(()=>{const B="20261204120950";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261204121727";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
