@@ -177,7 +177,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .btns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 textarea{min-height:60px;resize:vertical}
 .foot{color:var(--mut);font-size:14px;margin:0}
-@media(max-width:720px){.cell{min-height:92px;padding:4px}.top{gap:3px}.today .dn{padding:0 5px}.isd{width:8px;height:8px;margin-top:5px}.wm span,.fm span,.tg,.awy{display:none}.chip{font-size:13px;padding:1px 4px}.wh{padding:4px;text-align:center}}
+@media(max-width:720px){.cell{min-height:92px;padding:4px}.top{gap:3px}.today .dn{padding:0 5px}.isd{width:8px;height:8px;margin-top:5px}.wm span,.fm span,.rm span,.tg,.awy{display:none}.chip{font-size:13px;padding:1px 4px}.wh{padding:4px;text-align:center}}
 @media(prefers-reduced-motion:no-preference){.cell.today{transition:box-shadow .3s}}
 .th{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;font-weight:600;line-height:1.15;color:var(--mut);font-variant-numeric:tabular-nums}
 .th .x{color:var(--warn)}
@@ -220,6 +220,8 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .lnkb{min-height:0;padding:2px 10px;font-size:14px;margin-left:6px}
 .wm .wi{font-size:15px;line-height:1;font-weight:400;display:inline-block;padding:1px 2px;border-radius:5px;border:1.5px dashed var(--pink)}
 .wm.ok .wi{border:1.5px solid #2b8a3e;background:color-mix(in srgb,#2b8a3e 14%,var(--bg))}.wm.ok{color:#2b8a3e}
+.rm{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--mut);filter:grayscale(1);opacity:.55}
+.rm.ok{filter:none;opacity:1;color:var(--ink)}.rm.x{color:var(--warn)}
 .rform{display:grid;gap:10px;max-width:520px}
 .rwrap{overflow-x:auto}.rtab{border-collapse:collapse;width:100%;max-width:720px;font-size:15px}
 .rtab th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
@@ -452,10 +454,13 @@ const isDone=(d,id)=>id==='food'?!!d.food:id==='temp'?(tasksOf(d).includes('temp
 const ckBad=(d,id)=>(id==='temp'&&outT(d.temp))||(id==='hum'&&outH(d.hum));
 const ckTitle=(d,t)=>t.id==='temp'&&num(d.temp)!==null?'Temperature '+fmtT(d.temp)+'C':t.id==='hum'&&num(d.hum)!==null?'Humidity '+fmtH(d.hum):t.label+(isDone(d,t.id)?': done':': not done');
 const icRow=d=>`<span class="icr">${checks().map(t=>`<span class="ici${isDone(d,t.id)?' on':''}${ckBad(d,t.id)?' bad':''}${!isDone(d,t.id)&&washTask(d.wash)===t.id?' due':''}" title="${esc(ckTitle(d,t))}${washTask(d.wash)===t.id?' · cage wash: '+esc(d.wash):''}">${esc(t.icon)}</span>`).join('')}</span>`;
-const taskIcons=d=>tasks.filter(t=>isDone(d,t.id)&&t.id!==washTask(d.wash)).map(t=>`<span title="${esc(ckTitle(d,t))}"${ckBad(d,t.id)?' class="x"':''}>${esc(t.icon)}</span>`).join('');
+const taskIcons=d=>tasks.filter(t=>isDone(d,t.id)&&t.id!==washTask(d.wash)&&t.id!=='temp'&&t.id!=='hum').map(t=>`<span title="${esc(ckTitle(d,t))}"${ckBad(d,t.id)?' class="x"':''}>${esc(t.icon)}</span>`).join('');
 // Tick or untick one icon for a day. A recorded temperature/humidity keeps its icon on.
 // Today's jobs: food, the cage wash scheduled for the day, temperature, humidity, plus any other task already ticked.
 const todayList=d=>{const wt=washTask(d.wash),ids=['food',...(wt?[wt]:[]),'temp','hum'];tasksOf(d).forEach(id=>{if(!ids.includes(id))ids.push(id)});return ids.map(id=>checks().find(c=>c.id===id)).filter(Boolean)};
+// Temperature and humidity on every day, like Food: grey until recorded, then coloured with the reading.
+const roomMk=d=>['temp','hum'].map(id=>{const on=isDone(d,id),v=id==='temp'?(num(d.temp)!==null?fmtT(d.temp):''):(num(d.hum)!==null?fmtH(d.hum):'');
+ return`<span class="rm${on?' ok':''}${ckBad(d,id)?' x':''}" title="${id==='temp'?'Temperature':'Humidity'}: ${on?esc(v||'done'):'not recorded'}">${id==='temp'?'🌡️':'💧'}<span>${esc(v)}</span></span>`}).join('');
 function toggleCk(d,id){d={...d};if(id==='food'){if(d.food)delete d.food;else d.food=true;return d}
  let on=tasksOf(d);if(on.includes(id))on=on.filter(x=>x!==id);else if(!isDone(d,id))on=[...on,id];
  if(on.length)d.tasks=on;else delete d.tasks;return d}
@@ -502,7 +507,7 @@ function renderCal(){
   const d=days[k]||{},duty=dutyOf(k),aw=awayOn(k),conf=duty.some(p=>aw.includes(p));
   const cls=[dd.getMonth()!==m?'out':'',k<t?'past':'',k===t?'today':'',!duty.length&&k>=t&&dd.getMonth()===m?'open':'',conf?'conf':''].join(' ');
   h+=`<button class="cell ${cls}" data-day="${k}" aria-label="${nice(k)}: ${esc(duty.join(', ')||'nobody')}">
-   <span class="top"><span class="dn">${dd.getDate()}</span>${d.issues?'<span class="isd" title="Issue noted"></span>':''}<span class="mk">${d.wash?`<span class="wm${washTask(d.wash)&&isDone(d,washTask(d.wash))?' ok':''}" title="Cage wash: ${esc(d.wash)}${washTask(d.wash)&&isDone(d,washTask(d.wash))?' (done)':''}">${washTask(d.wash)?`<b class="wi">${esc((tasks.find(t=>t.id===washTask(d.wash))||{}).icon||'🧽')}</b>`:drop}<span>${esc(washShort(d.wash))}</span></span>`:''}<span class="fm${d.food?' ok':''}" title="${d.food?'Food changed':'Food to change'}: ${esc(menuOf(k).join(', '))}">${bowl}<span>Food</span></span>${taskIcons(d)?`<span class="tk">${taskIcons(d)}</span>`:''}${climate(d)}</span></span>
+   <span class="top"><span class="dn">${dd.getDate()}</span>${d.issues?'<span class="isd" title="Issue noted"></span>':''}<span class="mk">${d.wash?`<span class="wm${washTask(d.wash)&&isDone(d,washTask(d.wash))?' ok':''}" title="Cage wash: ${esc(d.wash)}${washTask(d.wash)&&isDone(d,washTask(d.wash))?' (done)':''}">${washTask(d.wash)?`<b class="wi">${esc((tasks.find(t=>t.id===washTask(d.wash))||{}).icon||'🧽')}</b>`:drop}<span>${esc(washShort(d.wash))}</span></span>`:''}<span class="fm${d.food?' ok':''}" title="${d.food?'Food changed':'Food to change'}: ${esc(menuOf(k).join(', '))}">${bowl}<span>Food</span></span>${roomMk(d)}${taskIcons(d)?`<span class="tk">${taskIcons(d)}</span>`:''}</span></span>
    ${d.train?`<span class="tg">+ ${esc(d.train)}</span>`:''}
    <span class="ppl cp">${duty.length?duty.filter(p=>!only()||p===only()).map(p=>chip(p)).join(''):(k>=t&&dd.getMonth()===m?'<span class="need">Needs someone</span>':'')}</span></button>`;
  }
