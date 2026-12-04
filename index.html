@@ -222,6 +222,21 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .wm.ok .wi{border:1.5px solid #2b8a3e;background:color-mix(in srgb,#2b8a3e 14%,var(--bg))}.wm.ok{color:#2b8a3e}
 .rm{display:inline-flex;align-items:center;gap:2px;font-size:12px;font-weight:600;white-space:nowrap;color:var(--mut);filter:grayscale(1);opacity:.55}
 .rm.ok{filter:none;opacity:1;color:var(--ink)}.rm.x{color:var(--warn)}
+.views button{position:relative}.views .badge{position:absolute;top:2px;right:6px;min-width:18px;height:18px;padding:0 5px;border-radius:9px;background:var(--warn);color:#fff;font-size:11.5px;line-height:18px;font-family:Inter,sans-serif}
+.rqform{display:grid;gap:10px;max-width:640px}
+.rqlist{list-style:none;margin:0;padding:0;display:grid;gap:8px;max-width:760px}
+.rq{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}
+.rq.open{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 10%,var(--bg))}.rq.cancelled{opacity:.6}
+.rq .nm,.rq .nt,.rq .nd{display:block;font-size:14px}.rq .nm{color:var(--mut)}.rq .nd{color:#2b8a3e;font-weight:600}.rqlist .mu{color:var(--mut);padding:6px 2px}
+.nlist li.done{opacity:.85;background:color-mix(in srgb,#2b8a3e 7%,var(--bg))}.nlist li.done .nt{text-decoration:line-through;color:var(--mut)}
+.nlist .nd{display:block;font-size:13px;color:#2b8a3e;font-weight:600}.nb{display:flex;gap:4px;align-items:center}
+.ncare{white-space:nowrap;font-size:14px;min-height:38px;padding:4px 12px;border-color:#2b8a3e;color:#2b8a3e;font-weight:600}
+.ndel{min-width:34px;min-height:34px;padding:0;border-radius:50%;font-size:17px}
+.mkr{font-size:13px;line-height:1}.mkr.dn2{filter:grayscale(1);opacity:.5}
+.exl{list-style:none;margin:6px 0;padding:0;display:grid;gap:4px;font-size:14px}.exl:empty{display:none}.exl .ok{color:#2b8a3e;font-weight:600}
+.camg{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;max-width:860px}
+.qrc{display:grid;justify-items:center;gap:10px;text-align:center}.qr{width:min(240px,70vw);background:#fff;padding:8px;border-radius:12px;border:1px solid var(--line)}.qr svg{display:block;width:100%;height:auto}
+.camr{display:flex;gap:8px;align-items:center;margin-bottom:8px}.camb{flex:1;display:block;padding:14px 16px;border-radius:12px;background:var(--soil);color:#fff;font-weight:700;text-decoration:none;font-size:17px}
 .rform{display:grid;gap:10px;max-width:520px}
 .rwrap{overflow-x:auto}.rtab{border-collapse:collapse;width:100%;max-width:720px;font-size:15px}
 .rtab th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
@@ -240,8 +255,8 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
  /* Pinned at the TOP on phones: the free Netlify badge sits in the bottom corner and would cover a bottom bar. */
  body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
  .views{position:sticky;top:0;margin:0 -16px 8px;gap:4px;padding:4px 8px;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgb(0 0 0/.06)}
- .views button{flex-direction:column;gap:0;font-size:12.5px;line-height:1.2;padding:6px 2px;min-height:56px;border:0;background:none}
- .views button span{font-size:20px}
+ .views{overflow-x:auto;scrollbar-width:none}.views button{flex:1 0 auto;min-width:50px;flex-direction:column;gap:0;font-size:11px;line-height:1.2;padding:6px 1px;min-height:54px;border:0;background:none;white-space:nowrap}.views .badge{right:2px}
+ .views button span{font-size:19px}
  .views button[aria-current]{background:var(--sand);color:var(--ink);border:0}
  header.band{padding-block:14px 16px}
  main.band{padding-block:6px 20px}
@@ -289,9 +304,11 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
  <div class="wrap">
   <nav class="views" aria-label="Sections">
    <button data-view="cal" aria-current="page"><span aria-hidden="true">📅</span>Calendar</button>
-   <button data-view="food"><span aria-hidden="true">🥕</span>Food menu</button>
+   <button data-view="food"><span aria-hidden="true">🥕</span>Food</button>
    <button data-view="room"><span aria-hidden="true">🌡</span>Room</button>
    <button data-view="free"><span aria-hidden="true">🙋</span>Who's free</button>
+   <button data-view="swap"><span aria-hidden="true">🔄</span>Swaps<b class="badge" hidden></b></button>
+   <button data-view="cam"><span aria-hidden="true">📷</span>QR &amp; cam</button>
    <button data-view="more"><span aria-hidden="true">☰</span>More</button>
   </nav>
   <p id="status" role="status"></p>
@@ -337,6 +354,27 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
     <div class="selp" id="selp"></div>
    </div>
   </section>
+  <section class="view" id="v-swap" hidden>
+   <div class="sec"><h2>Swaps &amp; help</h2><span class="sub">Ask someone to swap a duty day, or to come and help.</span></div>
+   <form class="card rqform" id="q-form">
+    <p style="margin:0">Asking as <b id="q-who"></b></p>
+    <div class="two"><label for="q-type">What do you need?<select id="q-type"><option value="swap">Swap my duty day (someone takes it)</option><option value="help">Help on a duty day (someone joins)</option></select></label>
+    <label for="q-day">Day<input type="date" id="q-day"></label></div>
+    <label for="q-note">Message (optional)<input id="q-note" maxlength="200" autocomplete="off" placeholder="e.g. conference that week, can swap for any day"></label>
+    <div class="btns" style="justify-content:flex-start;align-items:center"><button class="pri" id="q-send">Send request</button><span class="sub" id="q-msg"></span></div>
+   </form>
+   <h3 style="margin:18px 0 8px">Open requests</h3><ul class="rqlist" id="q-open"></ul>
+   <h3 style="margin:18px 0 8px">Recent</h3><ul class="rqlist" id="q-done"></ul>
+  </section>
+  <section class="view" id="v-cam" hidden>
+   <div class="sec"><h2>QR code &amp; camera</h2></div>
+   <div class="camg">
+    <div class="card qrc"><h3 style="margin:0">Open NMR Clinic Care</h3><div class="qr"><svg role="img" aria-label="QR code for nmr-care.netlify.app" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path stroke="#1c1210" d="M2 2.5h7m2 0h2m1 0h1m1 0h2m6 0h7m-29 1h1m5 0h1m3 0h4m3 0h4m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h3m1 0h1m2 0h3m4 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m1 0h2m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h1m1 0h1m3 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h1m4 0h4m1 0h2m2 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-19 1h6m1 0h1m2 0h1m-20 1h1m2 0h1m1 0h1m1 0h1m3 0h1m2 0h2m1 0h1m2 0h1m1 0h2m1 0h1m-26 1h2m2 0h1m4 0h1m1 0h1m1 0h1m1 0h3m3 0h3m2 0h2m-28 1h1m1 0h1m1 0h3m2 0h1m1 0h1m4 0h2m1 0h2m4 0h1m1 0h1m-29 1h2m1 0h3m4 0h3m4 0h2m2 0h1m1 0h3m1 0h2m-28 1h1m4 0h2m2 0h2m1 0h2m2 0h1m1 0h2m2 0h1m1 0h1m2 0h1m-26 1h1m1 0h1m1 0h2m1 0h1m2 0h1m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h1m-29 1h3m1 0h1m1 0h6m1 0h3m1 0h1m4 0h1m1 0h1m3 0h1m-27 1h1m1 0h1m2 0h1m3 0h7m1 0h3m1 0h1m1 0h1m1 0h1m-24 1h1m1 0h2m10 0h1m1 0h2m5 0h2m-29 1h2m2 0h2m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h4m1 0h1m1 0h1m-27 1h5m1 0h1m2 0h1m1 0h2m1 0h1m6 0h1m1 0h1m2 0h1m-27 1h1m1 0h2m1 0h1m1 0h2m2 0h2m2 0h4m3 0h2m1 0h2m-29 1h3m3 0h1m1 0h1m1 0h1m1 0h2m1 0h1m1 0h1m2 0h5m2 0h2m-21 1h5m2 0h6m3 0h1m1 0h1m1 0h1m-29 1h7m2 0h2m1 0h5m1 0h3m1 0h1m1 0h1m2 0h2m-29 1h1m5 0h1m2 0h1m6 0h1m2 0h2m3 0h2m2 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m2 0h2m2 0h1m2 0h6m2 0h1m-28 1h1m1 0h3m1 0h1m5 0h1m1 0h1m3 0h1m4 0h1m2 0h2m-28 1h1m1 0h3m1 0h1m2 0h1m3 0h3m1 0h1m1 0h3m5 0h2m-29 1h1m5 0h1m1 0h1m1 0h2m2 0h5m1 0h2m1 0h1m1 0h1m1 0h2m-29 1h7m4 0h1m4 0h2m1 0h3m2 0h2m1 0h1"/></svg></div><p style="margin:0"><b>nmr-care.netlify.app</b></p>
+     <div class="btns" style="justify-content:center"><button id="c-copy">Copy link</button><button id="c-share" hidden>Share…</button></div><p class="sub" id="c-msg" style="margin:0">Scan with a phone camera. Ask the lab for the login.</p></div>
+    <div class="card"><h3 style="margin:0 0 10px">📷 Animal camera</h3><div id="c-cams"></div>
+     <details id="c-addd"><summary>＋ Add a camera link</summary><form id="c-form" class="rqform" style="margin-top:8px"><label for="c-name">Name<input id="c-name" maxlength="60" autocomplete="off" placeholder="e.g. Colony room camera"></label><label for="c-url">Link<input id="c-url" type="url" inputmode="url" autocomplete="off" placeholder="https://…"></label><div class="btns" style="justify-content:flex-start"><button class="pri">Save</button></div></form></details></div>
+   </div>
+  </section>
   <section class="view" id="v-more" hidden>
    <div class="tabs" role="tablist" aria-label="More views">
     <button role="tab" data-tab="mine" aria-selected="true">My next shifts</button>
@@ -350,6 +388,12 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
    <div class="tp card" id="tp-io" role="tabpanel" hidden>
     <div class="io">
      <div class="iob">
+      <h3>Spreadsheet (Excel)</h3>
+      <p class="sub">Everything in one Excel file, one tab each: Roster, Away, Notes, Requests, Food menu, Tasks. A supervisor can edit it and upload it below to update the app. The Google Sheet is also updated after every change, and an Excel copy is saved to Google Drive every night.</p>
+      <div><button class="pri" id="xl-go">Download spreadsheet</button></div>
+      <p class="sub" id="xl-msg"></p>
+     </div>
+     <div class="iob">
       <h3>Export to CSV</h3>
       <p class="sub">Download the roster as a CSV file that opens in Excel. One row per day, with who is away that day.</p>
       <label for="x-range">Which days<select id="x-range"><option value="all">Everything</option><option value="month">The month shown in the calendar</option><option value="future">From today on</option></select></label>
@@ -357,9 +401,9 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
       <p class="sub" id="x-msg"></p>
      </div>
      <div class="iob">
-      <h3>Import from CSV</h3>
+      <h3>Upload a spreadsheet or CSV</h3>
       <p class="sub">Load a CSV exported from here (editing it in Excel is fine) or the old roster sheet. You will see every change before anything is saved. Days not in the file are left alone.</p>
-      <label for="i-file">CSV file<input type="file" id="i-file" accept=".csv,text/csv"></label>
+      <label for="i-file">CSV file<input type="file" id="i-file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
       <div id="i-prev"></div>
      </div>
      <div class="iob">
@@ -387,6 +431,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
  <form id="ef">
   <h2 id="e-h">Edit day</h2>
   <div id="e-info" class="ppl"></div>
+  <ul id="e-extra" class="exl"></ul>
   <label for="e-duty">On duty (initials, separated by commas)<input id="e-duty" autocomplete="off"></label>
   <label for="e-train">Training / sign-off<input id="e-train" autocomplete="off" placeholder="e.g. ZG1, CC signoff"></label>
   <div id="e-menu" class="facts"></div>
@@ -428,7 +473,7 @@ const outT=v=>{const x=num(v);return x!==null&&(x<TR[0]||x>TR[1])},outH=v=>{cons
 const fmtT=v=>num(v)===null?'':num(v)+'°',fmtH=v=>num(v)===null?'':num(v)+'%';
 const climate=d=>(num(d.temp)!==null||num(d.hum)!==null)?`<span class="th" title="Room ${esc(fmtT(d.temp)||'?')}C, humidity ${esc(fmtH(d.hum)||'?')}"><span class="${outT(d.temp)?'x':''}">${esc(fmtT(d.temp))}</span><span class="${outH(d.hum)?'x':''}">${esc(fmtH(d.hum))}</span></span>`:'';
 const washShort=w=>{const m=/colony\s*(\d)\s*-?\s*(.*)/i.exec(w||'');return m?'C'+m[1]+' '+(/whole/i.test(m[2])?'whole':m[2].trim()):String(w||'')};
-let scrolled='',days={},away=[],notes=[],db=null,canWrite=true,lastDay=tk(),hl='me',sel=null,editing='';
+let scrolled='',days={},away=[],notes=[],reqs=[],cams=[],db=null,canWrite=true,lastDay=tk(),hl='me',sel=null,editing='';
 let cur=dOf(tk());cur.setDate(1);
 let me='';try{me=localStorage.getItem('nmr_me')||'';hl=localStorage.getItem('nmr_hl')||'me'}catch(e){}
 const only=()=>hl!=='all'&&me?me:'';
@@ -493,6 +538,7 @@ function renderTop(){
  if(d.issues)h.push(`<p class="hn iss">Issue: ${esc(d.issues)}</p>`);
  if(d.note)h.push(`<p class="hn">${esc(d.note)}</p>`);
  if(aw.length)h.push(`<p class="hn">Away today: ${esc(aw.join(', '))}</p>`);
+ reqs.filter(r=>r.status==='open'&&r.day>=t&&r.day<=add(t,14)).sort((a,b)=>a.day<b.day?-1:1).forEach(r=>h.push(`<p class="hn iss">${r.type==='swap'?'🔄':'🙋'} ${esc(r.who)} ${r.type==='swap'?'asks someone to swap':'needs help on'} ${nice(r.day)}. <button class="lnkb" data-view="swap">See Swaps</button></p>`));
  $('#tnote').innerHTML=h.join('');$('#hu').hidden=!h.length;
  const tdt=dOf(tm);$('#mlab').textContent='Tomorrow, '+WD[tdt.getDay()]+' '+MO[tdt.getMonth()]+' '+tdt.getDate();
  $('#ttom').innerHTML=`<div class="tchips">${td.length?td.map(p=>chip(p)).join(''):'<span class="hn red">Nobody yet</span>'}</div><p class="hn mu">Cage wash: ${esc(dm.wash||'none')}</p>`;
@@ -507,7 +553,7 @@ function renderCal(){
   const d=days[k]||{},duty=dutyOf(k),aw=awayOn(k),conf=duty.some(p=>aw.includes(p));
   const cls=[dd.getMonth()!==m?'out':'',k<t?'past':'',k===t?'today':'',!duty.length&&k>=t&&dd.getMonth()===m?'open':'',conf?'conf':''].join(' ');
   h+=`<button class="cell ${cls}" data-day="${k}" aria-label="${nice(k)}: ${esc(duty.join(', ')||'nobody')}">
-   <span class="top"><span class="dn">${dd.getDate()}</span>${d.issues?'<span class="isd" title="Issue noted"></span>':''}<span class="mk">${d.wash?`<span class="wm${washTask(d.wash)&&isDone(d,washTask(d.wash))?' ok':''}" title="Cage wash: ${esc(d.wash)}${washTask(d.wash)&&isDone(d,washTask(d.wash))?' (done)':''}">${washTask(d.wash)?`<b class="wi">${esc((tasks.find(t=>t.id===washTask(d.wash))||{}).icon||'🧽')}</b>`:drop}<span>${esc(washShort(d.wash))}</span></span>`:''}<span class="fm${d.food?' ok':''}" title="${d.food?'Food changed':'Food to change'}: ${esc(menuOf(k).join(', '))}">${bowl}<span>Food</span></span>${roomMk(d)}${taskIcons(d)?`<span class="tk">${taskIcons(d)}</span>`:''}</span></span>
+   <span class="top"><span class="dn">${dd.getDate()}</span>${d.issues?'<span class="isd" title="Issue noted"></span>':''}${reqOpen(k).length?`<span class="mkr" title="${esc(reqOpen(k).map(r=>r.who+(r.type==='swap'?' asks to swap':' asks for help')).join('; '))}">${reqOpen(k).some(r=>r.type==='swap')?'🔄':'🙋'}</span>`:''}${notesOn(k).length?`<span class="mkr${notesOn(k).every(n=>n.doneBy)?' dn2':''}" title="${esc(notesOn(k).map(n=>n.text+(n.doneBy?' (done by '+n.doneBy+')':'')).join('; '))}">📝</span>`:''}<span class="mk">${d.wash?`<span class="wm${washTask(d.wash)&&isDone(d,washTask(d.wash))?' ok':''}" title="Cage wash: ${esc(d.wash)}${washTask(d.wash)&&isDone(d,washTask(d.wash))?' (done)':''}">${washTask(d.wash)?`<b class="wi">${esc((tasks.find(t=>t.id===washTask(d.wash))||{}).icon||'🧽')}</b>`:drop}<span>${esc(washShort(d.wash))}</span></span>`:''}<span class="fm${d.food?' ok':''}" title="${d.food?'Food changed':'Food to change'}: ${esc(menuOf(k).join(', '))}">${bowl}<span>Food</span></span>${roomMk(d)}${taskIcons(d)?`<span class="tk">${taskIcons(d)}</span>`:''}</span></span>
    ${d.train?`<span class="tg">+ ${esc(d.train)}</span>`:''}
    <span class="ppl cp">${duty.length?duty.filter(p=>!only()||p===only()).map(p=>chip(p)).join(''):(k>=t&&dd.getMonth()===m?'<span class="need">Needs someone</span>':'')}</span></button>`;
  }
@@ -587,7 +633,7 @@ $('#r-form').addEventListener('submit',e=>{e.preventDefault();if(!canWrite)retur
  const m=[];if(outT(d.temp))m.push(`temperature is outside ${TR[0]}–${TR[1]} °C`);if(outH(d.hum))m.push(`humidity is outside ${HR[0]}–${HR[1]} %`);
  $('#r-msg').textContent=m.length?'Saved. Note: '+m.join(' and ')+'.':'Saved.';$('#r-msg').className='sub'+(m.length?' bad':'');
  document.activeElement?.blur();save(k,d)});
-const DEFHELP="## Every day: 2 taps\n- **Today's tasks** shows only today's jobs: 🍲 food, 🌡️ temperature, 💧 humidity, and 🧽 whole cage or 🚽 toilet cage on cage-wash days. Tap an icon as you finish it, or tap **Done** at the bottom to mark them all. Tap again to undo.\n- Tap the 🌡️ reading next to **? Help** (or the **Room** tab), type the temperature (°C) and humidity (%), tap **Save**. SOP range: 28–31 °C and 40–60 %. A red warning means follow the SOP and tell the colony manager.\n\n## The top of the page\n- **I am**: pick your initials once. The calendar and Who's free then show only you; choose **Show: Everyone** to see the whole lab.\n- **On duty today** and **Tomorrow**: who is on duty, training, cage wash.\n- **Heads-up** appears only when something needs attention.\n- **Notes & reminders**: type a note, pick a date if it is a reminder, tap **Add**. It turns pink on that day. Tap ✓ when it is done.\n\n## The tabs\n- **Calendar**: each day shows who is on duty, the cage wash, the food bowl (green when changed) and icons for jobs done, including 🌡️ and 💧 once the room is recorded. Tap a day to edit it.\n- **Food menu**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and the last 30 days.\n- **Who's free**: who is away and when.\n- **More**: my shifts, shift counts, issues, and Import / export.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Tap icons under **Done this day** to tick or untick them; change duty, training, cage wash, issues or a note.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Who's free**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: use a private / incognito window.";
+const DEFHELP="## Every day: 2 taps\n- **Today's tasks** shows only today's jobs: 🍲 food, 🌡️ temperature, 💧 humidity, and 🧽 whole cage or 🚽 toilet cage on cage-wash days. Tap an icon as you finish it, or tap **Done** at the bottom to mark them all. Tap again to undo.\n- Tap the 🌡️ reading next to **? Help** (or the **Room** tab), type the temperature (°C) and humidity (%), tap **Save**. SOP range: 28–31 °C and 40–60 %. A red warning means follow the SOP and tell the colony manager.\n\n## The top of the page\n- **I am**: pick your initials once. The calendar and Who's free then show only you; choose **Show: Everyone** to see the whole lab.\n- **On duty today** and **Tomorrow**: who is on duty, training, cage wash.\n- **Heads-up** appears only when something needs attention.\n- **Notes & reminders**: type a note, pick a date if it is a reminder, tap **Add**. It shows on that calendar day (📝) and in the spreadsheet. Whoever handles it taps **Taken care of**, which records their initials.\n\n## The tabs\n- **Calendar**: each day shows who is on duty, the cage wash, the food bowl (green when changed) and icons for jobs done, including 🌡️ and 💧 once the room is recorded. Tap a day to edit it.\n- **Food menu**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and the last 30 days.\n- **Who's free**: who is away and when.\n- **More**: my shifts, shift counts, issues, and Import / export.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Tap icons under **Done this day** to tick or untick them; change duty, training, cage wash, issues or a note.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Who's free**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Swap a day or ask for help\n- Set **I am** to your initials, open **Swaps**.\n- Choose **Swap my duty day** (someone takes it over) or **Help on a duty day** (someone joins you), pick the day, add a message, tap **Send request**.\n- Everyone sees it in Swaps (red number), in Heads-up and as 🔄 / 🙋 on the calendar day.\n- To take it: open **Swaps** and tap **I'll take this day** or **I'll join**. The roster updates by itself.\n\n## QR code and camera\n- **QR & cam** shows the QR code and link to share the app.\n- Tap a 📷 camera button to watch the animals. Add a camera link with **＋ Add a camera link**.\n\n## Spreadsheet\n- **More → Import / export → Download spreadsheet** gives one Excel file with every tab: Roster, Away, Notes, Requests, Food menu, Tasks.\n- Edit it in Excel and upload it with **Upload a spreadsheet or CSV**. The app lists every change first; nothing is saved until you tap **Import these changes**.\n- The Google Sheet updates after every change, and an Excel copy is saved to Google Drive every night.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: use a private / incognito window.";
 let helpText=DEFHELP;
 const loadHelp=s=>{const v=s.exists?s.data():null;helpText=v&&typeof v.text==='string'&&v.text.trim()?v.text:DEFHELP;if($('#help-ed').hidden)renderHelp()};
 const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
@@ -604,18 +650,73 @@ $('#help-save').addEventListener('click',async()=>{const t=$('#help-t').value.tr
 $('#helpb').addEventListener('click',()=>{helpEd(false);renderHelp();$('#help').showModal()});
 $('#help-x').addEventListener('click',()=>$('#help').close());
 $('#help').addEventListener('click',e=>{if(e.target.id==='help')$('#help').close()});
-function renderNotes(){const t=tk();
- const ls=[...notes].sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:b.at-a.at);
- $('#nlist').innerHTML=ls.length?ls.map(n=>{const due=n.due&&n.due<=t,x=n.due?dOf(n.due):null;
-  return`<li class="${due?'due':''}"><span><span class="nt">${esc(n.text)}</span><span class="nm">${n.due?(n.due<t?'Was due ':n.due===t?'Today, ':'On ')+WD[x.getDay()]+' '+MO[x.getMonth()]+' '+x.getDate():''}${n.due&&n.by?' · ':''}${n.by?'by '+esc(n.by):''}</span></span>${canWrite?`<button class="ndone" data-ndel="${esc(n.id)}" aria-label="Done, remove this note" title="Done: remove">✓</button>`:''}</li>`}).join(''):'<li class="mu">No notes. Add one below.</li>';
+const noteDay=n=>n.due||n.day||(n.at?keyOf(new Date(n.at)):tk());
+const notesOn=k=>notes.filter(n=>noteDay(n)===k);
+function renderNotes(){const t=tk(),now=Date.now();
+ const open=notes.filter(n=>!n.doneBy).sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:b.at-a.at);
+ const done=notes.filter(n=>n.doneBy&&now-(n.doneAt||0)<3*864e5).sort((a,b)=>b.doneAt-a.doneAt);
+ const li=n=>{const due=!n.doneBy&&n.due&&n.due<=t,x=n.due?dOf(n.due):null,dd=n.doneAt?new Date(n.doneAt):null;
+  return`<li class="${due?'due':''}${n.doneBy?' done':''}"><span><span class="nt">${esc(n.text)}</span><span class="nm">${n.due?(n.due<t?'Was due ':n.due===t?'Today, ':'On ')+WD[x.getDay()]+' '+MO[x.getMonth()]+' '+x.getDate():''}${n.due&&n.by?' · ':''}${n.by?'added by '+esc(n.by):''}</span>${n.doneBy?`<span class="nd">✓ Taken care of by ${esc(n.doneBy)}${dd?', '+WD[dd.getDay()]+' '+MO[dd.getMonth()]+' '+dd.getDate():''}</span>`:''}</span>
+   ${canWrite?(n.doneBy?`<span class="nb"><button class="lnkb" data-nundo="${esc(n.id)}">Undo</button><button class="ndel" data-ndel="${esc(n.id)}" aria-label="Remove this note" title="Remove">×</button></span>`:`<button class="ncare" data-ncare="${esc(n.id)}">Taken care of</button>`):''}</li>`};
+ $('#nlist').innerHTML=open.length||done.length?[...open,...done].map(li).join(''):'<li class="mu">No notes. Add one below.</li>';
  $('#n-form').hidden=!canWrite}
 $('#n-form').addEventListener('submit',async e=>{e.preventDefault();if(!canWrite)return;const text=$('#n-text').value.trim();if(!text){$('#n-text').focus();return}
- const n={text:text.slice(0,300),due:$('#n-due').value||'',by:me||'',at:Date.now()};if(!n.due)delete n.due;if(!n.by)delete n.by;
+ const n={text:text.slice(0,300),due:$('#n-due').value||'',day:$('#n-due').value||tk(),by:me||'',at:Date.now()};if(!n.due)delete n.due;if(!n.by)delete n.by;
  $('#n-text').value='';$('#n-due').value='';
  try{await db.collection('notes').add(n);st('')}catch(x){st('Could not save the note.')}});
-$('#nlist').addEventListener('click',async e=>{const b=e.target.closest('[data-ndel]');if(!b)return;
- try{await db.collection('notes').doc(b.dataset.ndel).delete()}catch(x){st('Could not remove the note.')}});
-function render(){renderMenu();renderNotes();renderTop();renderRoom();renderCal();renderTl();renderCards();renderMe()}
+const noteDoc=n=>{const v={text:n.text,day:noteDay(n),at:n.at};if(n.due)v.due=n.due;if(n.by)v.by=n.by;if(n.doneBy){v.doneBy=n.doneBy;v.doneAt=n.doneAt}return v};
+$('#nlist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ncare){if(!me){st('Pick your initials in "I am" at the top first, so everyone knows who took care of it.');$('#me').focus();return}
+  const n=notes.find(x=>x.id===b.dataset.ncare);if(!n)return;try{await db.collection('notes').doc(n.id).set({...noteDoc(n),doneBy:me,doneAt:Date.now()});st('')}catch(x){st('Could not save.')}return}
+ if(b.dataset.nundo){const n=notes.find(x=>x.id===b.dataset.nundo);if(!n)return;const v=noteDoc(n);delete v.doneBy;delete v.doneAt;try{await db.collection('notes').doc(n.id).set(v)}catch(x){st('Could not save.')}return}
+ if(b.dataset.ndel){if(!confirm('Remove this note? It also disappears from the calendar and the spreadsheet.'))return;try{await db.collection('notes').doc(b.dataset.ndel).delete()}catch(x){st('Could not remove the note.')}}});
+
+// ---------- swap and help requests
+const reqOpen=k=>reqs.filter(r=>r.day===k&&r.status==='open');
+async function putOps(ops){if(db.batch)return db.batch(ops);for(const o of ops)await(o.data===null?db.doc(o.path).delete():db.doc(o.path).set(o.data))}
+const reqDoc=r=>{const v={type:r.type,day:r.day,who:r.who,status:r.status,at:r.at};if(r.note)v.note=r.note;if(r.by){v.by=r.by;v.byAt=r.byAt}return v};
+function renderSwaps(){const t=tk();
+ $('#q-who').innerHTML=me?chip(me):'<span class="bad">pick your initials in "I am" at the top first</span>';
+ $('#q-form').hidden=!canWrite;$('#q-send').disabled=!me;$('#q-day').min=t;
+ if(!$('#q-day').value&&me){for(let k=t,i=0;i<90;i++,k=add(k,1))if(dutyOf(k).includes(me)){$('#q-day').value=k;break}}
+ const open=reqs.filter(r=>r.status==='open'&&r.day>=t).sort((a,b)=>a.day<b.day?-1:1);
+ const past=reqs.filter(r=>!(r.status==='open'&&r.day>=t)).sort((a,b)=>(b.byAt||b.at)-(a.byAt||a.at)).slice(0,12);
+ const li=r=>{const op=r.status==='open'&&r.day>=t;
+  return`<li class="rq ${op?'open':r.status}"><div><b>${r.type==='swap'?'🔄 Swap':'🙋 Help needed'}</b> · ${nice(r.day)} · ${chip(r.who)}<span class="nm">on duty: ${esc(dutyOf(r.day).join(', ')||'nobody')}</span>${r.note?`<span class="nt">“${esc(r.note)}”</span>`:''}${r.status==='taken'?`<span class="nd">✓ ${r.type==='swap'?'Taken over':'Joined'} by ${esc(r.by)}</span>`:r.status==='cancelled'?'<span class="nm">Cancelled</span>':!op?'<span class="nm">Day has passed</span>':''}</div>
+   <div class="btns">${op&&canWrite&&me!==r.who?`<button class="pri" data-qtake="${esc(r.id)}">${r.type==='swap'?"I'll take this day":"I'll join"}</button>`:''}${op&&canWrite?`<button data-qx="${esc(r.id)}">Cancel</button>`:''}</div></li>`};
+ $('#q-open').innerHTML=open.length?open.map(li).join(''):'<li class="mu">No open requests.</li>';
+ $('#q-done').innerHTML=past.length?past.map(li).join(''):'<li class="mu">Nothing yet.</li>';
+ const bd=document.querySelector('[data-view=swap] .badge');bd.textContent=open.length;bd.hidden=!open.length}
+$('#q-form').addEventListener('submit',async e=>{e.preventDefault();if(!canWrite||!me)return;const day=$('#q-day').value,m=$('#q-msg');
+ if(!day||day<tk()){m.textContent='Pick a day from today on.';m.className='sub bad';return}
+ const type=$('#q-type').value;if(type==='swap'&&!dutyOf(day).includes(me)&&!confirm(`You are not on duty on ${nice(day)}. Send the swap request anyway?`))return;
+ const r={type,day,who:me,status:'open',at:Date.now()},note=$('#q-note').value.trim();if(note)r.note=note.slice(0,200);
+ try{await db.collection('requests').add(r);$('#q-note').value='';m.textContent='Sent. Everyone can see it in Swaps and on the calendar.';m.className='sub'}catch(x){m.textContent='Could not send. Try again.';m.className='sub bad'}});
+$('#v-swap').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.qtake){if(!me){st('Pick your initials in "I am" at the top first.');return}const r=reqs.find(x=>x.id===b.dataset.qtake);if(!r)return;
+  const d={...(days[r.day]||{})},du=dutyOf(r.day);
+  if(!confirm(r.type==='swap'?`Take over ${r.who}'s duty on ${nice(r.day)}?`:`Join ${r.who} on duty on ${nice(r.day)}?`))return;
+  if(r.type==='swap'){d.duty=[...du.filter(p=>p!==r.who),...(du.includes(me)?[]:[me])];d.was='was '+du.join(', ')}else d.duty=du.includes(me)?du:[...du,me];
+  try{await putOps([{path:'days/'+r.day,data:{...d,date:r.day,updated:Date.now()}},{path:'requests/'+r.id,data:{...reqDoc(r),status:'taken',by:me,byAt:Date.now()}}]);st('')}catch(x){st('Could not save. Try again.')}return}
+ if(b.dataset.qx){const r=reqs.find(x=>x.id===b.dataset.qx);if(!r||!confirm('Cancel this request?'))return;
+  try{await db.collection('requests').doc(r.id).set({...reqDoc(r),status:'cancelled',byAt:Date.now()})}catch(x){st('Could not save. Try again.')}}});
+
+// ---------- QR and camera links
+function renderCam(){
+ $('#c-cams').innerHTML=cams.length?cams.map((c,i)=>`<div class="camr"><a class="camb" href="${esc(c.url)}" target="_blank" rel="noopener">📷 ${esc(c.name||'Camera')}</a>${canWrite?`<button class="ndel" data-cdel="${i}" aria-label="Remove ${esc(c.name||'camera')} link" title="Remove">×</button>`:''}</div>`).join(''):'<p class="sub" style="margin:0 0 8px">No camera link yet. Add the link to the camera\'s live view (the address you open in a browser).</p>';
+ $('#c-addd').hidden=!canWrite;$('#c-share').hidden=!navigator.share}
+const saveCams=async()=>{try{await db.doc('settings/links').set({cams});st('')}catch(x){st('Could not save the camera link.')}};
+$('#c-form').addEventListener('submit',e=>{e.preventDefault();const url=$('#c-url').value.trim(),name=$('#c-name').value.trim()||'Camera';
+ if(!/^https?:\/\/\S+$/i.test(url)){$('#c-url').focus();st('The camera link must start with http:// or https://');return}
+ cams=[...cams,{name:name.slice(0,60),url:url.slice(0,500)}];$('#c-url').value='';$('#c-name').value='';$('#c-addd').open=false;renderCam();saveCams()});
+$('#c-cams').addEventListener('click',e=>{const b=e.target.closest('[data-cdel]');if(!b)return;if(!confirm('Remove this camera link?'))return;cams=cams.filter((_,i)=>i!==+b.dataset.cdel);renderCam();saveCams()});
+const SITE='https://nmr-care.netlify.app';
+$('#c-copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(SITE);$('#c-msg').textContent='Link copied.'}catch(x){$('#c-msg').textContent=SITE}});
+$('#c-share').addEventListener('click',()=>navigator.share&&navigator.share({title:'NMR Clinic Care',url:SITE}).catch(()=>{}));
+const loadLinks=s=>{const v=s.exists?s.data():null;cams=v&&Array.isArray(v.cams)?v.cams.filter(c=>c&&/^https?:\/\//i.test(String(c.url||''))).map(c=>({name:String(c.name||''),url:String(c.url)})):[];renderCam()};
+const loadReqs=s=>{reqs=s.docs.map(x=>{const v=x.data()||{};return{id:x.id,type:v.type==='help'?'help':'swap',day:String(v.day||''),who:String(v.who||''),note:String(v.note||''),status:['open','taken','cancelled'].includes(v.status)?v.status:'open',by:String(v.by||''),at:+v.at||0,byAt:+v.byAt||0}}).filter(r=>/^\d{4}-\d\d-\d\d$/.test(r.day)&&r.who);render()};
+
+function render(){renderMenu();renderNotes();renderSwaps();renderTop();renderRoom();renderCal();renderTl();renderCards();renderMe()}
 
 async function save(k,d){
  if(!db)return;
@@ -626,6 +727,7 @@ function openDay(k){
  editing=k;const d=days[k]||{},duty=dutyOf(k),aw=awayOn(k);
  $('#e-h').textContent=nice(k);
  $('#e-info').innerHTML=(duty.length?duty.map(p=>chip(p)).join(''):'<span class="need">Needs someone</span>')+(aw.length?aw.map(p=>`<span class="ac">${esc(p)}</span>`).join('')+'<span class="sub">away</span>':'');
+ $('#e-extra').innerHTML=[...notesOn(k).map(n=>`<li>📝 ${esc(n.text)}${n.doneBy?` <span class="ok">✓ ${esc(n.doneBy)}</span>`:''}</li>`),...reqs.filter(r=>r.day===k&&r.status!=='cancelled').map(r=>`<li>${r.type==='swap'?'🔄':'🙋'} ${esc(r.who)} ${r.type==='swap'?'asks to swap':'asks for help'}${r.status==='taken'?` <span class="ok">✓ ${esc(r.by)}</span>`:''}</li>`)].join('');
  $('#e-menu').innerHTML=menuOf(k).map(f=>fp(f,dcol(k))).join('');
  $('#e-duty').value=duty.join(', ');$('#e-train').value=d.train||'';$('#e-wash').value=d.wash||'';renderTasks(checks().map(c=>c.id).filter(id=>isDone(d,id)));$('#e-addd').open=false;$('#e-tname').value='';$('#e-temp').value=d.temp||'';$('#e-hum').value=d.hum||'';chkClimate();$('#e-iss').value=d.issues||'';$('#e-note').value=d.note||'';
  ['#e-duty','#e-train','#e-temp','#e-hum','#e-wash','#e-iss','#e-note'].forEach(s=>$(s).disabled=!canWrite);$('#e-save').hidden=!canWrite;
@@ -734,14 +836,15 @@ async function download(filename,data,m){const dl={save:async({filename,data})=>
 function backupDocs(){const o={};
  Object.keys(days).sort().forEach(k=>o['days/'+k]=days[k]);
  away.forEach(a=>o['away/'+a.id]={who:a.who,from:a.from,to:a.to,why:a.why});
- notes.forEach(n=>{const v={text:n.text,at:n.at};if(n.due)v.due=n.due;if(n.by)v.by=n.by;o['notes/'+n.id]=v});
+ notes.forEach(n=>{o['notes/'+n.id]=noteDoc(n)});
+ reqs.forEach(r=>{o['requests/'+r.id]=reqDoc(r)});if(cams.length)o['settings/links']={cams};
  o['settings/menu']=menu;o['settings/tasks']={list:tasks};if(helpText!==DEFHELP)o['settings/help']={text:helpText};return o}
 function buildBackup(){const o=backupDocs();return '\ufeff'+['path,data',...Object.keys(o).map(p=>cq(p)+','+cq(JSON.stringify(o[p])))].join('\r\n')+'\r\n'}
 let rplan=null;
 $('#b-file').addEventListener('change',async e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;const el=$('#b-prev');
  try{const rows=parseCSV(await fl.text()),h=(rows[0]||[]).map(x=>String(x).trim().toLowerCase());
   if(h[0]!=='path'||h[1]!=='data'){el.innerHTML='<p class="sub bad">This is not a full backup file. Use "Import from CSV" above for a day-by-day CSV.</p>';return}
-  const docs={};for(const r of rows.slice(1)){const p=String(r[0]||'').trim();if(!/^(days\/\d{4}-\d\d-\d\d|away\/[\w-]{1,80}|notes\/[\w-]{1,80}|settings\/(menu|tasks|help))$/.test(p))continue;try{docs[p]=JSON.parse(r[1])}catch(x){}}
+  const docs={};for(const r of rows.slice(1)){const p=String(r[0]||'').trim();if(!/^(days\/\d{4}-\d\d-\d\d|away\/[\w-]{1,80}|notes\/[\w-]{1,80}|requests\/[\w-]{1,80}|settings\/(menu|tasks|help|links))$/.test(p))continue;try{docs[p]=JSON.parse(r[1])}catch(x){}}
   const now=backupDocs(),dk=Object.keys(docs).filter(p=>p.startsWith('days/')).sort();
   const gone=Object.keys(now).filter(p=>!(p in docs)&&!p.startsWith('settings/'));
   if(!dk.length){el.innerHTML='<p class="sub bad">That backup has no days in it.</p>';return}
@@ -758,6 +861,58 @@ async function applyRestore(){if(!rplan||!db)return;const{docs,gone}=rplan;rplan
  try{const fail=await writeMany(ops,el);el.innerHTML=fail?`<p class="sub bad">${fail} of ${ops.length} could not be saved. Try restoring the same file again.</p>`:`<p class="sub">Restored. Everyone sees the backup now.</p>`}
  catch(x){el.innerHTML='<p class="sub bad">The restore did not finish. Try again in a moment.</p>'}
  $('#b-file').value=''}
+// ---------- Excel workbook: the same tabs and columns as the Google Sheet
+async function loadXL(){if(window.XLSX)return window.XLSX;
+ for(const u of ['https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js','https://cdn.sheetjs.com/xlsx-0.20.3/package/dist/xlsx.full.min.js']){
+  try{await new Promise((res,rej)=>{const sc=document.createElement('script');sc.src=u;sc.onload=res;sc.onerror=rej;document.head.appendChild(sc)});if(window.XLSX)return window.XLSX}catch(e){}}
+ throw new Error('xlsx')}
+const WDAYS={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
+const isoAt=ms=>{if(!ms)return'';const d=new Date(ms);return keyOf(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function workbookRows(){
+ const roster=[CSVH.slice(0,-1)];
+ for(const k of exportKeys('all')){const d=days[k]||{};roster.push([k,WDF[dOf(k).getDay()],dutyOf(k).join(', '),d.train||'',d.wash||'',menuOf(k).join(', '),d.food?'yes':'',tasksOf(d).map(id=>tasks.find(t=>t.id===id)?.label||id).join(', '),d.temp||'',d.hum||'',d.issues||'',d.note||'',d.was||''])}
+ return{
+  Roster:roster,
+  Away:[['Who','From','To','Why','ID'],...[...away].sort((a,b)=>a.from<b.from?-1:1).map(a=>[a.who,a.from,a.to,a.why,a.id])],
+  Notes:[['Day','Note','Remind on','Added by','Taken care of by','Taken care of at','ID'],...[...notes].sort((a,b)=>noteDay(a)<noteDay(b)?-1:1).map(n=>[noteDay(n),n.text,n.due||'',n.by||'',n.doneBy||'',isoAt(n.doneAt),n.id])],
+  Requests:[['Day','Type','Asked by','Message','Status','Taken by','ID'],...[...reqs].sort((a,b)=>a.day<b.day?-1:1).map(r=>[r.day,r.type==='swap'?'Swap':'Help',r.who,r.note||'',r.status,r.by||'',r.id])],
+  'Food menu':[['Day','Foods'],...D7.map(w=>[WDAYS[w],(menu[w]||[]).join(', ')])],
+  Tasks:[['Icon','Task','ID'],...tasks.map(t=>[t.icon,t.label,t.id])]}}
+$('#xl-go').addEventListener('click',async()=>{const m=$('#xl-msg');m.textContent='Preparing…';
+ try{const X=await loadXL(),wb=X.utils.book_new(),rows=workbookRows();
+  for(const[n,r]of Object.entries(rows)){const ws=X.utils.aoa_to_sheet(r);ws['!cols']=r[0].map((h,i)=>({wch:Math.min(48,Math.max(String(h).length+2,...r.slice(1).map(x=>String(x[i]??'').length+1)))}));X.utils.book_append_sheet(wb,ws,n)}
+  const fn='nmr-clinic-care-'+tk()+'.xlsx';X.writeFile(wb,fn);m.textContent='Saved: '+fn}
+ catch(x){m.textContent=String(x&&x.message)==='xlsx'?'The Excel writer did not load. Check the connection and try again, or use Export to CSV.':'Could not make the spreadsheet. Try again.'}});
+const newId=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
+const cellStr=c=>c instanceof Date?keyOf(new Date(c.getTime()+12*36e5)):String(c??'').trim();
+async function readXL(fl){const X=await loadXL(),wb=X.read(await fl.arrayBuffer(),{cellDates:true});
+ const sheet=n=>{const nm=wb.SheetNames.find(x=>x.trim().toLowerCase()===n.toLowerCase());if(!nm)return null;
+  const r=X.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:''}).map(row=>row.map(cellStr));return r.filter((row,i)=>i===0||row.some(Boolean))};
+ const hdr=r=>{const h=r[0].map(x=>x.toLowerCase());return n=>h.indexOf(n.toLowerCase())};
+ const ops=[],lines=[],D=x=>pDate(x)||'';
+ // a whole-collection sheet: rows with an ID update that entry, rows without one are new, entries missing from the sheet are removed
+ const syncSet=(name,coll,cur,rowsToDocs,same)=>{const r=sheet(name);if(!r)return;const want=rowsToDocs(r,hdr(r));let a=0,c=0,d=0;
+  const ids=new Set();want.forEach(w=>{const id=w.id&&/^[\w-]{1,80}$/.test(w.id)&&!ids.has(w.id)?w.id:newId();ids.add(id);const old=cur.find(x=>x.id===id);
+   if(!old){a++;ops.push({path:coll+'/'+id,data:w.doc})}else if(!same(old,w.doc)){c++;ops.push({path:coll+'/'+id,data:w.doc})}});
+  cur.filter(x=>!ids.has(x.id)).forEach(x=>{d++;ops.push({path:coll+'/'+x.id,data:null})});
+  if(a||c||d)lines.push(`<li><b>${name}</b>: ${[a&&a+' added',c&&c+' changed',d&&`<span class="bad">${d} removed</span>`].filter(Boolean).join(', ')}</li>`)};
+ syncSet('Away','away',away,(r,c)=>r.slice(1).map(x=>({id:x[c('id')]||'',doc:{who:(x[c('who')]||'').toUpperCase(),from:D(x[c('from')]),to:D(x[c('to')])||D(x[c('from')]),why:x[c('why')]||'',at:Date.now()}})).filter(w=>w.doc.who&&w.doc.from),
+  (o,n)=>o.who===n.who&&o.from===n.from&&o.to===n.to&&o.why===n.why);
+ syncSet('Notes','notes',notes,(r,c)=>r.slice(1).map(x=>{const id=x[c('id')]||'',old=notes.find(n=>n.id===id),due=D(x[c('remind on')]);
+   const doc={text:x[c('note')]||'',day:D(x[c('day')])||due||tk(),at:old?old.at:Date.now()};if(due)doc.due=due;if(x[c('added by')])doc.by=x[c('added by')];
+   if(x[c('taken care of by')]){doc.doneBy=x[c('taken care of by')];doc.doneAt=old&&old.doneAt?old.doneAt:Date.now()}return{id,doc}}).filter(w=>w.doc.text),
+  (o,n)=>o.text===n.text&&noteDay(o)===n.day&&(o.due||'')===(n.due||'')&&(o.by||'')===(n.by||'')&&(o.doneBy||'')===(n.doneBy||''));
+ syncSet('Requests','requests',reqs,(r,c)=>r.slice(1).map(x=>{const id=x[c('id')]||'',old=reqs.find(q=>q.id===id),st0=(x[c('status')]||'open').toLowerCase();
+   const doc={type:/help/i.test(x[c('type')])?'help':'swap',day:D(x[c('day')]),who:(x[c('asked by')]||'').toUpperCase(),status:['open','taken','cancelled'].includes(st0)?st0:'open',at:old?old.at:Date.now()};
+   if(x[c('message')])doc.note=x[c('message')];if(x[c('taken by')]){doc.by=x[c('taken by')].toUpperCase();doc.byAt=old&&old.byAt?old.byAt:Date.now()}return{id,doc}}).filter(w=>w.doc.day&&w.doc.who),
+  (o,n)=>o.type===n.type&&o.day===n.day&&o.who===n.who&&o.status===n.status&&(o.note||'')===(n.note||'')&&(o.by||'')===(n.by||''));
+ const fm=sheet('Food menu');if(fm){const c=hdr(fm),m={...menu};fm.slice(1).forEach(x=>{const w=D7.find(k=>WDAYS[k].toLowerCase()===(x[c('day')]||'').toLowerCase()||k.toLowerCase()===(x[c('day')]||'').toLowerCase().slice(0,3));if(w)m[w]=(x[c('foods')]||'').split(/\s*[,;\n]\s*/).filter(Boolean)});
+  if(JSON.stringify(m)!==JSON.stringify(menu)){ops.push({path:'settings/menu',data:m});lines.push('<li><b>Food menu</b>: changed</li>')}}
+ const tsh=sheet('Tasks');if(tsh){const c=hdr(tsh),seen=new Set(),l=tsh.slice(1).map(x=>{const label=x[c('task')]||'';let id=x[c('id')]||'';if(!/^[\w-]{1,40}$/.test(id)||seen.has(id))id='t'+Math.random().toString(36).slice(2,8);seen.add(id);return{id,label:label.slice(0,60),icon:x[c('icon')]||'✅'}}).filter(t=>t.label);
+  DEFTASKS.forEach(t=>{if(!l.some(x=>x.id===t.id))l.push({...t})});
+  if(JSON.stringify(l)!==JSON.stringify(tasks)){ops.push({path:'settings/tasks',data:{list:l}});lines.push('<li><b>Tasks</b>: changed</li>')}}
+ const ro=sheet('Roster');const f=ro&&ro.length>1?readFile(ro):null;
+ showPlan(fl.name,f||{map:{},hasAway:false,fmt:'Spreadsheet'},{ops,lines})}
 function buildCSV(r){
  const rows=[CSVH.join(',')];
  for(const k of exportKeys(r)){const d=days[k]||{};
@@ -819,21 +974,22 @@ function planImport(f){
  return{ch,aw};
 }
 let plan=null;
-function showPlan(name,f){
+function showPlan(name,f,extra){
  const el=$('#i-prev');if(!f){el.innerHTML='<p class="sub bad">This file has no "Date" and "On duty" columns (or the old "Person" column), so it can\'t be read. Export a CSV from this page to see the expected layout.</p>';plan=null;return}
- plan=planImport(f);const{ch,aw}=plan;
+ plan=planImport(f);plan.extra=extra||{ops:[],lines:[]};const{ch,aw}=plan,ex=plan.extra;
  const nN=ch.filter(c=>c.type==='new').length,nC=ch.filter(c=>c.type==='changed').length,nX=ch.filter(c=>c.type==='cleared').length;
  const desc=c=>{const a=(c.od?dutyOf(c.k).join(', '):'')||'nobody',b=c.nd.duty.join(', ')||'nobody';
   return`<li><b>${nice(c.k)}</b>: ${c.type==='new'?'new day, on duty '+esc(b):c.type==='cleared'?'<span class="bad">all details removed</span>':a!==b?'on duty '+esc(a)+' → '+esc(b):'details changed'}</li>`};
  el.innerHTML=`<div class="ipv"><p style="margin:0"><b>${esc(name)}</b> (${esc(f.fmt)}, ${Object.keys(f.map).length} days)</p>
- ${ch.length||aw.length?`<p style="margin:0">${nC} days changed, ${nN} new${nX?`, <span class="bad">${nX} cleared</span>`:''}${aw.length?`; away dates updated for ${esc(aw.map(a=>a.who).join(', '))}`:''}.</p>
- <ul>${ch.map(desc).join('')}${aw.map(a=>`<li><b>${esc(a.who)}</b> away: ${a.before} → ${a.after} days in this period</li>`).join('')}</ul>
+ ${ch.length||aw.length||ex.ops.length?`<p style="margin:0">${nC} days changed, ${nN} new${nX?`, <span class="bad">${nX} cleared</span>`:''}${aw.length?`; away dates updated for ${esc(aw.map(a=>a.who).join(', '))}`:''}.</p>
+ <ul>${ex.lines.join('')}${ch.map(desc).join('')}${aw.map(a=>`<li><b>${esc(a.who)}</b> away: ${a.before} → ${a.after} days in this period</li>`).join('')}</ul>
  <div class="btns" style="justify-content:flex-start">${canWrite?'<button class="pri" id="i-ok">Import these changes</button>':'<span class="sub bad">You have view-only access, so you can\'t import.</span>'}<button id="i-x">Cancel</button></div>`:'<p style="margin:0">Nothing to change: the file matches the roster.</p>'}</div>`;
 }
 $('#i-file').addEventListener('change',async e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;
+ if(/\.xlsx?$/i.test(fl.name)){$('#i-prev').innerHTML='<p class="sub">Reading the spreadsheet…</p>';try{await readXL(fl)}catch(x){$('#i-prev').innerHTML='<p class="sub bad">Could not read that spreadsheet. '+(String(x&&x.message)==='xlsx'?'The Excel reader did not load; check the connection and try again.':'Download a fresh one from here to see the expected layout.')+'</p>'}return}
  try{const rows=parseCSV(await fl.text());showPlan(fl.name,rows.length?readFile(rows):null)}catch(x){$('#i-prev').innerHTML='<p class="sub bad">Could not read that file.</p>'}});
 async function applyPlan(){
- if(!plan||!db)return;const{ch,aw}=plan;plan=null;const el=$('#i-prev');const ops=[];
+ if(!plan||!db)return;const{ch,aw}=plan,ops=[...(plan.extra?plan.extra.ops:[])];plan=null;const el=$('#i-prev');
  for(const c of ch){const d={...c.nd};Object.keys(d).forEach(x=>{if(d[x]===''||d[x]===false||(Array.isArray(d[x])&&x!=='duty'&&!d[x].length))delete d[x]});
   ops.push(c.type==='cleared'?{path:'days/'+c.k,data:null}:{path:'days/'+c.k,data:{...d,date:c.k,updated:Date.now()}})}
  for(const a of aw){for(const id of a.del)ops.push({path:'away/'+id,data:null});
@@ -888,7 +1044,9 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
  db.doc('settings/menu').onSnapshot(s=>{if(s.exists){const v=s.data()||{};const m={...DEFMENU};D7.forEach(w=>{if(Array.isArray(v[w]))m[w]=v[w].map(String)});menu=m}else menu={...DEFMENU};if(!medit)render()});
  db.doc('settings/tasks').onSnapshot(s=>loadTasks(s));
  db.doc('settings/help').onSnapshot(s=>loadHelp(s));
- db.collection('notes').onSnapshot(s=>{notes=s.docs.map(x=>{const v=x.data()||{};return{id:x.id,text:String(v.text||''),due:String(v.due||''),by:String(v.by||''),at:+v.at||0}}).filter(n=>n.text);renderNotes()});
+ db.doc('settings/links').onSnapshot(s=>loadLinks(s));
+ db.collection('requests').onSnapshot(s=>loadReqs(s));
+ db.collection('notes').onSnapshot(s=>{notes=s.docs.map(x=>{const v=x.data()||{};return{id:x.id,text:String(v.text||''),due:String(v.due||''),day:String(v.day||''),by:String(v.by||''),at:+v.at||0,doneBy:String(v.doneBy||''),doneAt:+v.doneAt||0}}).filter(n=>n.text);renderNotes()});
  db.collection('away').onSnapshot(s=>{away=s.docs.map(x=>{const v=x.data()||{};const f=String(v.from||'');return{id:x.id,who:String(v.who||''),from:f,to:String(v.to||f),why:String(v.why||'')}}).filter(a=>a.who&&a.from);render()});
  notify();
  refresh().then(()=>{if($('#status').textContent.startsWith('Loading'))st('')});
