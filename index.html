@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NMR Clinic</title>
+<title>NMR Clinic Care</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -177,7 +177,7 @@ label{display:grid;gap:4px;font-size:14px;color:var(--mut)}
 .btns{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap}
 textarea{min-height:60px;resize:vertical}
 .foot{color:var(--mut);font-size:14px;margin:0}
-@media(max-width:720px){.cell{min-height:92px;padding:4px}.top{gap:3px}.today .dn{padding:0 5px}.isd{width:8px;height:8px;margin-top:5px}.wm span,.fm span,.tg,.awy{display:none}.chip{font-size:13px;padding:1px 4px}.wh{padding:4px;text-align:center}}
+@media(max-width:720px){.wm{display:none!important}.icr{font-size:10.5px;gap:1px}.cell{min-height:92px;padding:4px}.top{gap:3px}.today .dn{padding:0 5px}.isd{width:8px;height:8px;margin-top:5px}.wm span,.fm span,.tg,.awy{display:none}.chip{font-size:13px;padding:1px 4px}.wh{padding:4px;text-align:center}}
 @media(prefers-reduced-motion:no-preference){.cell.today{transition:box-shadow .3s}}
 .th{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;font-weight:600;line-height:1.15;color:var(--mut);font-variant-numeric:tabular-nums}
 .th .x{color:var(--warn)}
@@ -201,6 +201,23 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .nlist .nt{display:block;overflow-wrap:anywhere}.nlist .nm{display:block;font-size:13px;color:var(--mut)}.nlist li.due .nm{color:var(--warn);font-weight:600}
 .ndone{min-width:40px;min-height:40px;border-radius:50%;padding:0;font-size:18px}
 .nform{display:flex;gap:8px;flex-wrap:wrap}.nform #n-text{flex:1 1 220px;min-width:0}.nform #n-due{flex:0 0 auto}
+.icr{display:flex;flex-wrap:wrap;gap:2px;font-size:13px;line-height:1.15}
+.ici{filter:grayscale(1);opacity:.22;border-radius:4px}.ici.on{filter:none;opacity:1}.ici.due{filter:none;opacity:1;background:color-mix(in srgb,var(--pink) 45%,var(--bg))}
+.wm svg{display:none}.ici.bad{outline:2px solid var(--warn);border-radius:4px}
+.tirow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.tib{position:relative;width:54px;height:54px;padding:0;border-radius:14px;font-size:27px;line-height:1;background:var(--bg);border:1px solid var(--line);filter:grayscale(1);opacity:.5}
+.tib.due{border:2px dashed var(--pink);opacity:.75}
+.tib.on{filter:none;opacity:1;border:2px solid #2b8a3e;background:color-mix(in srgb,#2b8a3e 10%,var(--bg))}
+.tib.on::after{content:'✓';position:absolute;right:-6px;top:-6px;width:20px;height:20px;border-radius:50%;background:#2b8a3e;color:#fff;font-size:13px;line-height:20px;font-weight:700}
+.tib.bad{border-color:var(--warn)}.tib:disabled{cursor:default}.tib.on:disabled{opacity:1}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(92px,1fr));gap:8px}
+.tgw{position:relative;display:flex}
+.tgb{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:var(--bg);filter:grayscale(1);opacity:.55;text-align:center}
+.tgb .ti{font-size:26px;line-height:1}.tgb small{font-size:12px;line-height:1.2}
+.tgb[aria-pressed=true]{filter:none;opacity:1;border:2px solid #2b8a3e;background:color-mix(in srgb,#2b8a3e 10%,var(--bg))}
+.tgw .tdel{position:absolute;right:-6px;top:-6px;width:24px;height:24px;min-height:0;padding:0;border-radius:50%;font-size:15px;line-height:22px}
+.clim{font-variant-numeric:tabular-nums;white-space:nowrap}.clim.bad{border-color:var(--warn);color:var(--warn);font-weight:700}
+.lnkb{min-height:0;padding:2px 10px;font-size:14px;margin-left:6px}
 .rform{display:grid;gap:10px;max-width:520px}
 .rwrap{overflow-x:auto}.rtab{border-collapse:collapse;width:100%;max-width:720px;font-size:15px}
 .rtab th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
@@ -251,13 +268,13 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 <header class="band">
  <div class="wrap">
   <div class="hd">
-   <h1>NMR Clinic</h1>
-   <div style="display:flex;gap:10px;align-items:center"><label for="me" style="display:flex;gap:8px;align-items:center;color:var(--mut);font-size:15px">I am <select id="me"></select></label><button id="helpb" aria-haspopup="dialog" title="How to use NMR Clinic">? Help</button></div>
+   <h1>NMR Clinic Care</h1>
+   <div style="display:flex;gap:10px;align-items:center"><label for="me" style="display:flex;gap:8px;align-items:center;color:var(--mut);font-size:15px">I am <select id="me"></select></label><button id="helpb" aria-haspopup="dialog" title="How to use NMR Clinic Care">? Help</button><button id="tclim" class="clim" title="Today's room temperature and humidity: tap to record"></button></div>
   </div>
   <div class="now">
    <div class="pn duty"><p class="lab" id="tlab">On duty today</p><div class="big" id="tnames">Loading…</div><p class="sm" id="ttrain"></p></div>
    <div class="pn tom"><p class="lab" id="mlab">Tomorrow</p><div id="ttom"></div></div>
-   <div class="pn wide"><div class="tkh"><p class="lab">Today's tasks</p><button class="fbtn" id="t-done">Mark done</button></div><div id="ttasks"></div></div>
+   <div class="pn wide"><div class="tkh"><p class="lab">Today's tasks</p><span class="sub" id="tcount"></span></div><div id="ttasks" class="tirow"></div></div>
    <div class="pn wide"><p class="lab">Notes &amp; reminders</p><ul id="nlist" class="nlist"></ul>
     <form id="n-form" class="nform"><input id="n-text" maxlength="300" autocomplete="off" placeholder="Add a note or reminder…" aria-label="Note or reminder"><input type="date" id="n-due" aria-label="Remind on (optional)" title="Remind on (optional)"><button class="pri" id="n-add">Add</button></form></div>
    <div class="pn wide" id="hu" hidden><p class="lab">Heads-up</p><div id="tnote"></div></div>
@@ -277,7 +294,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
   <section class="view" id="v-cal">
    <div class="sec">
     <h2 id="mtitle">Month</h2>
-    <label for="hl" style="display:flex;gap:6px;align-items:center">Highlight <select id="hl"><option value="">Everyone</option><option value="me">Only me</option></select></label>
+    <label for="hl" style="display:flex;gap:6px;align-items:center">Show <select id="hl"><option value="me">Only me</option><option value="all">Everyone</option></select></label>
     <div class="nav"><button id="prev" aria-label="Previous month">‹</button><button id="tod">Today</button><button id="next" aria-label="Next month">›</button></div>
    </div>
    <div class="cal" id="cal"></div>
@@ -309,6 +326,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
   </section>
   <section class="view" id="v-free" hidden>
    <div class="sec"><h2>Who's free</h2></div>
+   <p class="sub" id="tlf" style="margin:0 0 8px;display:flex;align-items:center;gap:6px;flex-wrap:wrap"></p>
    <div id="freep">
     <p class="sub" style="margin:0 0 10px">Tap a start day and an end day in your row to mark yourself away. Tap a grey bar to see or remove it.</p>
     <div class="tl"><div class="tlg" id="tl"></div></div>
@@ -355,7 +373,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 </main>
 <dialog id="help" aria-labelledby="help-h">
  <div class="hlp">
-  <div class="hlph"><h2 id="help-h" style="margin:0">How to use NMR Clinic</h2><button id="help-x" aria-label="Close help">Close</button></div>
+  <div class="hlph"><h2 id="help-h" style="margin:0">How to use NMR Clinic Care</h2><button id="help-x" aria-label="Close help">Close</button></div>
   <div id="help-body"></div>
   <div id="help-ed" hidden><p class="sub" style="margin:0">"## " starts a section, "- " starts a line, **two stars** make bold. Everyone sees your changes.</p><textarea id="help-t" rows="18" style="width:100%;font-size:15px"></textarea><div class="btns" style="justify-content:flex-start"><button class="pri" id="help-save">Save help</button><button id="help-cancel">Cancel</button><button id="help-reset" style="margin-left:auto">Reset to original</button></div></div>
   <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px"><p class="sub" style="margin:0">Procedures follow the approved NMR SOP. Questions about the app: ask the colony manager.</p><button id="help-edit">Edit help</button></div>
@@ -369,8 +387,8 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
   <label for="e-train">Training / sign-off<input id="e-train" autocomplete="off" placeholder="e.g. ZG1, CC signoff"></label>
   <div id="e-menu" class="facts"></div>
   <fieldset class="tasks"><legend>Done this day</legend>
-   <label class="ck" for="e-food"><input type="checkbox" id="e-food"><span class="ti" aria-hidden="true">🍲</span>Food changed</label>
-   <div id="e-tasks" class="tlist"></div>
+   <p class="sub" style="margin:0 0 6px">Tap an icon to tick it. Tap again to untick.</p>
+   <div id="e-tasks" class="tgrid"></div>
    <details id="e-addd"><summary>＋ Add a task</summary>
     <div class="addt"><select id="e-icon" aria-label="Icon"></select><input id="e-tname" autocomplete="off" placeholder="Task name, e.g. Weighing" aria-label="Task name"><button type="button" id="e-tadd">Add</button></div>
    </details>
@@ -406,26 +424,37 @@ const outT=v=>{const x=num(v);return x!==null&&(x<TR[0]||x>TR[1])},outH=v=>{cons
 const fmtT=v=>num(v)===null?'':num(v)+'°',fmtH=v=>num(v)===null?'':num(v)+'%';
 const climate=d=>(num(d.temp)!==null||num(d.hum)!==null)?`<span class="th" title="Room ${esc(fmtT(d.temp)||'?')}C, humidity ${esc(fmtH(d.hum)||'?')}"><span class="${outT(d.temp)?'x':''}">${esc(fmtT(d.temp))}</span><span class="${outH(d.hum)?'x':''}">${esc(fmtH(d.hum))}</span></span>`:'';
 const washShort=w=>{const m=/colony\s*(\d)\s*-?\s*(.*)/i.exec(w||'');return m?'C'+m[1]+' '+(/whole/i.test(m[2])?'whole':m[2].trim()):String(w||'')};
-let scrolled='',days={},away=[],notes=[],db=null,canWrite=true,lastDay=tk(),hl='',sel=null,editing='';
+let scrolled='',days={},away=[],notes=[],db=null,canWrite=true,lastDay=tk(),hl='me',sel=null,editing='';
 let cur=dOf(tk());cur.setDate(1);
-let me='';try{me=localStorage.getItem('nmr_me')||''}catch(e){}
+let me='';try{me=localStorage.getItem('nmr_me')||'';hl=localStorage.getItem('nmr_hl')||'me'}catch(e){}
+const only=()=>hl!=='all'&&me?me:'';
 const st=m=>{$('#status').textContent=m||''};
 const dutyOf=k=>{const d=days[k];return d&&Array.isArray(d.duty)?d.duty.map(String):[]};
 const awayAt=(p,k)=>away.find(a=>a.who===p&&a.from<=k&&k<=a.to);
 const awayOn=k=>[...new Set(away.filter(a=>a.from<=k&&k<=a.to).map(a=>a.who))];
 const people=()=>{const s=new Set(Object.keys(FIX));Object.keys(days).forEach(k=>dutyOf(k).forEach(p=>s.add(p)));away.forEach(a=>s.add(a.who));if(me)s.add(me);return[...s].sort()};
-const chip=(p,cls='')=>`<span class="chip ${cls}${hl&&p!==me?' dim':''}" style="--c:${col(p)}">${esc(p)}</span>`;
+const chip=(p,cls='')=>`<span class="chip ${cls}" style="--c:${col(p)}">${esc(p)}</span>`;
 const drop='<svg><use href="#drop"/></svg>';
 const bowl='<svg><use href="#bowl"/></svg>';
 const D7=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const DEFMENU={Mon:['ProNutro Mix','Sweet potato','Apple','Celery'],Tue:['White potato','Carrot','Lettuce'],Wed:['ProNutro Mix','Sweet potato','Cucumber','Celery'],Thu:['White potato','Apple','Lettuce'],Fri:['ProNutro Mix','Sweet potato','Squash','Carrot'],Sat:['Corn (include cob)','Carrot','Grapes'],Sun:['Sweet potato','Pears or Squash','Banana, no peel']};
 let menu={...DEFMENU},medit=false,mdraft=null;
 // Day tasks shown as icons in the calendar corner. The list is shared (settings/tasks); people can add their own.
-const DEFTASKS=[{id:'whole',label:'Whole cage cleaned',icon:'🧽'},{id:'toilet',label:'Toilet cage cleaned',icon:'🚽'}];
+const DEFTASKS=[{id:'whole',label:'Whole cage cleaned',icon:'🧽'},{id:'toilet',label:'Toilet cage cleaned',icon:'🚽'},{id:'temp',label:'Temperature recorded',icon:'🌡️'},{id:'hum',label:'Humidity recorded',icon:'💧'}];
+const FOODCK={id:'food',label:'Food changed',icon:'🍲'};
 const ICONS=['🧽','🚽','🧹','🪣','💊','💉','⚖️','🩺','🐀','🧪','📦','🔧','✂️','🧤','📝','⭐','❗','✅'];
 let tasks=DEFTASKS.map(t=>({...t}));
 const tasksOf=d=>Array.isArray(d.tasks)?d.tasks.map(String):[];
-const taskIcons=d=>tasksOf(d).map(id=>tasks.find(t=>t.id===id)).filter(Boolean).map(t=>`<span title="${esc(t.label)}">${esc(t.icon)}</span>`).join('');
+const checks=()=>[FOODCK,...tasks];
+const isDone=(d,id)=>id==='food'?!!d.food:id==='temp'?(tasksOf(d).includes('temp')||num(d.temp)!==null):id==='hum'?(tasksOf(d).includes('hum')||num(d.hum)!==null):tasksOf(d).includes(id);
+const ckBad=(d,id)=>(id==='temp'&&outT(d.temp))||(id==='hum'&&outH(d.hum));
+const ckTitle=(d,t)=>t.id==='temp'&&num(d.temp)!==null?'Temperature '+fmtT(d.temp)+'C':t.id==='hum'&&num(d.hum)!==null?'Humidity '+fmtH(d.hum):t.label+(isDone(d,t.id)?': done':': not done');
+const icRow=d=>`<span class="icr">${checks().map(t=>`<span class="ici${isDone(d,t.id)?' on':''}${ckBad(d,t.id)?' bad':''}${!isDone(d,t.id)&&washTask(d.wash)===t.id?' due':''}" title="${esc(ckTitle(d,t))}${washTask(d.wash)===t.id?' · cage wash: '+esc(d.wash):''}">${esc(t.icon)}</span>`).join('')}</span>`;
+const taskIcons=icRow;
+// Tick or untick one icon for a day. A recorded temperature/humidity keeps its icon on.
+function toggleCk(d,id){d={...d};if(id==='food'){if(d.food)delete d.food;else d.food=true;return d}
+ let on=tasksOf(d);if(on.includes(id))on=on.filter(x=>x!==id);else if(!isDone(d,id))on=[...on,id];
+ if(on.length)d.tasks=on;else delete d.tasks;return d}
 const isDef=id=>DEFTASKS.some(t=>t.id===id);
 const FC=[['pronutro','#9c6b4a'],['sweet','#e8590c'],['white potato','#c9b37e'],['potato','#c9b37e'],['apple','#e03131'],['celery','#74b816'],['carrot','#f76707'],['lettuce','#94d82d'],['cucumber','#2b8a3e'],['squash','#f2b705'],['corn','#fcc419'],['grape','#7048e8'],['pear','#a9c23f'],['banana','#ffd43b']];
 const fcol=f=>{const l=String(f).toLowerCase();for(const[k,c]of FC)if(l.includes(k))return c;return'#868e96'};
@@ -444,9 +473,11 @@ function renderTop(){
  const n=$('#tnames');n.className='big'+(duty.length?'':' none');
  n.innerHTML=duty.length?duty.map(p=>`<span class="bc" style="--c:${col(p)}">${esc(p)}</span>`).join(''):'Nobody assigned yet';
  $('#ttrain').textContent=d.train?'Training: '+d.train:'';
- $('#ttasks').innerHTML=`<div class="task"><svg class="ic2"><use href="#bowl"/></svg><span><b>Food</b><span class="v">${esc(menuOf(t).join(', ')||'No menu set')}</span></span><span class="st${d.food?' ok':''}">${d.food?'Changed ✓':'To do'}</span></div>
-  <div class="task"><svg class="ic1"><use href="#drop"/></svg><span><b>Cage wash</b><span class="v">${esc(d.wash||'None today')}</span></span>${d.wash?`<span class="st${washed?' ok':''}">${washed?'Done ✓':'To do'}</span>`:'<span></span>'}</div>`;
- const b=$('#t-done');b.className='fbtn'+(all?' ok':'');b.textContent=all?'Done ✓':'Mark done';b.disabled=!canWrite;b.title=all?'Tap to undo':'Marks food'+(wt?' and cage wash':'')+' as done for today';
+ const due=new Set(['food',...(wt?[wt]:[])]);let nd=0;
+ $('#ttasks').innerHTML=checks().map(c=>{const on=isDone(d,c.id);if(on)nd++;const lock=on&&((c.id==='temp'&&num(d.temp)!==null)||(c.id==='hum'&&num(d.hum)!==null));
+  return`<button class="tib${on?' on':''}${!on&&due.has(c.id)?' due':''}${ckBad(d,c.id)?' bad':''}" data-tck="${esc(c.id)}" aria-pressed="${on}" aria-label="${esc(c.label)}${c.id==='food'&&menuOf(t).length?' ('+esc(menuOf(t).join(', '))+')':''}${c.id===wt?' (cage wash today: '+esc(d.wash)+')':''}" title="${esc(ckTitle(d,c))}${c.id==='food'&&menuOf(t).length?' · '+esc(menuOf(t).join(', ')):''}${c.id===wt?' · cage wash today':''}"${canWrite&&!lock?'':' disabled'}>${esc(c.icon)}</button>`}).join('');
+ $('#tcount').textContent=nd+' of '+checks().length+' done';
+ const cl=$('#tclim');cl.innerHTML=`🌡️ ${esc(num(d.temp)!==null?fmtT(d.temp):'–')} · 💧 ${esc(num(d.hum)!==null?fmtH(d.hum):'–')}`;cl.classList.toggle('bad',!!(outT(d.temp)||outH(d.hum)));
  const h=[];
  if(outT(d.temp)||outH(d.hum))h.push(`<p class="hn iss">Room ${esc((fmtT(d.temp)||'?')+'C, '+(fmtH(d.hum)||'?'))} is outside the SOP range (${TR[0]}–${TR[1]} °C, ${HR[0]}–${HR[1]} % humidity).</p>`);
  if(d.issues)h.push(`<p class="hn iss">Issue: ${esc(d.issues)}</p>`);
@@ -466,14 +497,15 @@ function renderCal(){
   const d=days[k]||{},duty=dutyOf(k),aw=awayOn(k),conf=duty.some(p=>aw.includes(p));
   const cls=[dd.getMonth()!==m?'out':'',k<t?'past':'',k===t?'today':'',!duty.length&&k>=t&&dd.getMonth()===m?'open':'',conf?'conf':''].join(' ');
   h+=`<button class="cell ${cls}" data-day="${k}" aria-label="${nice(k)}: ${esc(duty.join(', ')||'nobody')}">
-   <span class="top"><span class="dn">${dd.getDate()}</span>${d.issues?'<span class="isd" title="Issue noted"></span>':''}<span class="mk">${d.wash?`<span class="wm" title="${esc(d.wash)}">${drop}<span>${esc(washShort(d.wash))}</span></span>`:''}<span class="fm${d.food?' ok':''}" title="${d.food?'Food changed':'Food to change'}: ${esc(menuOf(k).join(', '))}">${bowl}<span>Food</span></span>${taskIcons(d)?`<span class="tk">${taskIcons(d)}</span>`:''}${climate(d)}</span></span>
+   <span class="top"><span class="dn">${dd.getDate()}</span>${d.issues?'<span class="isd" title="Issue noted"></span>':''}<span class="mk">${d.wash?`<span class="wm" title="${esc(d.wash)}">${drop}<span>${esc(washShort(d.wash))}</span></span>`:''}</span></span>${icRow(d)}
    ${d.train?`<span class="tg">+ ${esc(d.train)}</span>`:''}
-   <span class="ppl cp">${duty.length?duty.map(p=>chip(p,aw.includes(p)?'':'')).join(''):(k>=t&&dd.getMonth()===m?'<span class="need">Needs someone</span>':'')}</span></button>`;
+   <span class="ppl cp">${duty.length?duty.filter(p=>!only()||p===only()).map(p=>chip(p)).join(''):(k>=t&&dd.getMonth()===m?'<span class="need">Needs someone</span>':'')}</span></button>`;
  }
  $('#cal').innerHTML=h;
 }
 function renderTl(){
- const t=tk(),y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),ps=people();
+ const t=tk(),y=cur.getFullYear(),m=cur.getMonth(),n=new Date(y,m+1,0).getDate(),ps=only()?[only()]:people();
+ $('#tlf').innerHTML=only()?`Showing only ${chip(only())} <button class="lnkb" data-hl="all">Show everyone</button>`:me?`Showing everyone <button class="lnkb" data-hl="me">Only me</button>`:'Pick your initials in <b>I am</b> at the top to see only your row.';
  const g=$('#tl');const touch=matchMedia('(pointer:coarse)').matches;g.style.gridTemplateColumns=`5.5em repeat(${n},minmax(${touch?34:22}px,1fr))`;g.style.minWidth=touch?'0':'720px';
  let h='<div class="tn" style="border-bottom:1px solid var(--line)"></div>';
  const ks=[];for(let i=1;i<=n;i++)ks.push(keyOf(new Date(y,m,i)));
@@ -506,6 +538,7 @@ function renderCards(){
  $('#issues').innerHTML=is.length?is.map(k=>`<li><b>${nice(k)}</b><span>${esc(days[k].issues)}</span></li>`).join(''):'<li class="sub">No issues logged.</li>';
 }
 function renderMe(){
+ $('#hl').value=hl==='all'?'all':'me';
  const ps=people();$('#me').innerHTML='<option value="">Choose…</option>'+ps.map(p=>`<option${p===me?' selected':''}>${esc(p)}</option>`).join('');
 }
 function renderMenu(){
@@ -544,7 +577,7 @@ $('#r-form').addEventListener('submit',e=>{e.preventDefault();if(!canWrite)retur
  const m=[];if(outT(d.temp))m.push(`temperature is outside ${TR[0]}–${TR[1]} °C`);if(outH(d.hum))m.push(`humidity is outside ${HR[0]}–${HR[1]} %`);
  $('#r-msg').textContent=m.length?'Saved. Note: '+m.join(' and ')+'.':'Saved.';$('#r-msg').className='sub'+(m.length?' bad':'');
  document.activeElement?.blur();save(k,d)});
-const DEFHELP="## Every day: 2 taps\n- After feeding (and the cage wash on wash days), tap **Mark done** under **Today's tasks**. Tap again to undo.\n- Tap the **Room** tab, type the temperature (°C) and humidity (%), tap **Save**. SOP range: 28–31 °C and 40–60 %. A red warning means follow the SOP and tell the colony manager.\n\n## The top of the page\n- **I am**: pick your initials once; your days get highlighted.\n- **On duty today** and **Tomorrow**: who is on duty, training, cage wash.\n- **Heads-up** appears only when something needs attention.\n- **Notes & reminders**: type a note, pick a date if it is a reminder, tap **Add**. It turns pink on that day. Tap ✓ when it is done.\n\n## The tabs\n- **Calendar**: tap a day to see or edit it. **Highlight** shows one person's days.\n- **Food menu**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and the last 30 days.\n- **Who's free**: who is away and when.\n- **More**: my shifts, shift counts, issues, and Import / export.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Change duty, training, cage wash, issues or a note; tick tasks under **Done this day**.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Who's free**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: use a private / incognito window.";
+const DEFHELP="## Every day: 2 taps\n- Under **Today's tasks**, tap each icon when it is done: 🍲 food, 🧽 whole cage, 🚽 toilet cage, 🌡️ temperature, 💧 humidity. A green tick shows it is done; tap again to undo. Dashed icons are due today.\n- Tap the 🌡️ reading next to **? Help** (or the **Room** tab), type the temperature (°C) and humidity (%), tap **Save**. SOP range: 28–31 °C and 40–60 %. A red warning means follow the SOP and tell the colony manager.\n\n## The top of the page\n- **I am**: pick your initials once. The calendar and Who's free then show only you; choose **Show: Everyone** to see the whole lab.\n- **On duty today** and **Tomorrow**: who is on duty, training, cage wash.\n- **Heads-up** appears only when something needs attention.\n- **Notes & reminders**: type a note, pick a date if it is a reminder, tap **Add**. It turns pink on that day. Tap ✓ when it is done.\n\n## The tabs\n- **Calendar**: each day shows its icons; coloured = done, grey = not done. Tap a day to tick icons or edit it.\n- **Food menu**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and the last 30 days.\n- **Who's free**: who is away and when.\n- **More**: my shifts, shift counts, issues, and Import / export.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Tap icons under **Done this day** to tick or untick them; change duty, training, cage wash, issues or a note.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Who's free**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: use a private / incognito window.";
 let helpText=DEFHELP;
 const loadHelp=s=>{const v=s.exists?s.data():null;helpText=v&&typeof v.text==='string'&&v.text.trim()?v.text:DEFHELP;if($('#help-ed').hidden)renderHelp()};
 const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
@@ -584,20 +617,22 @@ function openDay(k){
  $('#e-h').textContent=nice(k);
  $('#e-info').innerHTML=(duty.length?duty.map(p=>chip(p)).join(''):'<span class="need">Needs someone</span>')+(aw.length?aw.map(p=>`<span class="ac">${esc(p)}</span>`).join('')+'<span class="sub">away</span>':'');
  $('#e-menu').innerHTML=menuOf(k).map(f=>fp(f,dcol(k))).join('');
- $('#e-duty').value=duty.join(', ');$('#e-train').value=d.train||'';$('#e-wash').value=d.wash||'';$('#e-food').checked=!!d.food;renderTasks(tasksOf(d));$('#e-addd').open=false;$('#e-tname').value='';$('#e-temp').value=d.temp||'';$('#e-hum').value=d.hum||'';chkClimate();$('#e-iss').value=d.issues||'';$('#e-note').value=d.note||'';
- ['#e-duty','#e-train','#e-food','#e-temp','#e-hum','#e-wash','#e-iss','#e-note'].forEach(s=>$(s).disabled=!canWrite);$('#e-save').hidden=!canWrite;
+ $('#e-duty').value=duty.join(', ');$('#e-train').value=d.train||'';$('#e-wash').value=d.wash||'';renderTasks(checks().map(c=>c.id).filter(id=>isDone(d,id)));$('#e-addd').open=false;$('#e-tname').value='';$('#e-temp').value=d.temp||'';$('#e-hum').value=d.hum||'';chkClimate();$('#e-iss').value=d.issues||'';$('#e-note').value=d.note||'';
+ ['#e-duty','#e-train','#e-temp','#e-hum','#e-wash','#e-iss','#e-note'].forEach(s=>$(s).disabled=!canWrite);$('#e-save').hidden=!canWrite;
  $('#e-take').hidden=!(canWrite&&me&&k>=tk()&&!duty.includes(me)&&!aw.includes(me));
  $('#e-addd').hidden=!canWrite;
  const g=$('#dlg');if(g.showModal)g.showModal();else g.setAttribute('open','');
  if(focusClimate){focusClimate=false;setTimeout(()=>$('#e-temp').focus(),50)}
 }
 let focusClimate=false;
-function loadTasks(s){if(s.exists){const v=s.data()||{};if(Array.isArray(v.list))tasks=v.list.filter(t=>t&&t.id&&t.label).map(t=>({id:String(t.id),label:String(t.label),icon:String(t.icon||'✅')}))}render()}
+function loadTasks(s){if(s.exists){const v=s.data()||{};if(Array.isArray(v.list)){tasks=v.list.filter(t=>t&&t.id&&t.label).map(t=>({id:String(t.id),label:String(t.label),icon:String(t.icon||'✅')}));DEFTASKS.forEach((t,i)=>{if(!tasks.some(x=>x.id===t.id))tasks.splice(Math.min(i,tasks.length),0,{...t})})}}render()}
 function renderTasks(on){
- $('#e-tasks').innerHTML=tasks.map(t=>`<div class="trow"><label class="ck"><input type="checkbox" data-task="${esc(t.id)}"${on.includes(t.id)?' checked':''}${canWrite?'':' disabled'}><span class="ti" aria-hidden="true">${esc(t.icon)}</span>${esc(t.label)}</label>${!isDef(t.id)&&canWrite?`<button type="button" class="tdel" data-tdel="${esc(t.id)}" aria-label="Remove ${esc(t.label)} from the list">×</button>`:''}</div>`).join('');
+ $('#e-tasks').innerHTML=checks().map(t=>`<span class="tgw"><button type="button" class="tgb" data-ck="${esc(t.id)}" aria-pressed="${on.includes(t.id)}"${canWrite?'':' disabled'}><span class="ti" aria-hidden="true">${esc(t.icon)}</span><small>${esc(t.label)}</small></button>${t.id!=='food'&&!isDef(t.id)&&canWrite?`<button type="button" class="tdel" data-tdel="${esc(t.id)}" aria-label="Remove ${esc(t.label)} from the list">×</button>`:''}</span>`).join('');
  if(!$('#e-icon').options.length)$('#e-icon').innerHTML=ICONS.map(i=>`<option>${i}</option>`).join('');
 }
-const ticked=()=>[...document.querySelectorAll('#e-tasks [data-task]:checked')].map(x=>x.dataset.task);
+const ticked=()=>[...document.querySelectorAll('#e-tasks [data-ck][aria-pressed="true"]')].map(x=>x.dataset.ck);
+$('#e-tasks').addEventListener('click',e=>{const b=e.target.closest('[data-ck]');if(!b||b.disabled)return;b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true')});
+const pressCk=(id,v)=>{const b=document.querySelector(`#e-tasks [data-ck="${id}"]`);if(b&&v)b.setAttribute('aria-pressed','true')};
 async function saveTasks(){try{await db.doc('settings/tasks').set({list:tasks});st('')}catch(x){st('Could not save the task list.')}}
 $('#e-tadd').addEventListener('click',()=>{const label=$('#e-tname').value.trim();if(!label){$('#e-tname').focus();return}
  const on=ticked(),id='t'+Date.now().toString(36);tasks=[...tasks,{id,label,icon:$('#e-icon').value||'✅'}];
@@ -608,7 +643,7 @@ $('#e-tasks').addEventListener('click',e=>{const b=e.target.closest('[data-tdel]
 function chkClimate(){const t=$('#e-temp').value,h=$('#e-hum').value,m=[];
  if(outT(t))m.push(`Temperature is outside ${TR[0]}–${TR[1]} °C.`);if(outH(h))m.push(`Humidity is outside ${HR[0]}–${HR[1]} %.`);
  $('#e-climate').textContent=m.join(' ');$('#e-climate').className='sub'+(m.length?' bad':'')}
-$('#e-temp').addEventListener('input',chkClimate);$('#e-hum').addEventListener('input',chkClimate);
+$('#e-temp').addEventListener('input',()=>{chkClimate();pressCk('temp',$('#e-temp').value.trim())});$('#e-hum').addEventListener('input',()=>{chkClimate();pressCk('hum',$('#e-hum').value.trim())});
 $('#e-cancel').addEventListener('click',()=>$('#dlg').close());
 $('#e-take').addEventListener('click',()=>{const k=editing,du=dutyOf(k),aw=awayOn(k),d={...(days[k]||{})};
  const gone=du.filter(p=>aw.includes(p));d.duty=[...du.filter(p=>!aw.includes(p)),me];if(gone.length)d.was='was '+du.join(', ');$('#dlg').close();save(k,d)});
@@ -616,7 +651,7 @@ $('#ef').addEventListener('submit',e=>{
  e.preventDefault();const k=editing,old=days[k]||{};
  const duty=$('#e-duty').value.split(/[,+/]/).map(s=>s.trim()).filter(Boolean).map(s=>s.length<=3?s.toUpperCase():s);
  const o=dutyOf(k).join(', '),n=duty.join(', ');
- const d={duty,food:$('#e-food').checked||'',train:$('#e-train').value.trim(),tasks:ticked(),temp:String(num($('#e-temp').value)??''),hum:String(num($('#e-hum').value)??''),wash:$('#e-wash').value.trim(),issues:$('#e-iss').value.trim(),note:$('#e-note').value.trim(),was:o&&o!==n?'was '+o:(old.was||'')};
+ const tk2=ticked(),d={duty,food:tk2.includes('food')||'',train:$('#e-train').value.trim(),tasks:tk2.filter(x=>x!=='food'),temp:String(num($('#e-temp').value)??''),hum:String(num($('#e-hum').value)??''),wash:$('#e-wash').value.trim(),issues:$('#e-iss').value.trim(),note:$('#e-note').value.trim(),was:o&&o!==n?'was '+o:(old.was||'')};
  Object.keys(d).forEach(x=>{if(d[x]===''||(Array.isArray(d[x])&&x!=='duty'&&!d[x].length))delete d[x]});
  $('#dlg').close();save(k,d);
 });
@@ -637,6 +672,9 @@ document.addEventListener('click',async e=>{
  if(b.id==='m-save'){D7.forEach(w=>{if($('#ma-'+w).value.trim())addFood(w,true)});const m={};D7.forEach(w=>m[w]=mdraft[w]);medit=false;mdraft=null;try{await db.doc('settings/menu').set(m);st('')}catch(x){st('Could not save the menu.')}render();return}
  if(b.id==='t-room'){focusClimate=true;openDay(tk());return}
  if(b.id==='t-food'){const k=tk(),d={...(days[k]||{})};if(d.food)delete d.food;else d.food=true;save(k,d);return}
+ if(b.dataset.tck){const k=tk();save(k,toggleCk(days[k]||{},b.dataset.tck));return}
+ if(b.id==='tclim'){showView('room');setTimeout(()=>$('#r-temp').focus(),50);return}
+ if(b.dataset.hl){hl=b.dataset.hl;try{localStorage.setItem('nmr_hl',hl)}catch(x){}render();return}
  if(b.id==='t-done'){const k=tk(),d={...(days[k]||{})},wt=washTask(d.wash),on=tasksOf(d);
   if(todayDone(d)){delete d.food;d.tasks=on.filter(x=>x!==wt)}else{d.food=true;d.tasks=wt&&!on.includes(wt)?[...on,wt]:on}
   if(!d.tasks.length)delete d.tasks;save(k,d);return}
@@ -659,8 +697,8 @@ document.addEventListener('input',e=>{if(e.target.id==='s-why'&&sel)sel.why=e.ta
 $('#prev').addEventListener('click',()=>{cur.setMonth(cur.getMonth()-1);sel=null;render()});
 $('#next').addEventListener('click',()=>{cur.setMonth(cur.getMonth()+1);sel=null;render()});
 $('#tod').addEventListener('click',()=>{cur=dOf(tk());cur.setDate(1);render()});
-$('#hl').addEventListener('change',e=>{hl=e.target.value;if(hl&&!me)st('Pick your initials at the top first.');render()});
-$('#me').addEventListener('change',e=>{me=e.target.value;try{localStorage.setItem('nmr_me',me)}catch(x){}render()});
+$('#hl').addEventListener('change',e=>{hl=e.target.value;try{localStorage.setItem('nmr_hl',hl)}catch(x){}if(hl==='me'&&!me)st('Pick your initials in "I am" at the top first.');render()});
+$('#me').addEventListener('change',e=>{me=e.target.value;hl='me';try{localStorage.setItem('nmr_me',me);localStorage.setItem('nmr_hl',hl)}catch(x){}render()});
 setInterval(()=>{if(tk()!==lastDay){lastDay=tk();render()}},60000);
 
 // ---------- CSV export / import ----------
@@ -802,7 +840,7 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
  let busy=0;
  const askKey=m=>{if(document.getElementById('lk'))return;const d=document.createElement('div');d.id='lk';
   d.style.cssText='position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto';
-  d.innerHTML='<form method="post" action="#" style="display:grid;gap:12px;width:100%;max-width:360px"><h2 style="margin:0">NMR Clinic</h2><p class="sub" id="lkm" style="margin:0">'+m+'</p>'
+  d.innerHTML='<form method="post" action="#" style="display:grid;gap:12px;width:100%;max-width:360px"><h2 style="margin:0">NMR Clinic Care</h2><p class="sub" id="lkm" style="margin:0">'+m+'</p>'
    +'<label for="lku">Username<input id="lku" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>'
    +'<label for="lkp">Password<input type="password" id="lkp" name="password" autocomplete="current-password" required></label>'
    +'<button class="pri" type="submit">Log in</button></form>';
@@ -814,7 +852,7 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
    b.disabled=true;msg.style.color='';msg.textContent='Checking…';
    try{const s=await call('getAll');store=s||{};loaded=true;keep();
     // Chrome/Android: offer to save the login. Safari/iPhone offers by itself when the form goes away.
-    if(window.PasswordCredential&&navigator.credentials){try{await navigator.credentials.store(new PasswordCredential({id:user,password:pass,name:'NMR Clinic'}))}catch(x){}}
+    if(window.PasswordCredential&&navigator.credentials){try{await navigator.credentials.store(new PasswordCredential({id:user,password:pass,name:'NMR Clinic Care'}))}catch(x){}}
     d.remove();st('');notify()}
    catch(x){b.disabled=false;msg.style.color='var(--warn)';msg.textContent=pw(x)?'That username or password did not work. Ask the lab for the current ones.':"Can't reach the roster right now. Check your connection and try again."}};
   setTimeout(()=>(u.value?p:u).focus(),50)};
