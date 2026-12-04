@@ -191,6 +191,16 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 #e-addd summary{cursor:pointer;color:var(--mut);padding:4px 0}
 .addt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;margin-top:6px}
 .addt select{font-size:20px;padding:4px 6px}
+.hlp{display:grid;gap:8px;padding:18px}.hlph{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:4px}
+.hlp details{border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--bg)}.hlp summary{font-weight:700;cursor:pointer;font-size:16px}
+.hlp ol,.hlp ul{margin:8px 0 2px;padding-left:22px;display:grid;gap:6px}.hlp li{line-height:1.45}
+#help{width:min(660px,calc(100vw - 24px));max-height:calc(100dvh - 24px)}
+.nlist{list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:6px}
+.nlist li{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg)}
+.nlist li.due{border-color:var(--pink);background:color-mix(in srgb,var(--pink) 14%,var(--bg))}.nlist li.mu{color:var(--mut);border-style:dashed}
+.nlist .nt{display:block;overflow-wrap:anywhere}.nlist .nm{display:block;font-size:13px;color:var(--mut)}.nlist li.due .nm{color:var(--warn);font-weight:600}
+.ndone{min-width:40px;min-height:40px;border-radius:50%;padding:0;font-size:18px}
+.nform{display:flex;gap:8px;flex-wrap:wrap}.nform #n-text{flex:1 1 220px;min-width:0}.nform #n-due{flex:0 0 auto}
 .rform{display:grid;gap:10px;max-width:520px}
 .rwrap{overflow-x:auto}.rtab{border-collapse:collapse;width:100%;max-width:720px;font-size:15px}
 .rtab th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
@@ -242,12 +252,14 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
  <div class="wrap">
   <div class="hd">
    <h1>NMR Clinic</h1>
-   <label for="me" style="display:flex;gap:8px;align-items:center;color:var(--mut);font-size:15px">I am <select id="me"></select></label>
+   <div style="display:flex;gap:10px;align-items:center"><label for="me" style="display:flex;gap:8px;align-items:center;color:var(--mut);font-size:15px">I am <select id="me"></select></label><button id="helpb" aria-haspopup="dialog" title="How to use NMR Clinic">? Help</button></div>
   </div>
   <div class="now">
    <div class="pn duty"><p class="lab" id="tlab">On duty today</p><div class="big" id="tnames">Loading…</div><p class="sm" id="ttrain"></p></div>
    <div class="pn tom"><p class="lab" id="mlab">Tomorrow</p><div id="ttom"></div></div>
    <div class="pn wide"><div class="tkh"><p class="lab">Today's tasks</p><button class="fbtn" id="t-done">Mark done</button></div><div id="ttasks"></div></div>
+   <div class="pn wide"><p class="lab">Notes &amp; reminders</p><ul id="nlist" class="nlist"></ul>
+    <form id="n-form" class="nform"><input id="n-text" maxlength="300" autocomplete="off" placeholder="Add a note or reminder…" aria-label="Note or reminder"><input type="date" id="n-due" aria-label="Remind on (optional)" title="Remind on (optional)"><button class="pri" id="n-add">Add</button></form></div>
    <div class="pn wide" id="hu" hidden><p class="lab">Heads-up</p><div id="tnote"></div></div>
   </div>
  </div>
@@ -341,6 +353,14 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
   </section>
  </div>
 </main>
+<dialog id="help" aria-labelledby="help-h">
+ <div class="hlp">
+  <div class="hlph"><h2 id="help-h" style="margin:0">How to use NMR Clinic</h2><button id="help-x" aria-label="Close help">Close</button></div>
+  <div id="help-body"></div>
+  <div id="help-ed" hidden><p class="sub" style="margin:0">"## " starts a section, "- " starts a line, **two stars** make bold. Everyone sees your changes.</p><textarea id="help-t" rows="18" style="width:100%;font-size:15px"></textarea><div class="btns" style="justify-content:flex-start"><button class="pri" id="help-save">Save help</button><button id="help-cancel">Cancel</button><button id="help-reset" style="margin-left:auto">Reset to original</button></div></div>
+  <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-top:12px"><p class="sub" style="margin:0">Procedures follow the approved NMR SOP. Questions about the app: ask the colony manager.</p><button id="help-edit">Edit help</button></div>
+ </div>
+</dialog>
 <dialog id="dlg">
  <form id="ef">
   <h2 id="e-h">Edit day</h2>
@@ -386,7 +406,7 @@ const outT=v=>{const x=num(v);return x!==null&&(x<TR[0]||x>TR[1])},outH=v=>{cons
 const fmtT=v=>num(v)===null?'':num(v)+'°',fmtH=v=>num(v)===null?'':num(v)+'%';
 const climate=d=>(num(d.temp)!==null||num(d.hum)!==null)?`<span class="th" title="Room ${esc(fmtT(d.temp)||'?')}C, humidity ${esc(fmtH(d.hum)||'?')}"><span class="${outT(d.temp)?'x':''}">${esc(fmtT(d.temp))}</span><span class="${outH(d.hum)?'x':''}">${esc(fmtH(d.hum))}</span></span>`:'';
 const washShort=w=>{const m=/colony\s*(\d)\s*-?\s*(.*)/i.exec(w||'');return m?'C'+m[1]+' '+(/whole/i.test(m[2])?'whole':m[2].trim()):String(w||'')};
-let scrolled='',days={},away=[],db=null,canWrite=true,lastDay=tk(),hl='',sel=null,editing='';
+let scrolled='',days={},away=[],notes=[],db=null,canWrite=true,lastDay=tk(),hl='',sel=null,editing='';
 let cur=dOf(tk());cur.setDate(1);
 let me='';try{me=localStorage.getItem('nmr_me')||''}catch(e){}
 const st=m=>{$('#status').textContent=m||''};
@@ -524,7 +544,35 @@ $('#r-form').addEventListener('submit',e=>{e.preventDefault();if(!canWrite)retur
  const m=[];if(outT(d.temp))m.push(`temperature is outside ${TR[0]}–${TR[1]} °C`);if(outH(d.hum))m.push(`humidity is outside ${HR[0]}–${HR[1]} %`);
  $('#r-msg').textContent=m.length?'Saved. Note: '+m.join(' and ')+'.':'Saved.';$('#r-msg').className='sub'+(m.length?' bad':'');
  document.activeElement?.blur();save(k,d)});
-function render(){renderMenu();renderTop();renderRoom();renderCal();renderTl();renderCards();renderMe()}
+const DEFHELP="## Every day: 2 taps\n- After feeding (and the cage wash on wash days), tap **Mark done** under **Today's tasks**. Tap again to undo.\n- Tap the **Room** tab, type the temperature (°C) and humidity (%), tap **Save**. SOP range: 28–31 °C and 40–60 %. A red warning means follow the SOP and tell the colony manager.\n\n## The top of the page\n- **I am**: pick your initials once; your days get highlighted.\n- **On duty today** and **Tomorrow**: who is on duty, training, cage wash.\n- **Heads-up** appears only when something needs attention.\n- **Notes & reminders**: type a note, pick a date if it is a reminder, tap **Add**. It turns pink on that day. Tap ✓ when it is done.\n\n## The tabs\n- **Calendar**: tap a day to see or edit it. **Highlight** shows one person's days.\n- **Food menu**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and the last 30 days.\n- **Who's free**: who is away and when.\n- **More**: my shifts, shift counts, issues, and Import / export.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Change duty, training, cage wash, issues or a note; tick tasks under **Done this day**.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Who's free**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: use a private / incognito window.";
+let helpText=DEFHELP;
+const loadHelp=s=>{const v=s.exists?s.data():null;helpText=v&&typeof v.text==='string'&&v.text.trim()?v.text:DEFHELP;if($('#help-ed').hidden)renderHelp()};
+const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
+function renderHelp(){const secs=[];let cur=null;
+ helpText.split('\n').forEach(l=>{l=l.trim();if(!l)return;if(l.startsWith('## ')){cur={t:l.slice(3),items:[]};secs.push(cur)}else{if(!cur){cur={t:'Help',items:[]};secs.push(cur)}cur.items.push(l.replace(/^[-*]\s+|^\d+[.)]\s+/,''))}});
+ $('#help-body').innerHTML=secs.map((x,i)=>`<details${i===0?' open':''}><summary>${inl(x.t)}</summary><ul>${x.items.map(t=>`<li>${inl(t)}</li>`).join('')}</ul></details>`).join('');
+ $('#help-edit').hidden=!canWrite}
+const helpEd=on=>{$('#help-ed').hidden=!on;$('#help-body').hidden=on;$('#help-edit').hidden=on||!canWrite;if(on){$('#help-t').value=helpText;$('#help-t').focus()}};
+$('#help-edit').addEventListener('click',()=>helpEd(true));
+$('#help-cancel').addEventListener('click',()=>helpEd(false));
+$('#help-reset').addEventListener('click',()=>{$('#help-t').value=DEFHELP});
+$('#help-save').addEventListener('click',async()=>{const t=$('#help-t').value.trim().slice(0,15000);helpText=t||DEFHELP;helpEd(false);renderHelp();
+ try{await(t&&t!==DEFHELP?db.doc('settings/help').set({text:t}):db.doc('settings/help').delete());st('')}catch(x){st('Could not save the help text.')}});
+$('#helpb').addEventListener('click',()=>{helpEd(false);renderHelp();$('#help').showModal()});
+$('#help-x').addEventListener('click',()=>$('#help').close());
+$('#help').addEventListener('click',e=>{if(e.target.id==='help')$('#help').close()});
+function renderNotes(){const t=tk();
+ const ls=[...notes].sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:b.at-a.at);
+ $('#nlist').innerHTML=ls.length?ls.map(n=>{const due=n.due&&n.due<=t,x=n.due?dOf(n.due):null;
+  return`<li class="${due?'due':''}"><span><span class="nt">${esc(n.text)}</span><span class="nm">${n.due?(n.due<t?'Was due ':n.due===t?'Today, ':'On ')+WD[x.getDay()]+' '+MO[x.getMonth()]+' '+x.getDate():''}${n.due&&n.by?' · ':''}${n.by?'by '+esc(n.by):''}</span></span>${canWrite?`<button class="ndone" data-ndel="${esc(n.id)}" aria-label="Done, remove this note" title="Done: remove">✓</button>`:''}</li>`}).join(''):'<li class="mu">No notes. Add one below.</li>';
+ $('#n-form').hidden=!canWrite}
+$('#n-form').addEventListener('submit',async e=>{e.preventDefault();if(!canWrite)return;const text=$('#n-text').value.trim();if(!text){$('#n-text').focus();return}
+ const n={text:text.slice(0,300),due:$('#n-due').value||'',by:me||'',at:Date.now()};if(!n.due)delete n.due;if(!n.by)delete n.by;
+ $('#n-text').value='';$('#n-due').value='';
+ try{await db.collection('notes').add(n);st('')}catch(x){st('Could not save the note.')}});
+$('#nlist').addEventListener('click',async e=>{const b=e.target.closest('[data-ndel]');if(!b)return;
+ try{await db.collection('notes').doc(b.dataset.ndel).delete()}catch(x){st('Could not remove the note.')}});
+function render(){renderMenu();renderNotes();renderTop();renderRoom();renderCal();renderTl();renderCards();renderMe()}
 
 async function save(k,d){
  if(!db)return;
@@ -634,13 +682,14 @@ async function download(filename,data,m){const dl={save:async({filename,data})=>
 function backupDocs(){const o={};
  Object.keys(days).sort().forEach(k=>o['days/'+k]=days[k]);
  away.forEach(a=>o['away/'+a.id]={who:a.who,from:a.from,to:a.to,why:a.why});
- o['settings/menu']=menu;o['settings/tasks']={list:tasks};return o}
+ notes.forEach(n=>{const v={text:n.text,at:n.at};if(n.due)v.due=n.due;if(n.by)v.by=n.by;o['notes/'+n.id]=v});
+ o['settings/menu']=menu;o['settings/tasks']={list:tasks};if(helpText!==DEFHELP)o['settings/help']={text:helpText};return o}
 function buildBackup(){const o=backupDocs();return '\ufeff'+['path,data',...Object.keys(o).map(p=>cq(p)+','+cq(JSON.stringify(o[p])))].join('\r\n')+'\r\n'}
 let rplan=null;
 $('#b-file').addEventListener('change',async e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;const el=$('#b-prev');
  try{const rows=parseCSV(await fl.text()),h=(rows[0]||[]).map(x=>String(x).trim().toLowerCase());
   if(h[0]!=='path'||h[1]!=='data'){el.innerHTML='<p class="sub bad">This is not a full backup file. Use "Import from CSV" above for a day-by-day CSV.</p>';return}
-  const docs={};for(const r of rows.slice(1)){const p=String(r[0]||'').trim();if(!/^(days\/\d{4}-\d\d-\d\d|away\/[\w-]{1,80}|settings\/(menu|tasks))$/.test(p))continue;try{docs[p]=JSON.parse(r[1])}catch(x){}}
+  const docs={};for(const r of rows.slice(1)){const p=String(r[0]||'').trim();if(!/^(days\/\d{4}-\d\d-\d\d|away\/[\w-]{1,80}|notes\/[\w-]{1,80}|settings\/(menu|tasks|help))$/.test(p))continue;try{docs[p]=JSON.parse(r[1])}catch(x){}}
   const now=backupDocs(),dk=Object.keys(docs).filter(p=>p.startsWith('days/')).sort();
   const gone=Object.keys(now).filter(p=>!(p in docs)&&!p.startsWith('settings/'));
   if(!dk.length){el.innerHTML='<p class="sub bad">That backup has no days in it.</p>';return}
@@ -786,6 +835,8 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
  db.collection('days').onSnapshot(s=>{const n={};s.docs.forEach(x=>{const v=x.data();if(v&&/^\d{4}-\d\d-\d\d$/.test(x.id))n[x.id]=v});days=n;render()});
  db.doc('settings/menu').onSnapshot(s=>{if(s.exists){const v=s.data()||{};const m={...DEFMENU};D7.forEach(w=>{if(Array.isArray(v[w]))m[w]=v[w].map(String)});menu=m}else menu={...DEFMENU};if(!medit)render()});
  db.doc('settings/tasks').onSnapshot(s=>loadTasks(s));
+ db.doc('settings/help').onSnapshot(s=>loadHelp(s));
+ db.collection('notes').onSnapshot(s=>{notes=s.docs.map(x=>{const v=x.data()||{};return{id:x.id,text:String(v.text||''),due:String(v.due||''),by:String(v.by||''),at:+v.at||0}}).filter(n=>n.text);renderNotes()});
  db.collection('away').onSnapshot(s=>{away=s.docs.map(x=>{const v=x.data()||{};const f=String(v.from||'');return{id:x.id,who:String(v.who||''),from:f,to:String(v.to||f),why:String(v.why||'')}}).filter(a=>a.who&&a.from);render()});
  notify();
  refresh().then(()=>{if($('#status').textContent.startsWith('Loading'))st('')});
