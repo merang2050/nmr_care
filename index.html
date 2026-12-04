@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NMR Care Roster</title>
+<title>NMR Clinic</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -32,7 +32,10 @@ header select{background:#fff;color:var(--ink);border-color:var(--line)}
 button{min-height:44px;border-radius:8px;border:1px solid var(--line);background:var(--bg);color:var(--ink);padding:8px 14px;cursor:pointer}
 :focus-visible{outline:3px solid var(--pink);outline-offset:2px}
 .pri{background:var(--pink);border-color:var(--pink);color:#2a1014;font-weight:600}
-.now{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1.5fr) minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}
+.now{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:20px}
+.now .wide{grid-column:1/-1}.now [hidden]{display:none}
+.tkh{display:flex;align-items:center;justify-content:space-between;gap:10px}.tkh .lab{margin:0}
+.task .st{font-size:14px;font-weight:600;color:var(--mut);white-space:nowrap}.task .st.ok{color:#2b8a3e}
 .pn{background:var(--soil2);border-radius:14px;padding:14px 16px;display:flex;flex-direction:column;gap:8px}
 .lab{font-size:14px;font-weight:600;color:#e3cfc6;margin:0}
 .big{display:flex;flex-wrap:wrap;gap:8px}
@@ -61,8 +64,6 @@ button{min-height:44px;border-radius:8px;border:1px solid var(--line);background
 .hn.iss{background:#6b2a2c;border-radius:8px;padding:6px 10px}
 .tchips{display:flex;flex-wrap:wrap;gap:6px}
 .tchips .chip{font-size:18px;padding:4px 10px}
-@media(max-width:1000px){.now{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:600px){.now{grid-template-columns:minmax(0,1fr)}}
 .facts{display:flex;flex-wrap:wrap;gap:8px}
 .pill{display:inline-flex;align-items:center;gap:6px;background:var(--soil2);border-radius:99px;padding:6px 12px;font-size:15px;color:#f7ece6}
 .pill svg{width:16px;height:16px;fill:#8fd3ff}
@@ -117,6 +118,9 @@ header .fp{font-size:15px;padding:6px 12px;background:var(--soil2);border-color:
 .md .bar{display:flex;width:100%;height:8px;border-radius:4px;overflow:hidden;gap:1px;margin-bottom:4px}
 .md .bar i{flex:1;background:var(--c)}
 .md textarea{width:100%;min-height:110px;font-size:15px}
+.mi{display:inline-flex;align-items:center;gap:6px;background:var(--bg);border:1px solid var(--line);border-radius:999px;padding:3px 4px 3px 12px;font-size:15px;max-width:100%}
+.mi button{all:unset;cursor:pointer;width:26px;height:26px;border-radius:50%;text-align:center;line-height:26px;font-size:18px;color:var(--mut)}.mi button:hover{background:var(--sand);color:var(--warn)}
+.madd{display:flex;gap:6px;width:100%;margin-top:4px}.madd input{flex:1;min-width:0;font-size:15px}.madd button{white-space:nowrap}
 @media(max-width:1200px){.menu{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}}
 .md .fp{white-space:normal;max-width:100%}
 .legend{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:12px;font-size:14px;color:var(--mut);align-items:center}
@@ -187,18 +191,24 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 #e-addd summary{cursor:pointer;color:var(--mut);padding:4px 0}
 .addt{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px;margin-top:6px}
 .addt select{font-size:20px;padding:4px 6px}
+.rform{display:grid;gap:10px;max-width:520px}
+.rwrap{overflow-x:auto}.rtab{border-collapse:collapse;width:100%;max-width:720px;font-size:15px}
+.rtab th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
+.rtab td{padding:6px 8px;border-bottom:1px solid var(--line);font-variant-numeric:tabular-nums}.rtab td.bad{color:var(--warn);font-weight:700}
+.lnk{all:unset;cursor:pointer;color:var(--ink);text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .task .ic3{font-size:17px;width:20px;text-align:center}
 .sub.bad,.bad,.task .v.red{color:var(--warn)}
-/* Section nav: one section at a time, so the page stays short. Phone: fixed bar at the bottom, like an app. */
+/* Section nav: one section at a time, so the page stays short. Phone: compact bar pinned to the top. */
 .views{display:flex;gap:8px;position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0;margin-bottom:8px}
 .views button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Rubik,Inter,sans-serif;font-weight:600;font-size:17px;background:var(--sand);border-color:var(--line);color:var(--mut)}
 .views button[aria-current]{background:var(--soil);border-color:var(--soil);color:#fff}
 .view[hidden]{display:none}
 .lgd{margin-top:10px}.lgd summary{cursor:pointer;color:var(--mut);font-size:15px;padding:6px 0}
 @media(max-width:720px){
- body{padding-bottom:calc(78px + env(safe-area-inset-bottom))}
- .views{position:fixed;left:0;right:0;bottom:0;top:auto;margin:0;gap:4px;padding:6px 6px calc(6px + env(safe-area-inset-bottom));border-top:1px solid var(--line);box-shadow:0 -2px 12px rgb(0 0 0/.08)}
+ /* Pinned at the TOP on phones: the free Netlify badge sits in the bottom corner and would cover a bottom bar. */
+ body{padding-bottom:calc(64px + env(safe-area-inset-bottom))}
+ .views{position:sticky;top:0;margin:0 -16px 8px;gap:4px;padding:4px 8px;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgb(0 0 0/.06)}
  .views button{flex-direction:column;gap:0;font-size:12.5px;line-height:1.2;padding:6px 2px;min-height:56px;border:0;background:none}
  .views button span{font-size:20px}
  .views button[aria-current]{background:var(--sand);color:var(--ink);border:0}
@@ -206,8 +216,6 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
  main.band{padding-block:6px 20px}
  h1{font-size:24px}
  .now{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:12px}
- .now .pn:nth-child(2){grid-column:1/-1;order:-1}
- .now .pn.duty{order:-2;grid-column:1/-1}
  .pn{padding:10px 12px;border-radius:12px;gap:4px}
  .bc{font-size:26px;padding:6px 12px}
  .sec{margin-bottom:8px}
@@ -233,14 +241,14 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 <header class="band">
  <div class="wrap">
   <div class="hd">
-   <h1>NMR care roster</h1>
+   <h1>NMR Clinic</h1>
    <label for="me" style="display:flex;gap:8px;align-items:center;color:var(--mut);font-size:15px">I am <select id="me"></select></label>
   </div>
   <div class="now">
    <div class="pn duty"><p class="lab" id="tlab">On duty today</p><div class="big" id="tnames">Loading…</div><p class="sm" id="ttrain"></p></div>
-   <div class="pn"><p class="lab">Today's tasks</p><div id="ttasks"></div></div>
-   <div class="pn"><p class="lab">Heads-up</p><div id="tnote"></div></div>
-   <div class="pn"><p class="lab" id="mlab">Tomorrow</p><div id="ttom"></div></div>
+   <div class="pn tom"><p class="lab" id="mlab">Tomorrow</p><div id="ttom"></div></div>
+   <div class="pn wide"><div class="tkh"><p class="lab">Today's tasks</p><button class="fbtn" id="t-done">Mark done</button></div><div id="ttasks"></div></div>
+   <div class="pn wide" id="hu" hidden><p class="lab">Heads-up</p><div id="tnote"></div></div>
   </div>
  </div>
 </header>
@@ -249,6 +257,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
   <nav class="views" aria-label="Sections">
    <button data-view="cal" aria-current="page"><span aria-hidden="true">📅</span>Calendar</button>
    <button data-view="food"><span aria-hidden="true">🥕</span>Food menu</button>
+   <button data-view="room"><span aria-hidden="true">🌡</span>Room</button>
    <button data-view="free"><span aria-hidden="true">🙋</span>Who's free</button>
    <button data-view="more"><span aria-hidden="true">☰</span>More</button>
   </nav>
@@ -275,6 +284,16 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
   <section class="view" id="v-food" hidden>
    <div class="sec"><h2>Weekly food menu</h2><span class="sub">From the colony label form. Today is outlined.</span><span id="mbtns" style="display:flex;gap:6px"></span></div>
    <div class="menu" id="menu"></div>
+  </section>
+  <section class="view" id="v-room" hidden>
+   <div class="sec"><h2>Room temperature &amp; humidity</h2><span class="sub">SOP range: 28–31 °C and 40–60 % humidity (alarm points). Record once a day.</span></div>
+   <form class="card rform" id="r-form">
+    <b id="r-day">Today</b>
+    <div class="two"><label for="r-temp">🌡 Temperature (°C)<input id="r-temp" inputmode="decimal" autocomplete="off" placeholder="28–31"></label><label for="r-hum">💨 Humidity (%)<input id="r-hum" inputmode="decimal" autocomplete="off" placeholder="40–60"></label></div>
+    <div class="btns" style="justify-content:flex-start;align-items:center"><button class="pri" id="r-save">Save</button><span class="sub" id="r-msg"></span></div>
+   </form>
+   <h3 style="margin:18px 0 8px">Last 30 days</h3>
+   <div class="rwrap"><table class="rtab"><thead><tr><th>Date</th><th>Temp</th><th>Humidity</th><th>On duty</th></tr></thead><tbody id="r-rows"></tbody></table></div>
   </section>
   <section class="view" id="v-free" hidden>
    <div class="sec"><h2>Who's free</h2></div>
@@ -308,6 +327,14 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
       <p class="sub">Load a CSV exported from here (editing it in Excel is fine) or the old roster sheet. You will see every change before anything is saved. Days not in the file are left alone.</p>
       <label for="i-file">CSV file<input type="file" id="i-file" accept=".csv,text/csv"></label>
       <div id="i-prev"></div>
+     </div>
+     <div class="iob">
+      <h3>Full backup</h3>
+      <p class="sub">Everything in one file: every day, away periods with their reasons, the food menu and the task list. Keep a copy somewhere safe: it can put the whole roster back exactly as it was.</p>
+      <div><button class="pri" id="b-go">Download full backup</button></div>
+      <p class="sub" id="b-msg"></p>
+      <label for="b-file">Restore from a full backup<input type="file" id="b-file" accept=".csv,text/csv"></label>
+      <div id="b-prev"></div>
      </div>
     </div>
    </div>
@@ -372,7 +399,7 @@ const drop='<svg><use href="#drop"/></svg>';
 const bowl='<svg><use href="#bowl"/></svg>';
 const D7=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
 const DEFMENU={Mon:['ProNutro Mix','Sweet potato','Apple','Celery'],Tue:['White potato','Carrot','Lettuce'],Wed:['ProNutro Mix','Sweet potato','Cucumber','Celery'],Thu:['White potato','Apple','Lettuce'],Fri:['ProNutro Mix','Sweet potato','Squash','Carrot'],Sat:['Corn (include cob)','Carrot','Grapes'],Sun:['Sweet potato','Pears or Squash','Banana, no peel']};
-let menu={...DEFMENU},medit=false;
+let menu={...DEFMENU},medit=false,mdraft=null;
 // Day tasks shown as icons in the calendar corner. The list is shared (settings/tasks); people can add their own.
 const DEFTASKS=[{id:'whole',label:'Whole cage cleaned',icon:'🧽'},{id:'toilet',label:'Toilet cage cleaned',icon:'🚽'}];
 const ICONS=['🧽','🚽','🧹','🪣','💊','💉','⚖️','🩺','🐀','🧪','📦','🔧','✂️','🧤','📝','⭐','❗','✅'];
@@ -389,21 +416,23 @@ const dcol=k=>DC[wdOf(k)];
 const fp=(f,c)=>`<span class="fp" style="--c:${c}">${esc(f)}</span>`;
 const strip=k=>menuOf(k).length?`<i style="--c:${dcol(k)}"></i>`:'';
 
+const washTask=w=>/toilet/i.test(w||'')?'toilet':/whole/i.test(w||'')?'whole':null;
+const todayDone=d=>!!d.food&&(!washTask(d.wash)||tasksOf(d).includes(washTask(d.wash)));
 function renderTop(){
- const t=tk(),d=days[t]||{},duty=dutyOf(t),aw=awayOn(t),tm=add(t,1),dm=days[tm]||{},td=dutyOf(tm),dt=dOf(t);
+ const t=tk(),d=days[t]||{},duty=dutyOf(t),aw=awayOn(t),tm=add(t,1),dm=days[tm]||{},td=dutyOf(tm),dt=dOf(t),wt=washTask(d.wash),washed=wt&&tasksOf(d).includes(wt),all=todayDone(d);
  $('#tlab').textContent='On duty today, '+WD[dt.getDay()]+' '+MO[dt.getMonth()]+' '+dt.getDate();
  const n=$('#tnames');n.className='big'+(duty.length?'':' none');
  n.innerHTML=duty.length?duty.map(p=>`<span class="bc" style="--c:${col(p)}">${esc(p)}</span>`).join(''):'Nobody assigned yet';
  $('#ttrain').textContent=d.train?'Training: '+d.train:'';
- $('#ttasks').innerHTML=`<div class="task"><svg class="ic2"><use href="#bowl"/></svg><span><b>Food</b><span class="v">${esc(menuOf(t).join(', ')||'No menu set')}</span></span><button class="fbtn${d.food?' ok':''}" id="t-food"${canWrite?'':' disabled'}>${d.food?'Done ✓':'Mark done'}</button></div>
-  <div class="task"><svg class="ic1"><use href="#drop"/></svg><span><b>Cage wash</b><span class="v">${esc(d.wash||'None today')}</span></span><span></span></div>
-  <div class="task"><span class="ic3" aria-hidden="true">🌡</span><span><b>Room</b><span class="v${outT(d.temp)||outH(d.hum)?' red':''}">${num(d.temp)!==null||num(d.hum)!==null?esc((fmtT(d.temp)||'?')+'C, humidity '+(fmtH(d.hum)||'?')):'Not recorded yet'}</span></span><button class="fbtn${num(d.temp)!==null&&num(d.hum)!==null?' ok':''}" id="t-room"${canWrite?'':' disabled'}>${num(d.temp)!==null&&num(d.hum)!==null?'Edit':'Record'}</button></div>`;
+ $('#ttasks').innerHTML=`<div class="task"><svg class="ic2"><use href="#bowl"/></svg><span><b>Food</b><span class="v">${esc(menuOf(t).join(', ')||'No menu set')}</span></span><span class="st${d.food?' ok':''}">${d.food?'Changed ✓':'To do'}</span></div>
+  <div class="task"><svg class="ic1"><use href="#drop"/></svg><span><b>Cage wash</b><span class="v">${esc(d.wash||'None today')}</span></span>${d.wash?`<span class="st${washed?' ok':''}">${washed?'Done ✓':'To do'}</span>`:'<span></span>'}</div>`;
+ const b=$('#t-done');b.className='fbtn'+(all?' ok':'');b.textContent=all?'Done ✓':'Mark done';b.disabled=!canWrite;b.title=all?'Tap to undo':'Marks food'+(wt?' and cage wash':'')+' as done for today';
  const h=[];
  if(outT(d.temp)||outH(d.hum))h.push(`<p class="hn iss">Room ${esc((fmtT(d.temp)||'?')+'C, '+(fmtH(d.hum)||'?'))} is outside the SOP range (${TR[0]}–${TR[1]} °C, ${HR[0]}–${HR[1]} % humidity).</p>`);
  if(d.issues)h.push(`<p class="hn iss">Issue: ${esc(d.issues)}</p>`);
  if(d.note)h.push(`<p class="hn">${esc(d.note)}</p>`);
  if(aw.length)h.push(`<p class="hn">Away today: ${esc(aw.join(', '))}</p>`);
- $('#tnote').innerHTML=h.join('')||'<p class="hn mu">Nothing to flag.</p>';
+ $('#tnote').innerHTML=h.join('');$('#hu').hidden=!h.length;
  const tdt=dOf(tm);$('#mlab').textContent='Tomorrow, '+WD[tdt.getDay()]+' '+MO[tdt.getMonth()]+' '+tdt.getDate();
  $('#ttom').innerHTML=`<div class="tchips">${td.length?td.map(p=>chip(p)).join(''):'<span class="hn red">Nobody yet</span>'}</div><p class="hn mu">Cage wash: ${esc(dm.wash||'none')}</p>`;
 }
@@ -462,9 +491,12 @@ function renderMe(){
 function renderMenu(){
  const tw=wdOf(tk());
  $('#menu').innerHTML=D7.map(w=>{const it=Array.isArray(menu[w])?menu[w]:[];
-  return`<div class="md${w===tw?' td':''}"><h3>${w==='Mon'?'Monday':w==='Tue'?'Tuesday':w==='Wed'?'Wednesday':w==='Thu'?'Thursday':w==='Fri'?'Friday':w==='Sat'?'Saturday':'Sunday'}</h3>${medit?`<textarea id="m-${w}" aria-label="${w} menu, one item per line">${esc(it.join('\n'))}</textarea>`:it.map(f=>fp(f)).join('')}</div>`}).join('');
+  return`<div class="md${w===tw?' td':''}"><h3>${w==='Mon'?'Monday':w==='Tue'?'Tuesday':w==='Wed'?'Wednesday':w==='Thu'?'Thursday':w==='Fri'?'Friday':w==='Sat'?'Saturday':'Sunday'}</h3>${medit?`${(mdraft[w]||[]).map((f,i)=>`<span class="mi">${esc(f)}<button type="button" data-mdel="${w}|${i}" aria-label="Remove ${esc(f)}">×</button></span>`).join('')||'<span class="sub">No food yet</span>'}<div class="madd"><input id="ma-${w}" list="m-foods" placeholder="Add food…" aria-label="Add food for ${w}" autocomplete="off"><button type="button" data-madd="${w}">+ Add</button></div>`:it.map(f=>fp(f)).join('')}</div>`}).join('')+(medit?`<datalist id="m-foods">${[...new Set(Object.values(mdraft).flat())].sort().map(f=>`<option value="${esc(f)}">`).join('')}</datalist>`:'');
  $('#mbtns').innerHTML=!canWrite?'':medit?'<button class="pri" id="m-save">Save menu</button><button id="m-x">Cancel</button>':'<button id="m-edit">Edit menu</button>';
 }
+function addFood(w,quiet){const inp=$('#ma-'+w),v=inp.value.trim().slice(0,60);if(!v){inp.focus();return}
+ if(!mdraft[w].some(x=>x.toLowerCase()===v.toLowerCase()))mdraft[w].push(v);inp.value='';if(!quiet){renderMenu();$('#ma-'+w).focus()}}
+document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.id&&t.id.startsWith('ma-')){e.preventDefault();addFood(t.id.slice(3))}});
 function showView(v){
  if(!document.getElementById('v-'+v))v='cal';
  document.querySelectorAll('[data-view]').forEach(x=>{if(x.dataset.view===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
@@ -478,7 +510,21 @@ function showTab(n){
  document.querySelectorAll('.tp').forEach(x=>x.hidden=x.id!=='tp-'+n);
  try{localStorage.setItem('nmr_tab',n)}catch(e){}
 }
-function render(){renderMenu();renderTop();renderCal();renderTl();renderCards();renderMe()}
+function renderRoom(){
+ const t=tk(),d=days[t]||{},dt=dOf(t),f=$('#r-form');
+ $('#r-day').textContent='Today, '+WD[dt.getDay()]+' '+MO[dt.getMonth()]+' '+dt.getDate();
+ if(!f.contains(document.activeElement)){$('#r-temp').value=d.temp||'';$('#r-hum').value=d.hum||''}
+ ['#r-temp','#r-hum','#r-save'].forEach(x=>$(x).disabled=!canWrite);
+ const rows=[];for(let i=0;i<30;i++){const k=add(t,-i),v=days[k]||{},x=dOf(k);
+  rows.push(`<tr><td><button class="lnk" data-day="${k}">${WD[x.getDay()]} ${MO[x.getMonth()]} ${x.getDate()}</button></td><td class="${outT(v.temp)?'bad':''}">${esc(fmtT(v.temp)?fmtT(v.temp)+'C':'–')}</td><td class="${outH(v.hum)?'bad':''}">${esc(fmtH(v.hum)||'–')}</td><td>${dutyOf(k).map(p=>chip(p)).join(' ')}</td></tr>`)}
+ $('#r-rows').innerHTML=rows.join('');
+}
+$('#r-form').addEventListener('submit',e=>{e.preventDefault();if(!canWrite)return;const k=tk(),d={...(days[k]||{})};
+ const tv=num($('#r-temp').value),hv=num($('#r-hum').value);if(tv===null)delete d.temp;else d.temp=String(tv);if(hv===null)delete d.hum;else d.hum=String(hv);
+ const m=[];if(outT(d.temp))m.push(`temperature is outside ${TR[0]}–${TR[1]} °C`);if(outH(d.hum))m.push(`humidity is outside ${HR[0]}–${HR[1]} %`);
+ $('#r-msg').textContent=m.length?'Saved. Note: '+m.join(' and ')+'.':'Saved.';$('#r-msg').className='sub'+(m.length?' bad':'');
+ document.activeElement?.blur();save(k,d)});
+function render(){renderMenu();renderTop();renderRoom();renderCal();renderTl();renderCards();renderMe()}
 
 async function save(k,d){
  if(!db)return;
@@ -532,16 +578,20 @@ document.addEventListener('click',async e=>{
  if(b.dataset.tab){showTab(b.dataset.tab);return}
  if(b.id==='i-ok'){applyPlan();return}
  if(b.id==='i-x'){plan=null;$('#i-prev').innerHTML='';$('#i-file').value='';return}
- if(b.id==='x-go'){const m=$('#x-msg');const dl={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=filename;a.target='_blank';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
-  if(!dl){m.textContent='Download is not available in this app. Open the page in a web browser to export.';return}
-  try{await dl.save({filename:'nmr-roster-'+tk()+'.csv',data:buildCSV($('#x-range').value)});m.textContent='Saved.'}
-  catch(x){m.textContent=x?.code==='declined'?'Download cancelled.':x?.code==='host_unavailable'?'This app cannot save files. Open the page in a web browser to export.':'Could not download. Try again.'}
-  return}
- if(b.id==='m-edit'){medit=true;renderMenu();return}
- if(b.id==='m-x'){medit=false;renderMenu();return}
- if(b.id==='m-save'){const m={};D7.forEach(w=>m[w]=$('#m-'+w).value.split(/\n|,/).map(x=>x.trim()).filter(Boolean));medit=false;try{await db.doc('settings/menu').set(m);st('')}catch(x){st('Could not save the menu.')}render();return}
+ if(b.id==='x-go'){download('nmr-roster-'+tk()+'.csv',buildCSV($('#x-range').value),$('#x-msg'));return}
+ if(b.id==='b-go'){download('nmr-roster-FULL-backup-'+tk()+'.csv',buildBackup(),$('#b-msg'));return}
+ if(b.id==='b-ok'){applyRestore();return}
+ if(b.id==='b-x'){rplan=null;$('#b-prev').innerHTML='';$('#b-file').value='';return}
+ if(b.id==='m-edit'){medit=true;mdraft={};D7.forEach(w=>mdraft[w]=[...(menu[w]||[])]);renderMenu();return}
+ if(b.dataset.mdel){const[w,i]=b.dataset.mdel.split('|');mdraft[w].splice(+i,1);renderMenu();return}
+ if(b.dataset.madd){addFood(b.dataset.madd);return}
+ if(b.id==='m-x'){medit=false;mdraft=null;renderMenu();return}
+ if(b.id==='m-save'){D7.forEach(w=>{if($('#ma-'+w).value.trim())addFood(w,true)});const m={};D7.forEach(w=>m[w]=mdraft[w]);medit=false;mdraft=null;try{await db.doc('settings/menu').set(m);st('')}catch(x){st('Could not save the menu.')}render();return}
  if(b.id==='t-room'){focusClimate=true;openDay(tk());return}
  if(b.id==='t-food'){const k=tk(),d={...(days[k]||{})};if(d.food)delete d.food;else d.food=true;save(k,d);return}
+ if(b.id==='t-done'){const k=tk(),d={...(days[k]||{})},wt=washTask(d.wash),on=tasksOf(d);
+  if(todayDone(d)){delete d.food;d.tasks=on.filter(x=>x!==wt)}else{d.food=true;d.tasks=wt&&!on.includes(wt)?[...on,wt]:on}
+  if(!d.tasks.length)delete d.tasks;save(k,d);return}
  if(b.dataset.day){openDay(b.dataset.day);return}
  if(b.dataset.k){
   if(b.dataset.aid){sel={aid:b.dataset.aid};renderTl();return}
@@ -576,6 +626,37 @@ function exportKeys(r){
  if(r==='future'){lo=t;if(hi<t)hi=t}
  const ks=[];for(let k=lo;k<=hi&&ks.length<4000;k=add(k,1))ks.push(k);return ks;
 }
+async function download(filename,data,m){const dl={save:async({filename,data})=>{const u=URL.createObjectURL(new Blob([data],{type:'text/csv;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download=filename;a.target='_blank';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}};
+ if(!dl){m.textContent='Download is not available in this app. Open the page in a web browser to export.';return}
+ try{await dl.save({filename,data});m.textContent='Saved: '+filename}
+ catch(x){m.textContent=x?.code==='declined'?'Download cancelled.':x?.code==='host_unavailable'?'This app cannot save files. Open the page in a web browser to export.':'Could not download. Try again.'}}
+// Full backup: one row per stored document (path + its JSON). Restores everything, including menu, tasks and away reasons.
+function backupDocs(){const o={};
+ Object.keys(days).sort().forEach(k=>o['days/'+k]=days[k]);
+ away.forEach(a=>o['away/'+a.id]={who:a.who,from:a.from,to:a.to,why:a.why});
+ o['settings/menu']=menu;o['settings/tasks']={list:tasks};return o}
+function buildBackup(){const o=backupDocs();return '\ufeff'+['path,data',...Object.keys(o).map(p=>cq(p)+','+cq(JSON.stringify(o[p])))].join('\r\n')+'\r\n'}
+let rplan=null;
+$('#b-file').addEventListener('change',async e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;const el=$('#b-prev');
+ try{const rows=parseCSV(await fl.text()),h=(rows[0]||[]).map(x=>String(x).trim().toLowerCase());
+  if(h[0]!=='path'||h[1]!=='data'){el.innerHTML='<p class="sub bad">This is not a full backup file. Use "Import from CSV" above for a day-by-day CSV.</p>';return}
+  const docs={};for(const r of rows.slice(1)){const p=String(r[0]||'').trim();if(!/^(days\/\d{4}-\d\d-\d\d|away\/[\w-]{1,80}|settings\/(menu|tasks))$/.test(p))continue;try{docs[p]=JSON.parse(r[1])}catch(x){}}
+  const now=backupDocs(),dk=Object.keys(docs).filter(p=>p.startsWith('days/')).sort();
+  const gone=Object.keys(now).filter(p=>!(p in docs)&&!p.startsWith('settings/'));
+  if(!dk.length){el.innerHTML='<p class="sub bad">That backup has no days in it.</p>';return}
+  rplan={docs,gone};
+  el.innerHTML=`<div class="ipv"><p style="margin:0"><b>${esc(fl.name)}</b>: ${dk.length} days (${nice(dk[0].slice(5))} to ${nice(dk[dk.length-1].slice(5))}), ${Object.keys(docs).filter(p=>p.startsWith('away/')).length} away periods${docs['settings/menu']?', food menu':''}${docs['settings/tasks']?', task list':''}.</p>
+   <p class="bad" style="margin:0">Restoring replaces the whole roster with this backup${gone.length?`: ${gone.length} entries that are not in the file will be removed`:''}. Download a full backup first if you are not sure.</p>
+   <div class="btns" style="justify-content:flex-start">${canWrite?'<button class="pri" id="b-ok">Restore this backup</button>':''}<button id="b-x">Cancel</button></div></div>`}
+ catch(x){el.innerHTML='<p class="sub bad">Could not read that file.</p>'}});
+async function writeMany(ops,el){ // ops: [{path,data}] (data null = delete)
+ if(db.batch){for(let i=0;i<ops.length;i+=300){el.innerHTML=`<p class="sub">Saving ${Math.min(i+300,ops.length)} of ${ops.length}…</p>`;await db.batch(ops.slice(i,i+300))}return 0}
+ let n=0,fail=0;for(const o of ops){try{await(o.data===null?db.doc(o.path).delete():db.doc(o.path).set(o.data))}catch(x){fail++}n++;el.innerHTML=`<p class="sub">Saving ${n} of ${ops.length}…</p>`;await new Promise(r=>setTimeout(r,60))}return fail}
+async function applyRestore(){if(!rplan||!db)return;const{docs,gone}=rplan;rplan=null;const el=$('#b-prev');
+ const ops=[...gone.map(p=>({path:p,data:null})),...Object.keys(docs).map(p=>({path:p,data:docs[p]}))];
+ try{const fail=await writeMany(ops,el);el.innerHTML=fail?`<p class="sub bad">${fail} of ${ops.length} could not be saved. Try restoring the same file again.</p>`:`<p class="sub">Restored. Everyone sees the backup now.</p>`}
+ catch(x){el.innerHTML='<p class="sub bad">The restore did not finish. Try again in a moment.</p>'}
+ $('#b-file').value=''}
 function buildCSV(r){
  const rows=[CSVH.join(',')];
  for(const k of exportKeys(r)){const d=days[k]||{};
@@ -651,15 +732,14 @@ function showPlan(name,f){
 $('#i-file').addEventListener('change',async e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;
  try{const rows=parseCSV(await fl.text());showPlan(fl.name,rows.length?readFile(rows):null)}catch(x){$('#i-prev').innerHTML='<p class="sub bad">Could not read that file.</p>'}});
 async function applyPlan(){
- if(!plan||!db)return;const{ch,aw}=plan;plan=null;const el=$('#i-prev');const total=ch.length+aw.reduce((s,a)=>s+a.del.length+a.add.length,0);let n=0,fail=0;
- const tick=()=>{el.innerHTML=`<p class="sub">Saving ${n} of ${total}…</p>`};tick();
- const run=async f=>{try{await f()}catch(x){fail++;if(x?.code==='invalid_argument'){canWrite=false}}n++;tick();await new Promise(r=>setTimeout(r,60))};
+ if(!plan||!db)return;const{ch,aw}=plan;plan=null;const el=$('#i-prev');const ops=[];
  for(const c of ch){const d={...c.nd};Object.keys(d).forEach(x=>{if(d[x]===''||d[x]===false||(Array.isArray(d[x])&&x!=='duty'&&!d[x].length))delete d[x]});
-  await run(()=>c.type==='cleared'?db.doc('days/'+c.k).delete():db.doc('days/'+c.k).set({...d,date:c.k,updated:Date.now()}))}
- for(const a of aw){for(const id of a.del)await run(()=>db.collection('away').doc(id).delete());
-  for(const r of a.add)await run(()=>db.collection('away').add({who:a.who,from:r.from,to:r.to,why:r.why,at:Date.now()}))}
+  ops.push(c.type==='cleared'?{path:'days/'+c.k,data:null}:{path:'days/'+c.k,data:{...d,date:c.k,updated:Date.now()}})}
+ for(const a of aw){for(const id of a.del)ops.push({path:'away/'+id,data:null});
+  for(const r of a.add)ops.push({path:'away/i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),data:{who:a.who,from:r.from,to:r.to,why:r.why,at:Date.now()}})}
+ let fail=0;try{fail=await writeMany(ops,el)}catch(x){fail=ops.length}
  $('#i-file').value='';
- el.innerHTML=fail?`<p class="sub bad">Imported with ${fail} of ${total} changes failing${canWrite?'. Try importing the same file again.':': you have view-only access.'}</p>`:`<p class="sub">Imported ${total} changes. Everyone sees them now.</p>`;
+ el.innerHTML=fail?`<p class="sub bad">Imported with ${fail} of ${ops.length} changes failing. Try importing the same file again.</p>`:`<p class="sub">Imported ${ops.length} changes. Everyone sees them now.</p>`;
 }
 render();
 try{showTab(localStorage.getItem('nmr_tab')||'mine')}catch(e){showTab('mine')}
@@ -673,7 +753,7 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
  let busy=0;
  const askKey=m=>{if(document.getElementById('lk'))return;const d=document.createElement('div');d.id='lk';
   d.style.cssText='position:fixed;inset:0;z-index:100;background:var(--bg);display:flex;align-items:center;justify-content:center;padding:24px;overflow:auto';
-  d.innerHTML='<form method="post" action="#" style="display:grid;gap:12px;width:100%;max-width:360px"><h2 style="margin:0">NMR care roster</h2><p class="sub" id="lkm" style="margin:0">'+m+'</p>'
+  d.innerHTML='<form method="post" action="#" style="display:grid;gap:12px;width:100%;max-width:360px"><h2 style="margin:0">NMR Clinic</h2><p class="sub" id="lkm" style="margin:0">'+m+'</p>'
    +'<label for="lku">Username<input id="lku" name="username" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" required></label>'
    +'<label for="lkp">Password<input type="password" id="lkp" name="password" autocomplete="current-password" required></label>'
    +'<button class="pri" type="submit">Log in</button></form>';
@@ -685,7 +765,7 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
    b.disabled=true;msg.style.color='';msg.textContent='Checking…';
    try{const s=await call('getAll');store=s||{};loaded=true;keep();
     // Chrome/Android: offer to save the login. Safari/iPhone offers by itself when the form goes away.
-    if(window.PasswordCredential&&navigator.credentials){try{await navigator.credentials.store(new PasswordCredential({id:user,password:pass,name:'NMR care roster'}))}catch(x){}}
+    if(window.PasswordCredential&&navigator.credentials){try{await navigator.credentials.store(new PasswordCredential({id:user,password:pass,name:'NMR Clinic'}))}catch(x){}}
     d.remove();st('');notify()}
    catch(x){b.disabled=false;msg.style.color='var(--warn)';msg.textContent=pw(x)?'That username or password did not work. Ask the lab for the current ones.':"Can't reach the roster right now. Check your connection and try again."}};
   setTimeout(()=>(u.value?p:u).focus(),50)};
@@ -696,7 +776,9 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
   try{await call(d===null?'del':'put',p,d)}catch(x){busy--;if(pw(x)){askKey(KEYMSG());throw x}await refresh();throw x}busy--;keep()};
  const doc=p=>({set:d=>write(p,JSON.parse(JSON.stringify(d))),delete:()=>write(p,null),
   onSnapshot(cb){subs.push(()=>cb({exists:p in store,data:()=>store[p],metadata:{fromCache:false}}))}});
- db={doc,collection:c=>({doc:id=>doc(c+'/'+id),
+ const batch=async ops=>{busy++;ops.forEach(o=>{if(o.data===null)delete store[o.path];else store[o.path]=JSON.parse(JSON.stringify(o.data))});notify();
+  try{await call('putMany',null,ops)}catch(x){busy--;if(pw(x)){askKey(KEYMSG());throw x}await refresh();throw x}busy--;keep()};
+ db={batch,doc,collection:c=>({doc:id=>doc(c+'/'+id),
   add:async d=>{const id=Date.now().toString(36)+Math.random().toString(36).slice(2,7);await write(c+'/'+id,JSON.parse(JSON.stringify(d)));return{id}},
   onSnapshot(cb){subs.push(()=>cb(coll(c)))}})};
  try{const c=JSON.parse(localStorage.getItem('nmr_cache')||'null');if(c&&typeof c==='object'){store=c;loaded=true}}catch(e){}
