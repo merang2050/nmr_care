@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta name="nmr-build" content="20261204123613">
+<meta name="nmr-build" content="20261207092609">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMR Clinic Care</title>
@@ -247,7 +247,17 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .ch .pt{fill:var(--bg);stroke:var(--ink);stroke-width:2;cursor:pointer}.ch .pt.bad{fill:var(--warn);stroke:var(--warn)}
 .rmf{display:grid;gap:14px;max-width:680px}.rmf fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:10px}.rmf legend{font-weight:700;padding:0 6px}
 .rmf .ck{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;line-height:1.5}.rmf .ck input{margin-top:3px}.rmf .ck select{width:auto;min-height:34px;padding:2px 8px}
-.rmp{display:grid;gap:8px}#welcome{padding:22px;box-sizing:border-box;max-height:calc(100dvh - 24px);overflow:auto}#welcome .wlb{min-width:0;flex:1 0 72px}.acct{display:grid;gap:12px;max-width:520px}.wlp{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.wlb{min-height:52px;min-width:72px;padding:6px 12px}.wlb .chip{font-size:17px}.fbw{display:flex;align-items:center;min-height:44px}.fbt{white-space:pre-wrap;margin-top:4px}.rq.fbo{border-color:var(--line);background:var(--bg)}.rmf fieldset.off{opacity:.5}.rmon{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rmrow{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center}
+.rmp{display:grid;gap:8px}
+.nalert{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit;min-height:56px}
+.nalert .bell{font-size:24px}.nalert>span:nth-child(2){flex:1;min-width:0}.nalert .nm{display:block;font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nalert .go{color:var(--mut);font-weight:600;white-space:nowrap}
+.nalert.on{border:2px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--card))}.nalert.on b{color:var(--warn)}.nalert.on .bell{animation:ring 1.6s ease-in-out 3}
+@keyframes ring{0%,100%{transform:rotate(0)}10%,30%{transform:rotate(14deg)}20%,40%{transform:rotate(-14deg)}50%{transform:rotate(0)}}
+@media(prefers-reduced-motion:reduce){.nalert.on .bell{animation:none}}
+.ntchips{display:flex;flex-wrap:wrap;gap:8px}.ntc{min-height:40px;padding:4px 10px}.ntc.on{outline:3px solid var(--pink);outline-offset:1px;background:color-mix(in srgb,var(--pink) 18%,var(--card))}
+.ntto{border:1px solid var(--line);border-radius:12px;padding:8px 12px}.ntto legend{font-weight:600;padding:0 6px}
+.ntl li.ntli{display:grid;grid-template-columns:1fr;gap:8px;padding:10px 12px}.ntl li.ntli.me{border-color:var(--warn)}
+.ntl .ntb .nt{font-weight:600}.ntl .nm{display:block;font-size:13px;color:var(--mut)}.ntl .nas{display:flex;align-items:center;gap:6px;font-size:13.5px;margin-top:4px}
+.ntl .nb{display:flex;flex-wrap:wrap;gap:6px;align-items:center}.ntl .nb select{width:auto;min-height:38px;padding:2px 8px}.ntem summary{cursor:pointer}#welcome{padding:22px;box-sizing:border-box;max-height:calc(100dvh - 24px);overflow:auto}#welcome .wlb{min-width:0;flex:1 0 72px}.acct{display:grid;gap:12px;max-width:520px}.wlp{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:14px}.wlb{min-height:52px;min-width:72px;padding:6px 12px}.wlb .chip{font-size:17px}.fbw{display:flex;align-items:center;min-height:44px}.fbt{white-space:pre-wrap;margin-top:4px}.rq.fbo{border-color:var(--line);background:var(--bg)}.rmf fieldset.off{opacity:.5}.rmon{padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.rmrow{display:grid;grid-template-columns:56px 1fr;gap:8px;align-items:center}
 .rform{display:grid;gap:10px;max-width:520px}
 .rwrap{overflow-x:auto}.rtab{border-collapse:collapse;width:100%;max-width:720px;font-size:15px}
 .rtab th{text-align:left;font-size:13px;color:var(--mut);font-weight:600;padding:6px 8px;border-bottom:2px solid var(--line)}
@@ -305,8 +315,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
    <div class="pn duty"><p class="lab" id="tlab">On duty today</p><div class="big" id="tnames">Loading…</div><p class="sm" id="ttrain"></p></div>
    <div class="pn tom"><p class="lab" id="mlab">Tomorrow</p><div id="ttom"></div></div>
    <div class="pn wide"><div class="tkh"><p class="lab">Today's tasks</p><span class="sub" id="tcount"></span></div><div id="ttasks" class="tirow"></div><button class="fbtn tdone" id="t-all">Done</button></div>
-   <div class="pn wide"><p class="lab">Notes &amp; reminders</p><ul id="nlist" class="nlist"></ul>
-    <form id="n-form" class="nform"><input id="n-text" maxlength="300" autocomplete="off" placeholder="Add a note or reminder…" aria-label="Note or reminder"><input type="date" id="n-due" aria-label="Remind on (optional)" title="Remind on (optional)"><button class="pri" id="n-add">Add</button></form></div>
+   <button type="button" class="pn wide nalert" id="nalert" aria-label="Notifications"></button>
    <div class="pn wide" id="hu" hidden><p class="lab">Heads-up</p><div id="tnote"></div></div>
   </div>
  </div>
@@ -317,6 +326,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
    <button data-view="cal" aria-current="page"><span aria-hidden="true">📅</span>Calendar</button>
    <button data-view="free"><span aria-hidden="true">🙋</span>Availability</button>
    <button data-view="swap"><span aria-hidden="true">🔄</span>Swaps<b class="badge" hidden></b></button>
+   <button data-view="note"><span aria-hidden="true">🔔</span>Notifications<b class="badge" hidden></b></button>
    <button data-view="food"><span aria-hidden="true">🥕</span>Food</button>
    <button data-view="room"><span aria-hidden="true">🌡</span>Room</button>
    <button data-view="cam"><span aria-hidden="true">🔗</span>QR &amp; links</button>
@@ -378,6 +388,25 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
    <h3 style="margin:18px 0 8px">Open requests</h3><ul class="rqlist" id="q-open"></ul>
    <h3 style="margin:18px 0 8px">Recent</h3><ul class="rqlist" id="q-done"></ul>
   </section>
+  <section class="view" id="v-note" hidden>
+   <div class="sec"><h2>Notifications</h2><span class="sub">Send a note to everyone or to chosen people. Whoever takes it on assigns it; mark it done when it is handled.</span></div>
+   <form class="card rqform" id="nt-form">
+    <p style="margin:0">From <b id="nt-who"></b></p>
+    <label for="nt-text">Message<textarea id="nt-text" rows="3" maxlength="500" placeholder="e.g. Colony 2 water bottle is leaking, please check today"></textarea></label>
+    <fieldset class="ntto"><legend>Send to</legend><div id="nt-to" class="ntchips"></div></fieldset>
+    <label for="nt-due" style="max-width:260px">Remind on (optional)<input type="date" id="nt-due"></label>
+    <div class="btns" style="justify-content:flex-start;align-items:center;flex-wrap:wrap"><button class="pri" id="nt-send">🔔 Send notification</button><span class="sub" id="nt-msg"></span></div>
+   </form>
+   <h3 style="margin:18px 0 8px">Open</h3><ul class="nlist ntl" id="nt-open"></ul>
+   <details class="lgd" style="margin-top:12px"><summary>Done (last 30 days)</summary><ul class="nlist ntl" id="nt-done" style="margin-top:8px"></ul></details>
+   <details class="card ntem" id="nt-emd" style="margin-top:16px"><summary><b>📧 Email list</b> <span class="sub" id="nt-emc"></span></summary>
+    <form id="em-form" class="rmf" style="margin-top:10px">
+     <p class="sub" style="margin:0">People get an email when a notification is sent to them, and when one is assigned to them. The same list is the <b>Email list</b> tab of the Google Sheet and the Excel download.</p>
+     <div id="em-people" class="rmp"></div>
+     <div class="btns" style="justify-content:flex-start;align-items:center"><button class="pri" id="em-save">Save email list</button><span class="sub" id="em-msg"></span></div>
+    </form>
+   </details>
+  </section>
   <section class="view" id="v-cam" hidden>
    <div class="sec"><h2>QR codes &amp; links</h2></div>
    <div class="camg">
@@ -385,8 +414,8 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
      <div class="btns" style="justify-content:center"><button id="c-copy">Copy link</button><button id="c-share" hidden>Share…</button></div><p class="sub" id="c-msg" style="margin:0">Scan with a phone camera. Ask the lab for the login.</p></div>
     <div class="card qrc"><h3 style="margin:0">📷 Camera (Smart Life)</h3><div class="qr"><svg role="img" aria-label="QR code for the camera website" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 33 33"><path class="qrline" stroke="#1c1210" d="M2 2.5h7m3 0h4m2 0h1m1 0h3m1 0h7m-29 1h1m5 0h1m4 0h2m2 0h2m1 0h1m1 0h1m1 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h3m1 0h1m1 0h1m3 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m3 0h4m1 0h1m1 0h1m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h3m2 0h1m2 0h2m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m1 0h11m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h3m5 0h1m1 0h2m-20 1h1m1 0h5m2 0h2m1 0h1m4 0h1m2 0h1m1 0h5m-26 1h2m1 0h2m2 0h1m2 0h2m3 0h1m2 0h6m3 0h1m-29 1h1m1 0h2m1 0h2m3 0h3m2 0h1m4 0h1m3 0h1m-24 1h1m2 0h1m2 0h1m1 0h1m5 0h2m1 0h1m4 0h3m1 0h1m-26 1h2m2 0h2m2 0h1m6 0h1m1 0h1m3 0h1m1 0h2m-27 1h2m1 0h1m3 0h1m3 0h3m2 0h9m3 0h1m-28 1h2m3 0h1m2 0h1m2 0h5m4 0h1m1 0h1m1 0h2m-25 1h1m1 0h1m3 0h1m2 0h1m1 0h1m2 0h1m1 0h3m1 0h2m3 0h1m-27 1h1m3 0h2m1 0h4m2 0h1m2 0h1m1 0h1m5 0h2m-27 1h2m1 0h2m4 0h2m1 0h1m4 0h3m2 0h3m1 0h1m1 0h1m-29 1h1m1 0h1m2 0h2m1 0h1m2 0h1m3 0h2m1 0h1m1 0h1m5 0h1m-27 1h1m3 0h1m2 0h1m2 0h1m3 0h3m2 0h1m1 0h1m2 0h1m2 0h1m-28 1h1m3 0h1m1 0h1m2 0h1m2 0h1m2 0h1m1 0h1m2 0h5m1 0h3m-21 1h3m2 0h2m1 0h1m1 0h3m3 0h5m-29 1h7m2 0h2m2 0h5m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m1 0h6m1 0h2m1 0h3m3 0h1m2 0h2m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h2m1 0h1m2 0h1m2 0h5m1 0h1m-27 1h1m1 0h3m1 0h1m1 0h1m2 0h3m2 0h1m1 0h2m1 0h1m1 0h1m1 0h4m-29 1h1m1 0h3m1 0h1m1 0h2m1 0h1m2 0h2m3 0h1m1 0h7m-28 1h1m5 0h1m3 0h1m2 0h1m2 0h1m2 0h2m1 0h1m1 0h2m1 0h1m-28 1h7m1 0h2m3 0h2m2 0h3m4 0h3"/></svg></div>
      <div class="btns" style="justify-content:center"><a class="camb" href="https://protect-us.ismartlife.me/login" target="_blank" rel="noopener">📷 Open the camera</a></div><p class="sub" style="margin:0">Scan with a phone camera, or tap the button. Log in with the lab's camera account (ask the colony manager).</p></div>
-    <div class="card"><h3 style="margin:0 0 10px">📊 Spreadsheet</h3><p class="sub" style="margin:0 0 10px">The Google Sheet "NMR Care Roster data". Its <b>Roster</b> tab can be edited and the app updates within a minute. Opens only for Google accounts the Sheet is shared with.</p>
-     <div class="btns" style="justify-content:flex-start"><a class="camb" href="https://docs.google.com/spreadsheets/d/1YDBOu0m1uyaxowTTaenHMgdaxoDvs9pBE_w8m5-Fo0M/edit" target="_blank" rel="noopener">📊 Open the spreadsheet</a></div></div>
+    <div class="card"><h3 style="margin:0 0 10px">📊 Spreadsheet</h3><p class="sub" style="margin:0 0 10px">The Google Sheet "NMR Care Roster data". Opens only for Google accounts the Sheet is shared with.</p>
+     <div class="btns" style="justify-content:flex-start"><a class="camb" href="https://docs.google.com/spreadsheets/d/1YDBOu0m1uyaxowTTaenHMgdaxoDvs9pBE_w8m5-Fo0M/edit" target="_blank" rel="noopener">📊 Open the spreadsheet</a><button id="gs-pull2">⬆ Update app from the Sheet</button></div><p class="sub" style="margin:8px 0 0">After editing the Sheet, tap <b>Update app from the Sheet</b> and confirm the changes.</p></div>
     <div class="card"><h3 style="margin:0 0 10px">📷 Other camera links</h3><div id="c-cams"></div>
      <details id="c-addd"><summary>＋ Add a camera link</summary><form id="c-form" class="rqform" style="margin-top:8px"><label for="c-name">Name<input id="c-name" maxlength="60" autocomplete="off" placeholder="e.g. Colony room camera"></label><label for="c-url">Link<input id="c-url" type="url" inputmode="url" autocomplete="off" placeholder="https://…"></label><div class="btns" style="justify-content:flex-start"><button class="pri">Save</button></div></form></details></div>
    </div>
@@ -434,7 +463,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
       <label class="ck"><input type="checkbox" id="rm-swaps"><span>Email everyone about new swap / help requests, and the asker when someone accepts</span></label>
      </fieldset>
      <label for="rm-sup">Supervisor email(s), comma separated<input id="rm-sup" type="text" inputmode="email" autocomplete="off" placeholder="name@institute.org, channel@teams.ms"></label>
-     <fieldset><legend>Each person's email</legend><div id="rm-people" class="rmp"></div></fieldset>
+     <p class="sub" style="margin:0">Each person's email is in <b>Notifications → 📧 Email list</b>. <button type="button" class="lnkb" id="rm-goem">Open the email list</button></p>
      <div class="btns" style="justify-content:flex-start;align-items:center;flex-wrap:wrap"><button class="pri" id="rm-save">Save</button><button type="button" id="rm-test">Send a test email</button><span class="sub" id="rm-msg"></span></div>
     </form>
    </div>
@@ -454,8 +483,9 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
       <p class="sub" id="x-msg"></p>
      </div>
      <div class="iob">
-      <h3>Upload a spreadsheet or CSV</h3>
-      <p class="sub">Load a CSV exported from here (editing it in Excel is fine) or the old roster sheet. You will see every change before anything is saved. Days not in the file are left alone.</p>
+      <h3>Update the app from a spreadsheet</h3>
+      <p class="sub">Edited the Google Sheet? Tap <b>Update from Google Sheet</b>. Edited a downloaded Excel or CSV file? Choose it below. You see every change first; nothing is saved until you tap <b>Import these changes</b>. Days not in the file are left alone.</p>
+      <div class="btns" style="justify-content:flex-start;margin:0 0 8px"><button class="pri" id="gs-pull">⬆ Update from Google Sheet</button></div>
       <label for="i-file">CSV file<input type="file" id="i-file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label>
       <div id="i-prev"></div>
      </div>
@@ -712,7 +742,7 @@ $('#r-form').addEventListener('submit',e=>{e.preventDefault();if(!canWrite)retur
  const m=[];if(outT(d.temp))m.push(`temperature is outside ${TR[0]}–${TR[1]} °C`);if(outH(d.hum))m.push(`humidity is outside ${HR[0]}–${HR[1]} %`);
  $('#r-msg').textContent=m.length?'Saved. Note: '+m.join(' and ')+'.':'Saved.';$('#r-msg').className='sub'+(m.length?' bad':'');
  document.activeElement?.blur();save(k,d)});
-const DEFHELP="## Every day: 2 taps\n- **Today's tasks** shows only today's jobs: 🍲 food, 🌡️ temperature, 💧 humidity, and 🧽 whole cage or 🚽 toilet cage on cage-wash days. Tap an icon as you finish it, or tap **Done** at the bottom to mark them all. Tap again to undo.\n- Tap the 🌡️ reading next to **? Help** (or the **Room** tab), type the temperature (°C) and humidity (%), tap **Save**. SOP range (alarm points): 28–31 °C and 40–60 % humidity; record once a day. A red reading means follow the SOP and tell the colony manager.\n\n## The top of the page\n- **I am**: pick your initials once. The calendar and Availability then show only you; choose **Show: Everyone** to see the whole lab.\n- **On duty today** and **Tomorrow**: who is on duty, training, cage wash.\n- **Heads-up** appears only when something needs attention.\n- **Notes & reminders**: type a note, pick a date if it is a reminder, tap **Add**. It shows on that calendar day (📝) and in the spreadsheet. Whoever handles it taps **Taken care of**, which records their initials.\n\n## The tabs\n- **Calendar**: each day shows who is on duty, the cage wash, the food bowl (green when changed) and icons for jobs done, including 🌡️ and 💧 once the room is recorded. Tap a day to edit it.\n- **Food menu**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and the last 30 days.\n- **Availability**: who is away and when.\n- **More**: my shifts, shift counts, issues, and Import / export.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Tap icons under **Done this day** to tick or untick them; change duty, training, cage wash, issues or a note.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Availability**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Swap a day or ask for help\n- Set **I am** to your initials, open **Swaps**.\n- Choose **Swap my duty day** (someone takes it over) or **Help on a duty day** (someone joins you), pick the day, add a message, tap **Send request**.\n- Everyone sees it in Swaps (red number), in Heads-up and as 🔄 / 🙋 on the calendar day.\n- To accept: open **Swaps** and tap **Accept**. The calendar changes the names by itself.\n\n## QR codes and links\n- **QR & links** shows the QR code and link to share the app.\n- Tap a 📷 camera button to watch the animals. Add a camera link with **＋ Add a camera link**.\n\n## Spreadsheet\n- **More → Import / export → Download spreadsheet** gives one Excel file. The Roster tab looks like the original roster sheet: Weekday, Date, Person, Cage wash schedule, Issues? / Note, Not available, then food, temperature, humidity and tasks.\n- Edit it in Excel and upload it with **Upload a spreadsheet or CSV**. The app lists every change first; nothing is saved until you tap **Import these changes**.\n- The Google Sheet \"NMR Care Roster data\" updates after every change. Its **Roster** tab can be edited directly: type in Person, Cage wash schedule, Issues? / Note, Not available, Food changed, Temp or Humidity and the app updates within a minute. Issues and the day's note share one column: write a note after **Note:** (e.g. Colony 1 may be pregnant · Note: check bedding).\n- An Excel copy is saved to Google Drive every night.\n\n## Email reminders\n- Email reminders are **off** for now. To use them later: **More → Reminders**, add each person's email and the supervisor's, tick **Send email reminders**, tap **Save**.\n- The person on duty gets a morning email with today's jobs. If jobs are not ticked by the afternoon, a reminder goes to them and the supervisor.\n- The supervisor is emailed at once if a room reading is outside the SOP range. Swap and help requests are emailed to everyone.\n- To post in Teams too, add the Teams channel's email address as a supervisor email.\n\n## Feedback\n- Found a problem or have an idea? Tap **💬 Send feedback** below (or **More → Feedback**). Choose Problem, Suggestion or Question and write a few words.\n- Everyone sees the list: tap **+1 Me too** instead of repeating something already there.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: **More → Log in / out → Log out** when you finish (or use a private / incognito window).";
+const DEFHELP="## Every day: 2 taps\n- **Today's tasks** shows only today's jobs: 🍲 food, 🌡️ temperature, 💧 humidity, and 🧽 whole cage or 🚽 toilet cage on cage-wash days. Tap an icon as you finish it, or tap **Done** at the bottom to mark them all. Tap again to undo.\n- Tap the 🌡️ reading next to **? Help** (or the **Room** tab), type the temperature (°C) and humidity (%), tap **Save**. SOP range (alarm points): 28–31 °C and 40–60 % humidity; record once a day. A red reading means follow the SOP and tell the colony manager.\n\n## The top of the page\n- **I am**: pick your initials once. The calendar and Availability then show only you; choose **Show: Everyone** to see the whole lab.\n- **On duty today** and **Tomorrow**: who is on duty, training, cage wash.\n- **Heads-up** appears only when something needs attention.\n- **🔔 Notifications bar**: turns red when notifications need attention. Tap it to open the Notifications tab.\n\n## The tabs\n- **Calendar**: each day shows who is on duty, the cage wash, the food bowl (green when changed) and icons for jobs done, including 🌡️ and 💧 once the room is recorded. Tap a day to edit it.\n- **Availability**: who is away and when. Mark yourself away here.\n- **Swaps**: ask for a swap or for help on a duty day, or **Accept** someone's request.\n- **Notifications**: send a note to everyone or chosen people, take it on, mark it done; the email list.\n- **Food**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and charts of the last 30 days (green band = SOP range, red dot = out of range).\n- **QR & links**: the app QR code, the camera, and the spreadsheet.\n- **More**: my shifts, shift counts, issues, Import / export, Reminders, Feedback, and **Log in / out**.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Tap icons under **Done this day** to tick or untick them; change duty, training, cage wash, issues or a note.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Availability**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Notifications\n- Open **🔔 Notifications** (or tap the bell bar on the main screen).\n- Type the message, choose **Everyone** or tap the people it is for, add a remind date if you like, tap **Send notification**. Everyone chosen who is in the **📧 Email list** also gets an email.\n- To take one on, tap **✋ I'll take it**, or choose a person in **Assign to…**. The person assigned and the sender get an email.\n- When it is handled, tap **✓ Done**. The sender gets an email. **Undo** reopens it.\n- **📧 Email list** at the bottom of the tab: type each person's email and tap **Save email list**. The same list is the **Email list** tab of the Google Sheet.\n\n## Swap a day or ask for help\n- Set **I am** to your initials, open **Swaps**.\n- Choose **Swap my duty day** (someone takes it over) or **Help on a duty day** (someone joins you), pick the day, add a message, tap **Send request**.\n- Everyone sees it in Swaps (red number), in Heads-up and as 🔄 / 🙋 on the calendar day.\n- To accept: open **Swaps** and tap **Accept**. The calendar changes the names by itself.\n\n## QR codes and links\n- **QR & links** shows the QR code and link to share the app.\n- Tap a 📷 camera button to watch the animals. Add a camera link with **＋ Add a camera link**.\n\n## Spreadsheet\n- **More → Import / export → Download spreadsheet** gives one Excel file. The Roster tab looks like the original roster sheet: Weekday, Date, Person, Cage wash schedule, Issues? / Note, Not available, then food, temperature, humidity and tasks.\n- Edit it in Excel and upload it with **Upload a spreadsheet or CSV**. The app lists every change first; nothing is saved until you tap **Import these changes**.\n- The Google Sheet \"NMR Care Roster data\" updates after every change. If you edit the Sheet (Roster, Notes, Email list…), open the app and tap **QR & links → ⬆ Update app from the Sheet** (or **More → Import / export → Update from Google Sheet**), check the list of changes, and tap **Import these changes**. In Roster, write a day's note after **Note:** in the Issues? / Note column.\n- An Excel copy is saved to Google Drive every night.\n\n## Email reminders\n- Email reminders are **off** for now. To use them later: **More → Reminders**, add the supervisor's email (people's emails are in **Notifications → Email list**), tick **Send email reminders**, tap **Save**.\n- The person on duty gets a morning email with today's jobs. If jobs are not ticked by the afternoon, a reminder goes to them and the supervisor.\n- The supervisor is emailed at once if a room reading is outside the SOP range. Swap and help requests are emailed to everyone.\n- To post in Teams too, add the Teams channel's email address as a supervisor email.\n\n## Feedback\n- Found a problem or have an idea? Tap **💬 Send feedback** below (or **More → Feedback**). Choose Problem, Suggestion or Question and write a few words.\n- Everyone sees the list: tap **+1 Me too** instead of repeating something already there.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: **More → Log in / out → Log out** when you finish (or use a private / incognito window).";
 let helpText=DEFHELP;
 const loadHelp=s=>{const v=s.exists?s.data():null;helpText=v&&typeof v.text==='string'&&v.text.trim()?v.text:DEFHELP;if($('#help-ed').hidden)renderHelp()};
 const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
@@ -731,24 +761,63 @@ $('#help-x').addEventListener('click',()=>$('#help').close());
 $('#help').addEventListener('click',e=>{if(e.target.id==='help')$('#help').close()});
 const noteDay=n=>n.due||n.day||(n.at?keyOf(new Date(n.at)):tk());
 const notesOn=k=>notes.filter(n=>noteDay(n)===k);
-function renderNotes(){const t=tk(),now=Date.now();
- const open=notes.filter(n=>!n.doneBy).sort((a,b)=>(a.due||'9999')<(b.due||'9999')?-1:(a.due||'9999')>(b.due||'9999')?1:b.at-a.at);
- const done=notes.filter(n=>n.doneBy&&now-(n.doneAt||0)<3*864e5).sort((a,b)=>b.doneAt-a.doneAt);
- const li=n=>{const due=!n.doneBy&&n.due&&n.due<=t,x=n.due?dOf(n.due):null,dd=n.doneAt?new Date(n.doneAt):null;
-  return`<li class="${due?'due':''}${n.doneBy?' done':''}"><span><span class="nt">${esc(n.text)}</span><span class="nm">${n.due?(n.due<t?'Was due ':n.due===t?'Today, ':'On ')+WD[x.getDay()]+' '+MO[x.getMonth()]+' '+x.getDate():''}${n.due&&n.by?' · ':''}${n.by?'added by '+esc(n.by):''}</span>${n.doneBy?`<span class="nd">✓ Taken care of by ${esc(n.doneBy)}${dd?', '+WD[dd.getDay()]+' '+MO[dd.getMonth()]+' '+dd.getDate():''}</span>`:''}</span>
-   ${canWrite?(n.doneBy?`<span class="nb"><button class="lnkb" data-nundo="${esc(n.id)}">Undo</button><button class="ndel" data-ndel="${esc(n.id)}" aria-label="Remove this note" title="Remove">×</button></span>`:`<button class="ncare" data-ncare="${esc(n.id)}">Taken care of</button>`):''}</li>`};
- $('#nlist').innerHTML=open.length||done.length?[...open,...done].map(li).join(''):'<li class="mu">No notes. Add one below.</li>';
- $('#n-form').hidden=!canWrite}
-$('#n-form').addEventListener('submit',async e=>{e.preventDefault();if(!canWrite)return;const text=$('#n-text').value.trim();if(!text){$('#n-text').focus();return}
- const n={text:text.slice(0,300),due:$('#n-due').value||'',day:$('#n-due').value||tk(),by:me||'',at:Date.now()};if(!n.due)delete n.due;if(!n.by)delete n.by;
- $('#n-text').value='';$('#n-due').value='';
- try{await db.collection('notes').add(n);st('')}catch(x){st('Could not save the note.')}});
-const noteDoc=n=>{const v={text:n.text,day:noteDay(n),at:n.at};if(n.due)v.due=n.due;if(n.by)v.by=n.by;if(n.doneBy){v.doneBy=n.doneBy;v.doneAt=n.doneAt}return v};
-$('#nlist').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
- if(b.dataset.ncare){if(!me){st('Pick your initials in "I am" at the top first, so everyone knows who took care of it.');$('#me').focus();return}
-  const n=notes.find(x=>x.id===b.dataset.ncare);if(!n)return;try{await db.collection('notes').doc(n.id).set({...noteDoc(n),doneBy:me,doneAt:Date.now()});st('')}catch(x){st('Could not save.')}return}
- if(b.dataset.nundo){const n=notes.find(x=>x.id===b.dataset.nundo);if(!n)return;const v=noteDoc(n);delete v.doneBy;delete v.doneAt;try{await db.collection('notes').doc(n.id).set(v)}catch(x){st('Could not save.')}return}
- if(b.dataset.ndel){if(!confirm('Remove this note? It also disappears from the calendar and the spreadsheet.'))return;try{await db.collection('notes').doc(b.dataset.ndel).delete()}catch(x){st('Could not remove the note.')}}});
+// ---------- notifications (notes/<id>): text, to ['ALL'] or initials, due?, by?, at, asg?, asgBy?, asgAt?, doneBy?, doneAt?
+const noteTo=n=>Array.isArray(n.to)&&n.to.length?n.to:['ALL'];
+const forMe=n=>!me||noteTo(n).includes('ALL')||noteTo(n).includes(me)||n.asg===me;
+const openNotes=()=>notes.filter(n=>!n.doneBy);
+let ntSel=new Set(['ALL']);
+const fmtD=ms=>{const d=new Date(ms);return WD[d.getDay()]+' '+MO[d.getMonth()]+' '+d.getDate()};
+function renderNotes(){const t=tk();
+ const open=openNotes().sort((a,b)=>b.at-a.at),mine=open.filter(n=>forMe(n)&&(!n.asg||!me||n.asg===me));
+ // main-screen alert
+ const al=$('#nalert'),urgent=mine.filter(n=>!n.asg||n.due&&n.due<=t);
+ al.className='pn wide nalert'+(mine.length?' on':'');
+ al.innerHTML=mine.length?`<span class="bell" aria-hidden="true">🔔</span><span><b>${mine.length} notification${mine.length>1?'s':''} need${mine.length>1?'':'s'} attention</b><span class="nm">${esc(mine[0].text.slice(0,90))}${mine[0].text.length>90?'…':''}${mine[0].by?' · from '+esc(mine[0].by):''}</span></span><span class="go">Open ›</span>`
+  :`<span class="bell" aria-hidden="true">🔕</span><span><b>No open notifications</b><span class="nm">Tap to send one</span></span><span class="go">›</span>`;
+ const bd=document.querySelector('[data-view=note] .badge');bd.textContent=mine.length;bd.hidden=!mine.length;
+ // the tab
+ $('#nt-who').innerHTML=me?chip(me):'<span class="sub">pick your initials in "I am" at the top</span>';$('#nt-form').hidden=!canWrite;
+ const ppl=people();[...ntSel].forEach(p=>{if(p!=='ALL'&&!ppl.includes(p))ntSel.delete(p)});if(!ntSel.size)ntSel.add('ALL');
+ $('#nt-to').innerHTML=`<button type="button" class="ntc${ntSel.has('ALL')?' on':''}" data-ntto="ALL" aria-pressed="${ntSel.has('ALL')}">👥 Everyone</button>`+ppl.filter(p=>p!==me).map(p=>`<button type="button" class="ntc${ntSel.has(p)?' on':''}" data-ntto="${esc(p)}" aria-pressed="${ntSel.has(p)}">${chip(p)}</button>`).join('');
+ const em=(rem&&rem.emails)||{};
+ const li=n=>{const to=noteTo(n);const x=n.due?dOf(n.due):null,due=!n.doneBy&&n.due&&n.due<=t;
+  return`<li class="ntli${due?' due':''}${n.doneBy?' done':''}${!n.doneBy&&forMe(n)&&me?' me':''}"><div class="ntb"><span class="nt">${esc(n.text)}</span>
+   <span class="nm">${n.by?'From '+esc(n.by)+' · ':''}to ${to.includes('ALL')?'everyone':to.map(esc).join(', ')} · ${fmtD(n.at)}${n.due?` · ${n.due<t?'was due':'remind'} ${WD[x.getDay()]} ${MO[x.getMonth()]} ${x.getDate()}`:''}</span>
+   ${n.asg&&!n.doneBy?`<span class="nas">👤 Assigned to ${chip(n.asg)}${n.asgBy&&n.asgBy!==n.asg?' by '+esc(n.asgBy):''}</span>`:''}
+   ${n.doneBy?`<span class="nd">✓ Done by ${esc(n.doneBy)}${n.doneAt?', '+fmtD(n.doneAt):''}</span>`:''}</div>
+   ${canWrite?`<div class="nb">${n.doneBy?`<button class="lnkb" data-nundo="${esc(n.id)}">Undo</button>`:`${me&&n.asg!==me?`<button data-ntake="${esc(n.id)}">✋ I'll take it</button>`:''}<select data-nasg="${esc(n.id)}" aria-label="Assign to"><option value="">Assign to…</option>${ppl.map(p=>`<option${p===n.asg?' selected':''}>${esc(p)}</option>`).join('')}</select><button class="ncare" data-ncare="${esc(n.id)}">✓ Done</button>`}<button class="ndel" data-ndel="${esc(n.id)}" aria-label="Remove this notification" title="Remove">×</button></div>`:''}</li>`};
+ $('#nt-open').innerHTML=open.length?open.sort((a,b)=>(forMe(b)-forMe(a))||(b.at-a.at)).map(li).join(''):'<li class="mu">Nothing open.</li>';
+ const done=notes.filter(n=>n.doneBy&&Date.now()-(n.doneAt||0)<30*864e5).sort((a,b)=>b.doneAt-a.doneAt);
+ $('#nt-done').innerHTML=done.length?done.map(li).join(''):'<li class="mu">Nothing yet.</li>';
+ renderEm()}
+function renderEm(){const f=$('#em-form');if(f.contains(document.activeElement))return;const em=(rem&&rem.emails)||{};
+ $('#em-people').innerHTML=people().map(p=>`<label class="rmrow">${chip(p)}<input type="email" data-em="${esc(p)}" value="${esc(em[p]||'')}" placeholder="${esc(p)}'s email" autocomplete="off" aria-label="${esc(p)} email"></label>`).join('');
+ const n=Object.keys(em).length;$('#nt-emc').textContent=n?`(${n} saved)`:'(none yet)';f.querySelectorAll('input,button').forEach(x=>x.disabled=!canWrite)}
+$('#nalert').addEventListener('click',()=>{showView('note');setTimeout(()=>$('#v-note').scrollIntoView({block:'start'}),30)});
+$('#nt-to').addEventListener('click',e=>{const b=e.target.closest('[data-ntto]');if(!b)return;const p=b.dataset.ntto;
+ if(p==='ALL'){ntSel=new Set(['ALL'])}else{ntSel.delete('ALL');ntSel.has(p)?ntSel.delete(p):ntSel.add(p);if(!ntSel.size)ntSel.add('ALL')}renderNotes()});
+$('#nt-form').addEventListener('submit',async e=>{e.preventDefault();if(!canWrite)return;const m=$('#nt-msg'),text=$('#nt-text').value.trim();if(!text){$('#nt-text').focus();return}
+ if(!me){m.textContent='Pick your initials in "I am" at the top first, so people know who sent it.';m.className='sub bad';$('#me').focus();return}
+ const to=[...ntSel],due=$('#nt-due').value,n={text:text.slice(0,500),to,day:due||tk(),by:me,at:Date.now()};if(due)n.due=due;
+ const em=(rem&&rem.emails)||{},who=to.includes('ALL')?people().filter(p=>p!==me):to,got=who.filter(p=>em[p]),no=who.filter(p=>!em[p]);
+ try{await db.collection('notes').add(n);$('#nt-text').value='';$('#nt-due').value='';ntSel=new Set(['ALL']);
+  m.textContent='Sent.'+(got.length?' Email to '+got.join(', ')+'.':'')+(no.length?' No email saved for '+no.join(', ')+' (add it in the Email list).':'');m.className='sub';renderNotes()}
+ catch(x){m.textContent='Could not send. Try again.';m.className='sub bad'}});
+const noteDoc=n=>{const v={text:n.text,day:noteDay(n),at:n.at};if(n.due)v.due=n.due;if(n.by)v.by=n.by;if(Array.isArray(n.to)&&n.to.length)v.to=n.to;if(n.asg){v.asg=n.asg;if(n.asgBy)v.asgBy=n.asgBy;if(n.asgAt)v.asgAt=n.asgAt}if(n.doneBy){v.doneBy=n.doneBy;v.doneAt=n.doneAt}return v};
+const saveNote=async(n,v)=>{try{await db.collection('notes').doc(n.id).set(v);st('')}catch(x){st('Could not save.')}};
+const needMe=()=>{if(me)return true;st('Pick your initials in "I am" at the top first, so everyone knows who did it.');$('#me').focus();return false};
+$('#v-note').addEventListener('click',async e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.ntake){if(!needMe())return;const n=notes.find(x=>x.id===b.dataset.ntake);if(n)saveNote(n,{...noteDoc(n),asg:me,asgBy:me,asgAt:Date.now()});return}
+ if(b.dataset.ncare){if(!needMe())return;const n=notes.find(x=>x.id===b.dataset.ncare);if(n)saveNote(n,{...noteDoc(n),doneBy:me,doneAt:Date.now()});return}
+ if(b.dataset.nundo){const n=notes.find(x=>x.id===b.dataset.nundo);if(!n)return;const v=noteDoc(n);delete v.doneBy;delete v.doneAt;saveNote(n,v);return}
+ if(b.dataset.ndel){if(!confirm('Remove this notification? It also disappears from the calendar and the spreadsheet.'))return;try{await db.collection('notes').doc(b.dataset.ndel).delete()}catch(x){st('Could not remove it.')}}});
+$('#v-note').addEventListener('change',e=>{const sel=e.target.closest('[data-nasg]');if(!sel)return;const n=notes.find(x=>x.id===sel.dataset.nasg);if(!n)return;
+ if(!needMe()){sel.value=n.asg||'';return}const v=noteDoc(n);if(sel.value){v.asg=sel.value;v.asgBy=me;v.asgAt=Date.now()}else{delete v.asg;delete v.asgBy;delete v.asgAt}saveNote(n,v)});
+$('#em-form').addEventListener('submit',async e=>{e.preventDefault();if(!canWrite)return;const m=$('#em-msg'),emails={},bad=[];
+ document.querySelectorAll('#em-people [data-em]').forEach(i=>{const v=i.value.trim();if(!v)return;if(EMRE.test(v))emails[i.dataset.em]=v;else bad.push(i.dataset.em)});
+ if(bad.length){m.textContent='Check the email for '+bad.join(', ')+'.';m.className='sub bad';return}
+ document.activeElement?.blur();const v={...(rem||{}),emails};rem=v;
+ try{await db.doc('settings/remind').set(v);m.textContent='Saved.';m.className='sub';renderEm()}catch(x){m.textContent='Could not save. Try again.';m.className='sub bad'}});
 
 // ---------- swap and help requests
 const reqOpen=k=>reqs.filter(r=>r.day===k&&r.status==='open');
@@ -803,12 +872,13 @@ function renderRem(){const f=$('#rm-form');if(f.contains(document.activeElement)
  $('#rm-on').checked=r.on===true;
  $('#rm-morning').checked=r.morning!==false;$('#rm-check').checked=r.check!==false;$('#rm-alerts').checked=r.alerts!==false;$('#rm-swaps').checked=r.swaps!==false;
  hourOpts($('#rm-mh'),5,11,+r.mHour||7);hourOpts($('#rm-ch'),11,18,+r.cHour||14);$('#rm-sup').value=r.supervisor||'';
- $('#rm-people').innerHTML=people().map(p=>`<label class="rmrow">${chip(p)}<input type="email" data-em="${esc(p)}" value="${esc((r.emails||{})[p]||'')}" placeholder="${esc(p)}'s email" autocomplete="off" aria-label="${esc(p)} email"></label>`).join('');
+
  f.querySelectorAll('input,select,button').forEach(x=>x.disabled=!canWrite);$('#rm-opts').classList.toggle('off',!$('#rm-on').checked)}
+$('#rm-goem').addEventListener('click',()=>{showView('note');$('#nt-emd').open=true;setTimeout(()=>$('#nt-emd').scrollIntoView({block:'start'}),30)});
 $('#rm-on').addEventListener('change',()=>$('#rm-opts').classList.toggle('off',!$('#rm-on').checked));
-const loadRem=s=>{const v=s.exists?s.data():null;rem=v&&typeof v==='object'?v:{};renderRem()};
+const loadRem=s=>{const v=s.exists?s.data():null;rem=v&&typeof v==='object'?v:{};renderRem();renderNotes()};
 $('#rm-form').addEventListener('submit',async e=>{e.preventDefault();if(!canWrite)return;const m=$('#rm-msg'),emails={},bad=[];
- document.querySelectorAll('#rm-people [data-em]').forEach(i=>{const v=i.value.trim();if(!v)return;if(EMRE.test(v))emails[i.dataset.em]=v;else bad.push(i.dataset.em)});
+ Object.assign(emails,rem.emails||{});
  const sup=$('#rm-sup').value.split(/[,;\s]+/).filter(Boolean),badS=sup.filter(x=>!EMRE.test(x));
  if(bad.length||badS.length){m.textContent='Check the email for '+[...bad,...badS].join(', ')+'.';m.className='sub bad';return}
  const v={on:$('#rm-on').checked,morning:$('#rm-morning').checked,check:$('#rm-check').checked,alerts:$('#rm-alerts').checked,swaps:$('#rm-swaps').checked,mHour:+$('#rm-mh').value,cHour:+$('#rm-ch').value,supervisor:sup.join(', '),emails};
@@ -1014,11 +1084,13 @@ async function loadXL(){if(window.XLSX)return window.XLSX;
  throw new Error('xlsx')}
 const WDAYS={Mon:'Monday',Tue:'Tuesday',Wed:'Wednesday',Thu:'Thursday',Fri:'Friday',Sat:'Saturday',Sun:'Sunday'};
 const isoAt=ms=>{if(!ms)return'';const d=new Date(ms);return keyOf(d)+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+const NOTEH=['Day','Notification','To','Remind on','From','Assigned to','Done by','Done at','ID'];
 function workbookRows(){
  const roster=[CSVH,...exportKeys('all').map(rosterRow)];
  return{
   Roster:roster,
-  Notes:[['Day','Note','Remind on','Added by','Taken care of by','Taken care of at','ID'],...[...notes].sort((a,b)=>noteDay(a)<noteDay(b)?-1:1).map(n=>[noteDay(n),n.text,n.due||'',n.by||'',n.doneBy||'',isoAt(n.doneAt),n.id])],
+  Notes:[NOTEH,...[...notes].sort((a,b)=>noteDay(a)<noteDay(b)?-1:1).map(n=>[noteDay(n),n.text,noteTo(n).includes('ALL')?'Everyone':noteTo(n).join(', '),n.due||'',n.by||'',n.asg||'',n.doneBy||'',isoAt(n.doneAt),n.id])],
+  'Email list':[['Initials','Email'],...people().map(p=>[p,((rem&&rem.emails)||{})[p]||'']),['Supervisor',(rem&&rem.supervisor)||'']],
   Requests:[['Day','Type','Asked by','Message','Status','Taken by','ID'],...[...reqs].sort((a,b)=>a.day<b.day?-1:1).map(r=>[r.day,r.type==='swap'?'Swap':'Help',r.who,r.note||'',r.status,r.by||'',r.id])],
   'Food menu':[['Day','Foods (separate with ;)'],...D7.map(w=>[WDAYS[w],(menu[w]||[]).join('; ')])],
   Tasks:[['Icon','Task','ID'],...tasks.map(t=>[t.icon,t.label,t.id])],
@@ -1031,8 +1103,17 @@ $('#xl-go').addEventListener('click',async()=>{const m=$('#xl-msg');m.textConten
 const newId=()=>'i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const cellStr=c=>c instanceof Date?keyOf(new Date(c.getTime()+12*36e5)):String(c??'').trim();
 async function readXL(fl){const X=await loadXL(),wb=X.read(await fl.arrayBuffer(),{cellDates:true});
- const sheet=n=>{const nm=wb.SheetNames.find(x=>x.trim().toLowerCase()===n.toLowerCase());if(!nm)return null;
-  const r=X.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:''}).map(row=>row.map(cellStr));return r.filter((row,i)=>i===0||row.some(Boolean))};
+ readTabs(n=>{const nm=wb.SheetNames.find(x=>x.trim().toLowerCase()===n.toLowerCase());return nm?X.utils.sheet_to_json(wb.Sheets[nm],{header:1,raw:true,defval:''}):null},fl.name)}
+// Read tabs (from an Excel file or the Google Sheet) and show every change before saving.
+async function pullSheet(){showView('more');showTab('io');const el=$('#i-prev');
+ if(!window.nmrCall){el.innerHTML='<p class="sub bad">This works on the live site only.</p>';return}
+ el.innerHTML='<p class="sub">Reading the Google Sheet…</p>';setTimeout(()=>el.scrollIntoView({block:'center'}),30);
+ try{const tabs=await window.nmrCall('sheetTabs');if(!tabs||typeof tabs!=='object')throw new Error('empty');
+  readTabs(n=>{const k=Object.keys(tabs).find(x=>x.trim().toLowerCase()===n.toLowerCase());return k?tabs[k]:null},'Google Sheet')}
+ catch(x){el.innerHTML='<p class="sub bad">Could not read the Google Sheet. '+(/unknown fn/.test(String(x&&x.message))?'The Google script needs updating (paste the new Code.gs and deploy a New version).':'Check the connection and try again.')+'</p>'}}
+$('#gs-pull').addEventListener('click',pullSheet);$('#gs-pull2').addEventListener('click',pullSheet);
+function readTabs(raw,fname){
+ const sheet=n=>{const r=raw(n);if(!r||!r.length)return null;return r.map(row=>row.map(cellStr)).filter((row,i)=>i===0||row.some(Boolean))};
  const hdr=r=>{const h=r[0].map(x=>x.toLowerCase());return n=>h.indexOf(n.toLowerCase())};
  const ops=[],lines=[],D=x=>pDate(x)||'';
  // a whole-collection sheet: rows with an ID update that entry, rows without one are new, entries missing from the sheet are removed
@@ -1045,9 +1126,16 @@ async function readXL(fl){const X=await loadXL(),wb=X.read(await fl.arrayBuffer(
  if(!rosterAway)syncSet('Away','away',away,(r,c)=>r.slice(1).map(x=>({id:x[c('id')]||'',doc:{who:(x[c('who')]||'').toUpperCase(),from:D(x[c('from')]),to:D(x[c('to')])||D(x[c('from')]),why:x[c('why')]||'',at:Date.now()}})).filter(w=>w.doc.who&&w.doc.from),
   (o,n)=>o.who===n.who&&o.from===n.from&&o.to===n.to&&o.why===n.why);
  syncSet('Notes','notes',notes,(r,c)=>r.slice(1).map(x=>{const id=x[c('id')]||'',old=notes.find(n=>n.id===id),due=D(x[c('remind on')]);
-   const doc={text:x[c('note')]||'',day:D(x[c('day')])||due||tk(),at:old?old.at:Date.now()};if(due)doc.due=due;if(x[c('added by')])doc.by=x[c('added by')];
-   if(x[c('taken care of by')]){doc.doneBy=x[c('taken care of by')];doc.doneAt=old&&old.doneAt?old.doneAt:Date.now()}return{id,doc}}).filter(w=>w.doc.text),
-  (o,n)=>o.text===n.text&&noteDay(o)===n.day&&(o.due||'')===(n.due||'')&&(o.by||'')===(n.by||'')&&(o.doneBy||'')===(n.doneBy||''));
+   const g=(...ks)=>{for(const k of ks){const i=c(k);if(i>=0&&x[i])return x[i]}return''};
+   const doc={text:g('notification','note'),day:D(x[c('day')])||due||tk(),at:old?old.at:Date.now()};if(due)doc.due=due;const by=g('from','added by');if(by)doc.by=by.toUpperCase();
+   const tos=g('to');if(c('to')>=0){doc.to=!tos||/^(everyone|all)$/i.test(tos.trim())?['ALL']:splitPeople(tos)}else if(old&&old.to.length)doc.to=old.to;
+   const asg=g('assigned to').toUpperCase();if(asg){doc.asg=asg;doc.asgBy=old&&old.asg===asg?old.asgBy||me||'':me||'';doc.asgAt=old&&old.asg===asg?old.asgAt||Date.now():Date.now();if(!doc.asgBy)delete doc.asgBy}
+   const dn=g('done by','taken care of by');if(dn){doc.doneBy=dn.toUpperCase();doc.doneAt=old&&old.doneAt?old.doneAt:Date.now()}return{id,doc}}).filter(w=>w.doc.text),
+  (o,n)=>o.text===n.text&&noteDay(o)===n.day&&(o.due||'')===(n.due||'')&&(o.by||'')===(n.by||'')&&(o.doneBy||'')===(n.doneBy||'')&&(o.asg||'')===(n.asg||'')&&noteTo(o).join()===noteTo(n).join());
+ const el=sheet('Email list');if(el){const c=hdr(el),emails={};let sup=(rem&&rem.supervisor)||'';
+  el.slice(1).forEach(x=>{const who=(x[c('initials')]||'').trim(),e2=(x[c('email')]||'').trim();if(!who)return;if(/^supervisor$/i.test(who)){sup=e2.split(/[,;\s]+/).filter(v=>EMRE.test(v)).join(', ');return}if(EMRE.test(e2))emails[normP(who)]=e2});
+  const cur=(rem&&rem.emails)||{},same=JSON.stringify(Object.keys(emails).sort().map(k=>[k,emails[k]]))===JSON.stringify(Object.keys(cur).sort().map(k=>[k,cur[k]]))&&sup===((rem&&rem.supervisor)||'');
+  if(!same){ops.push({path:'settings/remind',data:{...(rem||{}),emails,supervisor:sup}});lines.push('<li><b>Email list</b>: changed</li>')}}
  syncSet('Requests','requests',reqs,(r,c)=>r.slice(1).map(x=>{const id=x[c('id')]||'',old=reqs.find(q=>q.id===id),st0=(x[c('status')]||'open').toLowerCase();
    const doc={type:/help/i.test(x[c('type')])?'help':'swap',day:D(x[c('day')]),who:(x[c('asked by')]||'').toUpperCase(),status:['open','taken','cancelled'].includes(st0)?st0:'open',at:old?old.at:Date.now()};
    if(x[c('message')])doc.note=x[c('message')];if(x[c('taken by')]){doc.by=x[c('taken by')].toUpperCase();doc.byAt=old&&old.byAt?old.byAt:Date.now()}return{id,doc}}).filter(w=>w.doc.day&&w.doc.who),
@@ -1058,7 +1146,7 @@ async function readXL(fl){const X=await loadXL(),wb=X.read(await fl.arrayBuffer(
   DEFTASKS.forEach(t=>{if(!l.some(x=>x.id===t.id))l.push({...t})});
   if(JSON.stringify(l)!==JSON.stringify(tasks)){ops.push({path:'settings/tasks',data:{list:l}});lines.push('<li><b>Tasks</b>: changed</li>')}}
  const ro=sheet('Roster');const f=ro&&ro.length>1?readFile(ro):null;
- showPlan(fl.name,f||{map:{},hasAway:false,fmt:'Spreadsheet'},{ops,lines})}
+ showPlan(fname,f||{map:{},hasAway:false,fmt:'Spreadsheet'},{ops,lines})}
 function buildCSV(r){
  const rows=[CSVH.join(',')];
  for(const k of exportKeys(r)){const d=days[k]||{};
@@ -1201,7 +1289,7 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
  window.nmrCall=(fn,...a)=>call(fn,...a);
  window.nmrLogout=()=>{try{['nmr_key','nmr_cache','nmr_user'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
  db.collection('requests').onSnapshot(s=>loadReqs(s));
- db.collection('notes').onSnapshot(s=>{notes=s.docs.map(x=>{const v=x.data()||{};return{id:x.id,text:String(v.text||''),due:String(v.due||''),day:String(v.day||''),by:String(v.by||''),at:+v.at||0,doneBy:String(v.doneBy||''),doneAt:+v.doneAt||0}}).filter(n=>n.text);renderNotes()});
+ db.collection('notes').onSnapshot(s=>{notes=s.docs.map(x=>{const v=x.data()||{};return{id:x.id,text:String(v.text||''),due:String(v.due||''),day:String(v.day||''),by:String(v.by||''),at:+v.at||0,to:Array.isArray(v.to)?v.to.map(String):[],asg:String(v.asg||''),asgBy:String(v.asgBy||''),asgAt:+v.asgAt||0,doneBy:String(v.doneBy||''),doneAt:+v.doneAt||0}}).filter(n=>n.text);renderNotes()});
  db.collection('away').onSnapshot(s=>{away=s.docs.map(x=>{const v=x.data()||{};const f=String(v.from||'');return{id:x.id,who:String(v.who||''),from:f,to:String(v.to||f),why:String(v.why||'')}}).filter(a=>a.who&&a.from);render()});
  notify();
  refresh().then(()=>{if($('#status').textContent.startsWith('Loading'))st('')});
@@ -1210,6 +1298,6 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
 })();
 }
 </script>
-<script>(()=>{const B="20261204123613";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261207092609";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
