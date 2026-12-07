@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta name="nmr-build" content="20261207112539">
+<meta name="nmr-build" content="20261207113128">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMR Clinic Care</title>
@@ -249,6 +249,9 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .rmf .ck{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;line-height:1.5}.rmf .ck input{margin-top:3px}.rmf .ck select{width:auto;min-height:34px;padding:2px 8px}
 .rmp{display:grid;gap:8px}
 #v-home .now{margin-top:4px}
+.dtop{display:flex;align-items:center;gap:16px}.dtop .big{flex:0 0 auto}.dinfo{flex:1;min-width:0;display:grid;gap:4px}.dinfo .lab{margin:0}
+#ttrain{display:grid;gap:3px}.di{display:flex;gap:8px;align-items:baseline;font-size:15px;line-height:1.3}.di i{font-style:normal;width:1.3em;text-align:center;flex:0 0 auto}.di b{font-weight:600;color:var(--mut);margin-right:4px}
+@media(max-width:720px){.dtop{gap:12px}.di{font-size:14px}}
 .nxh{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .hweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .hwd{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 4px;min-height:84px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:inherit;text-align:center;cursor:pointer}
@@ -376,7 +379,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
   <p id="status" role="status"></p>
   <section class="view" id="v-home">
    <div class="now">
-   <div class="pn wide duty"><div class="dtop"><div><p class="lab" id="tlab">On duty today</p><div class="big" id="tnames">Loading…</div><p class="sm" id="ttrain"></p></div></div><div class="tkh nxh"><p class="lab">Next 7 days</p><button class="lnkb" data-view="cal">Calendar ›</button></div><div id="hweek" class="hweek"></div></div>
+   <div class="pn wide duty"><div class="dtop"><div class="big" id="tnames">Loading…</div><div class="dinfo"><p class="lab" id="tlab">On duty today</p><div id="ttrain"></div></div></div><div class="tkh nxh"><p class="lab">Next 7 days</p><button class="lnkb" data-view="cal">Calendar ›</button></div><div id="hweek" class="hweek"></div></div>
    <div class="pn tom" hidden><p class="lab" id="mlab">Tomorrow</p><div id="ttom"></div></div>
    <button type="button" class="pn wide nalert" id="nalert" aria-label="Notifications"></button>
    <button type="button" class="pn wide sybar" id="sybar" hidden></button>
@@ -701,10 +704,10 @@ const washTask=w=>/toilet/i.test(w||'')?'toilet':/whole/i.test(w||'')?'whole':nu
 const todayDone=d=>!!d.food&&(!washTask(d.wash)||tasksOf(d).includes(washTask(d.wash)));
 function renderTop(){
  const t=tk(),d=days[t]||{},duty=dutyOf(t),aw=awayOn(t),tm=add(t,1),dm=days[tm]||{},td=dutyOf(tm),dt=dOf(t),wt=washTask(d.wash),washed=wt&&tasksOf(d).includes(wt),all=todayDone(d);
- $('#tlab').textContent='On duty today, '+WD[dt.getDay()]+' '+MO[dt.getMonth()]+' '+dt.getDate();
+ $('#tlab').textContent='On duty today · '+WD[dt.getDay()]+' '+MO[dt.getMonth()]+' '+dt.getDate();
  const n=$('#tnames');n.className='big'+(duty.length?'':' none');
  n.innerHTML=duty.length?duty.map(p=>`<span class="bc" style="--c:${col(p)}">${esc(p)}</span>`).join(''):'Nobody assigned yet';
- $('#ttrain').textContent=[d.train?'Training: '+d.train:'',d.wash&&!/^none$/i.test(d.wash)?'Cage wash: '+d.wash:''].filter(Boolean).join(' · ');
+ {const ml=menuOf(t),w=d.wash&&!/^none$/i.test(d.wash)?d.wash:'';$('#ttrain').innerHTML=[d.train?`<span class="di"><i aria-hidden="true">🎓</i><span><b>Training</b> ${esc(d.train)}</span></span>`:'',`<span class="di"><i aria-hidden="true">${w?(wt==='toilet'?'🚽':'🧽'):'🧼'}</i><span><b>Cage wash</b> ${w?esc(w):'none today'}</span></span>`,ml.length?`<span class="di"><i aria-hidden="true">🥕</i><span><b>Food</b> ${esc(ml.join(', '))}</span></span>`:''].join('')}
  const due=new Set(['food',...(wt?[wt]:[])]),todo=todayList(d);let nd=0;
  $('#ttasks').innerHTML=todo.map(c=>{const on=isDone(d,c.id);if(on)nd++;const lock=on&&((c.id==='temp'&&num(d.temp)!==null)||(c.id==='hum'&&num(d.hum)!==null));
   return`<button class="tib${on?' on':''}${!on&&due.has(c.id)?' due':''}${ckBad(d,c.id)?' bad':''}" data-tck="${esc(c.id)}" aria-pressed="${on}" aria-label="${esc(c.label)}${c.id==='food'&&menuOf(t).length?' ('+esc(menuOf(t).join(', '))+')':''}${c.id===wt?' (cage wash today: '+esc(d.wash)+')':''}" title="${esc(ckTitle(d,c))}${c.id==='food'&&menuOf(t).length?' · '+esc(menuOf(t).join(', ')):''}${c.id===wt?' · cage wash today':''}"${canWrite&&!lock?'':' disabled'}>${esc(c.icon)}</button>`}).join('');
@@ -1503,6 +1506,6 @@ showView('home');
 })();
 }
 </script>
-<script>(()=>{const B="20261207112539";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261207113128";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
