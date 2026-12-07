@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta name="nmr-build" content="20261207092609">
+<meta name="nmr-build" content="20261207093859">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMR Clinic Care</title>
@@ -248,6 +248,13 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .rmf{display:grid;gap:14px;max-width:680px}.rmf fieldset{border:1px solid var(--line);border-radius:12px;padding:10px 14px;display:grid;gap:10px}.rmf legend{font-weight:700;padding:0 6px}
 .rmf .ck{display:grid;grid-template-columns:22px 1fr;gap:10px;align-items:start;line-height:1.5}.rmf .ck input{margin-top:3px}.rmf .ck select{width:auto;min-height:34px;padding:2px 8px}
 .rmp{display:grid;gap:8px}
+#v-home .now{margin-top:4px}
+.hweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.hwd{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 4px;min-height:84px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:inherit;text-align:center;cursor:pointer}
+.hwd.today{border:2px solid var(--pink)}.hwd.mine{background:color-mix(in srgb,var(--pink) 14%,var(--bg))}
+.hwn{font-size:12.5px;color:var(--mut)}.hwn b{color:var(--ink);font-size:15px}.hwp{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}.hwp .chip{font-size:11.5px;padding:1px 5px}.hwi{font-size:14px;min-height:18px}
+.hch{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hch .ch{background:var(--bg);border-radius:10px;padding:6px}
+@media(max-width:720px){.hch{grid-template-columns:1fr}.hwd{min-height:76px;padding:5px 2px}.hwn{font-size:11px}.hwn b{font-size:13px}}
 .nalert{display:flex;flex-direction:row;align-items:center;justify-content:flex-start;gap:12px;text-align:left;width:100%;cursor:pointer;font:inherit;color:inherit;min-height:56px}
 .nalert .bell{font-size:24px}.nalert>span:nth-child(2){flex:1;min-width:0}.nalert .nm{display:block;font-size:13.5px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.nalert .go{color:var(--mut);font-weight:600;white-space:nowrap}
 .nalert.on{border:2px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--card))}.nalert.on b{color:var(--warn)}.nalert.on .bell{animation:ring 1.6s ease-in-out 3}
@@ -268,6 +275,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .sub.bad,.bad,.task .v.red{color:var(--warn)}
 /* Section nav: one section at a time, so the page stays short. Phone: compact bar pinned to the top. */
 .views{display:flex;gap:8px;position:sticky;top:0;z-index:20;background:var(--bg);padding:12px 0;margin-bottom:8px}
+@media(min-width:721px){.views{gap:6px}.views button{flex:1 1 0;min-width:0;flex-direction:column;justify-content:center;gap:2px;padding:6px 4px;min-height:62px;font-size:13.5px;line-height:1.2;white-space:nowrap}.views button>span[aria-hidden]{font-size:20px}}
 .views button{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;font-family:Rubik,Inter,sans-serif;font-weight:600;font-size:17px;background:var(--sand);border-color:var(--line);color:var(--mut)}
 .views button[aria-current]{background:var(--soil);border-color:var(--soil);color:#fff}
 .view[hidden]{display:none}
@@ -311,19 +319,13 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
    <h1>NMR Clinic Care</h1>
    <div style="display:flex;gap:10px;align-items:center"><label for="me" style="display:flex;gap:8px;align-items:center;color:var(--mut);font-size:15px">I am <select id="me"></select></label><button id="helpb" aria-haspopup="dialog" title="How to use NMR Clinic Care">? Help</button><button id="tclim" class="clim" title="Today's room temperature and humidity: tap to record"></button></div>
   </div>
-  <div class="now">
-   <div class="pn duty"><p class="lab" id="tlab">On duty today</p><div class="big" id="tnames">Loading…</div><p class="sm" id="ttrain"></p></div>
-   <div class="pn tom"><p class="lab" id="mlab">Tomorrow</p><div id="ttom"></div></div>
-   <div class="pn wide"><div class="tkh"><p class="lab">Today's tasks</p><span class="sub" id="tcount"></span></div><div id="ttasks" class="tirow"></div><button class="fbtn tdone" id="t-all">Done</button></div>
-   <button type="button" class="pn wide nalert" id="nalert" aria-label="Notifications"></button>
-   <div class="pn wide" id="hu" hidden><p class="lab">Heads-up</p><div id="tnote"></div></div>
-  </div>
  </div>
 </header>
 <main class="band">
  <div class="wrap">
   <nav class="views" aria-label="Sections">
-   <button data-view="cal" aria-current="page"><span aria-hidden="true">📅</span>Calendar</button>
+   <button data-view="home" aria-current="page"><span aria-hidden="true">🏠</span>Home</button>
+   <button data-view="cal"><span aria-hidden="true">📅</span>Calendar</button>
    <button data-view="free"><span aria-hidden="true">🙋</span>Availability</button>
    <button data-view="swap"><span aria-hidden="true">🔄</span>Swaps<b class="badge" hidden></b></button>
    <button data-view="note"><span aria-hidden="true">🔔</span>Notifications<b class="badge" hidden></b></button>
@@ -333,7 +335,18 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
    <button data-view="more"><span aria-hidden="true">☰</span>More</button>
   </nav>
   <p id="status" role="status"></p>
-  <section class="view" id="v-cal">
+  <section class="view" id="v-home">
+   <div class="now">
+   <div class="pn duty"><p class="lab" id="tlab">On duty today</p><div class="big" id="tnames">Loading…</div><p class="sm" id="ttrain"></p></div>
+   <div class="pn tom"><p class="lab" id="mlab">Tomorrow</p><div id="ttom"></div></div>
+   <button type="button" class="pn wide nalert" id="nalert" aria-label="Notifications"></button>
+   <div class="pn wide"><div class="tkh"><p class="lab">Today's tasks</p><span class="sub" id="tcount"></span></div><div id="ttasks" class="tirow"></div><button class="fbtn tdone" id="t-all">Done</button></div>
+   <div class="pn wide" id="hu" hidden><p class="lab">Heads-up</p><div id="tnote"></div></div>
+   <div class="pn wide"><div class="tkh"><p class="lab">This week</p><button class="lnkb" data-view="cal">Calendar ›</button></div><div id="hweek" class="hweek"></div></div>
+   <div class="pn wide"><div class="tkh"><p class="lab">Room, last 14 days</p><button class="lnkb" data-view="room">Room ›</button></div><div class="charts hch"><div id="hc-temp" class="ch"></div><div id="hc-hum" class="ch"></div></div></div>
+   </div>
+  </section>
+  <section class="view" id="v-cal" hidden>
    <div class="sec">
     <h2 id="mtitle">Month</h2>
     <label for="hl" style="display:flex;gap:6px;align-items:center">Show <select id="hl"><option value="me">Only me</option><option value="all">Everyone</option></select></label>
@@ -696,7 +709,7 @@ function addFood(w,quiet){const inp=$('#ma-'+w),v=inp.value.trim().slice(0,60);i
  if(!mdraft[w].some(x=>x.toLowerCase()===v.toLowerCase()))mdraft[w].push(v);inp.value='';if(!quiet){renderMenu();$('#ma-'+w).focus()}}
 document.addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t.id&&t.id.startsWith('ma-')){e.preventDefault();addFood(t.id.slice(3))}});
 function showView(v){
- if(!document.getElementById('v-'+v))v='cal';
+ if(!document.getElementById('v-'+v))v='home';
  document.querySelectorAll('[data-view]').forEach(x=>{if(x.dataset.view===v)x.setAttribute('aria-current','page');else x.removeAttribute('aria-current')});
  document.querySelectorAll('.view').forEach(x=>x.hidden=x.id!=='v-'+v);
  try{localStorage.setItem('nmr_view',v)}catch(e){}
@@ -709,7 +722,7 @@ function showTab(n){
  try{localStorage.setItem('nmr_tab',n)}catch(e){}
 }
 // Line chart of one reading over the last 30 days, with the SOP range as a band. Gaps where nothing was recorded.
-function roomChart(el,field,R,unit,title){const t=tk(),N=30,W=720,H=210,L=44,Rt=16,T=34,B=30,pw=W-L-Rt,ph=H-T-B;
+function roomChart(el,field,R,unit,title,N=30){const t=tk(),W=720,H=210,L=44,Rt=16,T=34,B=30,pw=W-L-Rt,ph=H-T-B;
  const ks=[];for(let i=N-1;i>=0;i--)ks.push(add(t,-i));
  const vals=ks.map(k=>num((days[k]||{})[field]));const got=vals.filter(v=>v!==null);
  let lo=Math.min(R[0],...got),hi=Math.max(R[1],...got);const pad=(hi-lo)*.15||1;lo=Math.floor(lo-pad);hi=Math.ceil(hi+pad);
@@ -726,7 +739,7 @@ function roomChart(el,field,R,unit,title){const t=tk(),N=30,W=720,H=210,L=44,Rt=
   <path d="${path}" class="ln"/>
   ${vals.map((v,i)=>v===null?'':`<circle cx="${X(i)}" cy="${Y(v)}" r="${i===N-1?6:4.5}" class="pt${out(v)?' bad':''}" data-day="${ks[i]}"><title>${nice(ks[i])}: ${v}${unit}${out(v)?' (out of range)':''}</title></circle>`).join('')}
  </svg>`}
-document.querySelector('.charts').addEventListener('click',e=>{const c=e.target.closest('circle[data-day]');if(c)openDay(c.dataset.day)});
+document.querySelector('#v-room .charts').addEventListener('click',e=>{const c=e.target.closest('circle[data-day]');if(c)openDay(c.dataset.day)});
 function renderRoom(){
  const t=tk(),d=days[t]||{},dt=dOf(t),f=$('#r-form');
  $('#r-day').textContent='Today, '+WD[dt.getDay()]+' '+MO[dt.getMonth()]+' '+dt.getDate();
@@ -742,7 +755,7 @@ $('#r-form').addEventListener('submit',e=>{e.preventDefault();if(!canWrite)retur
  const m=[];if(outT(d.temp))m.push(`temperature is outside ${TR[0]}–${TR[1]} °C`);if(outH(d.hum))m.push(`humidity is outside ${HR[0]}–${HR[1]} %`);
  $('#r-msg').textContent=m.length?'Saved. Note: '+m.join(' and ')+'.':'Saved.';$('#r-msg').className='sub'+(m.length?' bad':'');
  document.activeElement?.blur();save(k,d)});
-const DEFHELP="## Every day: 2 taps\n- **Today's tasks** shows only today's jobs: 🍲 food, 🌡️ temperature, 💧 humidity, and 🧽 whole cage or 🚽 toilet cage on cage-wash days. Tap an icon as you finish it, or tap **Done** at the bottom to mark them all. Tap again to undo.\n- Tap the 🌡️ reading next to **? Help** (or the **Room** tab), type the temperature (°C) and humidity (%), tap **Save**. SOP range (alarm points): 28–31 °C and 40–60 % humidity; record once a day. A red reading means follow the SOP and tell the colony manager.\n\n## The top of the page\n- **I am**: pick your initials once. The calendar and Availability then show only you; choose **Show: Everyone** to see the whole lab.\n- **On duty today** and **Tomorrow**: who is on duty, training, cage wash.\n- **Heads-up** appears only when something needs attention.\n- **🔔 Notifications bar**: turns red when notifications need attention. Tap it to open the Notifications tab.\n\n## The tabs\n- **Calendar**: each day shows who is on duty, the cage wash, the food bowl (green when changed) and icons for jobs done, including 🌡️ and 💧 once the room is recorded. Tap a day to edit it.\n- **Availability**: who is away and when. Mark yourself away here.\n- **Swaps**: ask for a swap or for help on a duty day, or **Accept** someone's request.\n- **Notifications**: send a note to everyone or chosen people, take it on, mark it done; the email list.\n- **Food**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and charts of the last 30 days (green band = SOP range, red dot = out of range).\n- **QR & links**: the app QR code, the camera, and the spreadsheet.\n- **More**: my shifts, shift counts, issues, Import / export, Reminders, Feedback, and **Log in / out**.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Tap icons under **Done this day** to tick or untick them; change duty, training, cage wash, issues or a note.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Availability**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Notifications\n- Open **🔔 Notifications** (or tap the bell bar on the main screen).\n- Type the message, choose **Everyone** or tap the people it is for, add a remind date if you like, tap **Send notification**. Everyone chosen who is in the **📧 Email list** also gets an email.\n- To take one on, tap **✋ I'll take it**, or choose a person in **Assign to…**. The person assigned and the sender get an email.\n- When it is handled, tap **✓ Done**. The sender gets an email. **Undo** reopens it.\n- **📧 Email list** at the bottom of the tab: type each person's email and tap **Save email list**. The same list is the **Email list** tab of the Google Sheet.\n\n## Swap a day or ask for help\n- Set **I am** to your initials, open **Swaps**.\n- Choose **Swap my duty day** (someone takes it over) or **Help on a duty day** (someone joins you), pick the day, add a message, tap **Send request**.\n- Everyone sees it in Swaps (red number), in Heads-up and as 🔄 / 🙋 on the calendar day.\n- To accept: open **Swaps** and tap **Accept**. The calendar changes the names by itself.\n\n## QR codes and links\n- **QR & links** shows the QR code and link to share the app.\n- Tap a 📷 camera button to watch the animals. Add a camera link with **＋ Add a camera link**.\n\n## Spreadsheet\n- **More → Import / export → Download spreadsheet** gives one Excel file. The Roster tab looks like the original roster sheet: Weekday, Date, Person, Cage wash schedule, Issues? / Note, Not available, then food, temperature, humidity and tasks.\n- Edit it in Excel and upload it with **Upload a spreadsheet or CSV**. The app lists every change first; nothing is saved until you tap **Import these changes**.\n- The Google Sheet \"NMR Care Roster data\" updates after every change. If you edit the Sheet (Roster, Notes, Email list…), open the app and tap **QR & links → ⬆ Update app from the Sheet** (or **More → Import / export → Update from Google Sheet**), check the list of changes, and tap **Import these changes**. In Roster, write a day's note after **Note:** in the Issues? / Note column.\n- An Excel copy is saved to Google Drive every night.\n\n## Email reminders\n- Email reminders are **off** for now. To use them later: **More → Reminders**, add the supervisor's email (people's emails are in **Notifications → Email list**), tick **Send email reminders**, tap **Save**.\n- The person on duty gets a morning email with today's jobs. If jobs are not ticked by the afternoon, a reminder goes to them and the supervisor.\n- The supervisor is emailed at once if a room reading is outside the SOP range. Swap and help requests are emailed to everyone.\n- To post in Teams too, add the Teams channel's email address as a supervisor email.\n\n## Feedback\n- Found a problem or have an idea? Tap **💬 Send feedback** below (or **More → Feedback**). Choose Problem, Suggestion or Question and write a few words.\n- Everyone sees the list: tap **+1 Me too** instead of repeating something already there.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: **More → Log in / out → Log out** when you finish (or use a private / incognito window).";
+const DEFHELP="## Every day: 2 taps\n- **Today's tasks** shows only today's jobs: 🍲 food, 🌡️ temperature, 💧 humidity, and 🧽 whole cage or 🚽 toilet cage on cage-wash days. Tap an icon as you finish it, or tap **Done** at the bottom to mark them all. Tap again to undo.\n- Tap the 🌡️ reading next to **? Help** (or the **Room** tab), type the temperature (°C) and humidity (%), tap **Save**. SOP range (alarm points): 28–31 °C and 40–60 % humidity; record once a day. A red reading means follow the SOP and tell the colony manager.\n\n## Home (the first tab)\n- **I am** (at the top): pick your initials once. The calendar and Availability then show only you; choose **Show: Everyone** to see the whole lab.\n- **Home** gives the overview: **On duty today** and **Tomorrow**, the **🔔 notification bar** (red when something needs attention; tap it), **Today's tasks**, **Heads-up**, **This week** (tap a day to open it) and the room chart for the last 14 days.\n- The tabs along the top open everything else. The app always opens on Home.\n\n## The tabs\n- **Home**: the overview (see above).\n- **Calendar**: each day shows who is on duty, the cage wash, the food bowl (green when changed) and icons for jobs done, including 🌡️ and 💧 once the room is recorded. Tap a day to edit it.\n- **Availability**: who is away and when. Mark yourself away here.\n- **Swaps**: ask for a swap or for help on a duty day, or **Accept** someone's request.\n- **Notifications**: send a note to everyone or chosen people, take it on, mark it done; the email list.\n- **Food**: the weekly menu. **Edit menu** to add (+ Add) or remove (×) foods, then **Save menu**.\n- **Room**: today's readings and charts of the last 30 days (green band = SOP range, red dot = out of range).\n- **QR & links**: the app QR code, the camera, and the spreadsheet.\n- **More**: my shifts, shift counts, issues, Import / export, Reminders, Feedback, and **Log in / out**.\n\n## Edit a day, add a task\n- In **Calendar**, tap the day.\n- Tap icons under **Done this day** to tick or untick them; change duty, training, cage wash, issues or a note.\n- New kind of task (e.g. weighing): open **＋ Add a task**, pick an icon, type a name, tap **Add**.\n- Tap **Save**.\n\n## Mark yourself away, cover a day\n- **Away:** in **Availability**, tap your first day away in your row, then your last day, add a reason, **Save**. Tap it later to **Remove**.\n- **Cover:** set **I am** to your initials, tap the day in **Calendar**, tap **I'll take this day**, then **Save**.\n\n## Download or upload a CSV\n- **More** → **Import / export**.\n- **Download CSV**: one row per day, opens in Excel.\n- **Import from CSV**: shows every change first; nothing saves until you tap **Import these changes**.\n- **Full backup**: everything in one file. Only the colony manager should **Restore**: it replaces the whole roster.\n\n## Notifications\n- Open **🔔 Notifications** (or tap the bell bar on the main screen).\n- Type the message, choose **Everyone** or tap the people it is for, add a remind date if you like, tap **Send notification**. Everyone chosen who is in the **📧 Email list** also gets an email.\n- To take one on, tap **✋ I'll take it**, or choose a person in **Assign to…**. The person assigned and the sender get an email.\n- When it is handled, tap **✓ Done**. The sender gets an email. **Undo** reopens it.\n- **📧 Email list** at the bottom of the tab: type each person's email and tap **Save email list**. The same list is the **Email list** tab of the Google Sheet.\n\n## Swap a day or ask for help\n- Set **I am** to your initials, open **Swaps**.\n- Choose **Swap my duty day** (someone takes it over) or **Help on a duty day** (someone joins you), pick the day, add a message, tap **Send request**.\n- Everyone sees it in Swaps (red number), in Heads-up and as 🔄 / 🙋 on the calendar day.\n- To accept: open **Swaps** and tap **Accept**. The calendar changes the names by itself.\n\n## QR codes and links\n- **QR & links** shows the QR code and link to share the app.\n- Tap a 📷 camera button to watch the animals. Add a camera link with **＋ Add a camera link**.\n\n## Spreadsheet\n- **More → Import / export → Download spreadsheet** gives one Excel file. The Roster tab looks like the original roster sheet: Weekday, Date, Person, Cage wash schedule, Issues? / Note, Not available, then food, temperature, humidity and tasks.\n- Edit it in Excel and upload it with **Upload a spreadsheet or CSV**. The app lists every change first; nothing is saved until you tap **Import these changes**.\n- The Google Sheet \"NMR Care Roster data\" updates after every change. If you edit the Sheet (Roster, Notes, Email list…), open the app and tap **QR & links → ⬆ Update app from the Sheet** (or **More → Import / export → Update from Google Sheet**), check the list of changes, and tap **Import these changes**. In Roster, write a day's note after **Note:** in the Issues? / Note column.\n- An Excel copy is saved to Google Drive every night.\n\n## Email reminders\n- Email reminders are **off** for now. To use them later: **More → Reminders**, add the supervisor's email (people's emails are in **Notifications → Email list**), tick **Send email reminders**, tap **Save**.\n- The person on duty gets a morning email with today's jobs. If jobs are not ticked by the afternoon, a reminder goes to them and the supervisor.\n- The supervisor is emailed at once if a room reading is outside the SOP range. Swap and help requests are emailed to everyone.\n- To post in Teams too, add the Teams channel's email address as a supervisor email.\n\n## Feedback\n- Found a problem or have an idea? Tap **💬 Send feedback** below (or **More → Feedback**). Choose Problem, Suggestion or Question and write a few words.\n- Everyone sees the list: tap **+1 Me too** instead of repeating something already there.\n\n## Something wrong?\n- Asked to log in again: the lab password changed. Ask the colony manager privately.\n- \"Can't reach the roster\": check Wi-Fi or data, then reload.\n- \"Could not save\": wait a moment and try again.\n- Old layout after an update: close the tab and open the link again.\n- Shared computer: **More → Log in / out → Log out** when you finish (or use a private / incognito window).";
 let helpText=DEFHELP;
 const loadHelp=s=>{const v=s.exists?s.data():null;helpText=v&&typeof v.text==='string'&&v.text.trim()?v.text:DEFHELP;if($('#help-ed').hidden)renderHelp()};
 const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>');
@@ -912,7 +925,12 @@ $('#tp-fb').addEventListener('click',async e=>{const b=e.target.closest('button'
  else{v.status='new';delete v.doneBy;delete v.doneAt}
  try{await db.collection('feedback').doc(f.id).set(v)}catch(x){st('Could not save. Try again.')}});
 document.getElementById('help-fb').addEventListener('click',()=>{$('#help').close();showView('more');showTab('fb');setTimeout(()=>{$('#fb-text').focus();$('#tp-fb').scrollIntoView({block:'start'})},60)});
-function render(){renderMenu();renderRem();renderFb();renderAcct();renderNotes();renderSwaps();renderTop();renderRoom();renderCal();renderTl();renderCards();renderMe()}
+function renderHome(){const t=tk();
+ $('#hweek').innerHTML=Array.from({length:7},(_,i)=>add(t,i)).map(k=>{const x=dOf(k),d=days[k]||{},duty=dutyOf(k),wt=washTask(d.wash),aw=awayOn(k),mineDay=me&&duty.includes(me);
+  return`<button class="hwd${k===t?' today':''}${mineDay?' mine':''}" data-day="${k}" aria-label="${nice(k)}: ${esc(duty.join(', ')||'nobody')}"><span class="hwn">${k===t?'Today':WD[x.getDay()]} <b>${x.getDate()}</b></span><span class="hwp">${duty.length?duty.map(p=>chip(p)).join(''):'<span class="bad sm">nobody</span>'}</span><span class="hwi">${wt?(wt==='toilet'?'🚽':'🧽'):''}${reqOpen(k).length?'🔄':''}${notesOn(k).some(n=>!n.doneBy)?'📝':''}${aw.length?`<span class="sub sm" title="Away: ${esc(aw.join(', '))}">✈ ${aw.length}</span>`:''}</span></button>`}).join('');
+ roomChart($('#hc-temp'),'temp',TR,'°','🌡️ Temperature (°C)',14);roomChart($('#hc-hum'),'hum',HR,'%','💧 Humidity (%)',14)}
+$('#v-home').addEventListener('click',e=>{const c=e.target.closest('circle[data-day]');if(c)openDay(c.dataset.day)});
+function render(){renderHome();renderMenu();renderRem();renderFb();renderAcct();renderNotes();renderSwaps();renderTop();renderRoom();renderCal();renderTl();renderCards();renderMe()}
 
 async function save(k,d){
  if(!db)return;
@@ -1235,7 +1253,7 @@ async function applyPlan(){
 }
 render();
 try{showTab(localStorage.getItem('nmr_tab')||'mine')}catch(e){showTab('mine')}
-try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
+showView('home');
 (()=>{
  const NEEDKEY=true;const API="https://script.google.com/macros/s/AKfycbw0T1Pi7vndB20Q26Se21v4T0DWrI1vVYTi2EJEvjmYHpVuMO2ovEYB3y5G7Tx2MPum/exec";const KEY=()=>{try{return localStorage.getItem('nmr_key')||''}catch(e){return''}};const call=async(fn,...a)=>{const r=fn==='getAll'?await fetch(API+'?api=all&key='+encodeURIComponent(KEY())+'&t='+Date.now(),{cache:'no-store'}):await fetch(API,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify({fn,path:a[0],obj:a[1]??null,key:KEY()})});if(!r.ok)throw new Error('HTTP '+r.status);const j=await r.json();if(j.error)throw new Error(j.error);return j.result};
  const KEYMSG=()=>{let k='';try{k=localStorage.getItem('nmr_key')||''}catch(e){}return k?'Your saved login no longer works. Ask the lab for the current username and password.':'Log in with the lab username and password. Your phone or browser can save them, so you only type them once.'};
@@ -1298,6 +1316,6 @@ try{showView(localStorage.getItem('nmr_view')||'cal')}catch(e){showView('cal')}
 })();
 }
 </script>
-<script>(()=>{const B="20261207092609";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261207093859";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
