@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta name="nmr-build" content="20261207103150">
+<meta name="nmr-build" content="20261207103618">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMR Clinic Care</title>
@@ -977,7 +977,7 @@ $('#tp-fb').addEventListener('click',async e=>{const b=e.target.closest('button'
 document.getElementById('help-fb').addEventListener('click',()=>{$('#help').close();showView('more');showTab('fb');setTimeout(()=>{$('#fb-text').focus();$('#tp-fb').scrollIntoView({block:'start'})},60)});
 function renderHome(){const t=tk();
  $('#hweek').innerHTML=Array.from({length:7},(_,i)=>add(t,i+1)).map(k=>{const x=dOf(k),d=days[k]||{},duty=dutyOf(k),wt=washTask(d.wash),aw=awayOn(k),mineDay=me&&duty.includes(me);
-  return`<button class="hwd${k===t?' today':''}${mineDay?' mine':''}" data-day="${k}" aria-label="${nice(k)}: ${esc(duty.join(', ')||'nobody')}"><span class="hwn">${k===add(t,1)?'Tmrw':WD[x.getDay()]} <b>${x.getDate()}</b></span><span class="hwp">${duty.length?duty.map(p=>chip(p)).join(''):'<span class="bad sm">nobody</span>'}</span><span class="hwi">${wt?(wt==='toilet'?'🚽':'🧽'):''}${reqOpen(k).length?'🔄':''}${notesOn(k).some(n=>!n.doneBy)?'📝':''}${aw.length?`<span class="sub sm" title="Away: ${esc(aw.join(', '))}">✈ ${aw.length}</span>`:''}</span></button>`}).join('');
+  return`<button class="hwd${k===t?' today':''}${mineDay?' mine':''}" data-day="${k}" aria-label="${nice(k)}: ${esc(duty.join(', ')||'nobody')}"><span class="hwn">${WD[x.getDay()]} <b>${x.getDate()}</b></span><span class="hwp">${duty.length?duty.map(p=>chip(p)).join(''):'<span class="bad sm">nobody</span>'}</span><span class="hwi">${wt?(wt==='toilet'?'🚽':'🧽'):''}${reqOpen(k).length?'🔄':''}${notesOn(k).some(n=>!n.doneBy)?'📝':''}${aw.length?`<span class="sub sm" title="Away: ${esc(aw.join(', '))}">✈ ${aw.length}</span>`:''}</span></button>`}).join('');
  roomChart($('#hc-temp'),'temp',TR,'°','🌡️ Temperature (°C)',14);roomChart($('#hc-hum'),'hum',HR,'%','💧 Humidity (%)',14)}
 $('#v-home').addEventListener('click',e=>{const c=e.target.closest('circle[data-day]');if(c)openDay(c.dataset.day)});
 function render(){renderHome();renderMenu();renderRem();renderFb();renderAcct();renderNotes();renderSwaps();renderTop();renderRoom();renderCal();renderTl();renderCards();renderMe()}
@@ -1366,6 +1366,6 @@ showView('home');
 })();
 }
 </script>
-<script>(()=>{const B="20261207103150";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261207103618";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
