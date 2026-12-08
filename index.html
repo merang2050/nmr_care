@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta name="nmr-build" content="20261208113224">
+<meta name="nmr-build" content="20261208114429">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMR Clinic Care</title>
@@ -1278,8 +1278,10 @@ async function lgSync(month,quiet){const els=[...document.querySelectorAll('.lgs
  if(!quiet)m.textContent='Updating the facility sheet…';
  try{const r=await window.nmrCall('logSync',month||'');if(r&&r.url&&r.url!==logCfg.url){logCfg={...logCfg,url:r.url};renderLog()}m.textContent='Facility sheet updated '+new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})+'.'}
  catch(x){m.textContent=/unknown fn/.test(String(x&&x.message))?'The Google script needs updating (paste the new Code.gs and deploy a New version).':'Could not update the facility sheet'+(/permission|authoriz/i.test(String(x&&x.message))?': in Apps Script run setupFacilityLog once and click Allow.':'. Try again.')}}
-$('#v-log').addEventListener('click',e=>{const b=e.target.closest('button');if(b&&!b.closest('#lg-form'))logClick(b)});
-$('#lg-form').addEventListener('click',e=>{const b=e.target.closest('button');if(b)logClick(b)});
+// The form re-draws its buttons, so the clicked button may already be out of the page when the event reaches #v-log:
+// mark the event instead of asking the button where it is (otherwise a chip toggles twice and looks dead).
+$('#v-log').addEventListener('click',e=>{if(e.lgDone)return;const b=e.target.closest('button');if(b&&!b.closest('#lg-form'))logClick(b)});
+$('#lg-form').addEventListener('click',e=>{e.lgDone=true;const b=e.target.closest('button');if(b)logClick(b)});
 $('#ttasks').addEventListener('click',e=>{if(!e.target.closest('[data-lgtask]'))return;e.stopPropagation();if(!homeShow('log')){showView('log');lgLoad(tk());setTimeout(()=>{$('#lg-form').scrollIntoView({block:'start'});const f=$('#lg-all');f&&f.focus({preventScroll:true})},50);return}const c=$('#hlogc');c.scrollIntoView({block:'start',behavior:'smooth'});c.classList.add('flash');setTimeout(()=>c.classList.remove('flash'),1200);const f=$('#lg-home #lg-tlo');if(f)setTimeout(()=>f.focus({preventScroll:true}),400)});
 $('#hlogc').addEventListener('click',e=>{const b=e.target.closest('#hl-edit,[data-lgday]');if(!b)return;if(b.dataset.lgday){showView('log');const k=b.dataset.lgday;lgCur=dOf(k);lgCur.setDate(1);lgLoad(k);renderLog();setTimeout(()=>$('#lg-form').scrollIntoView({block:'start'}),30);return}logClick(b)});
 async function logClick(b){
@@ -1871,6 +1873,6 @@ showView('home');
 })();
 }
 </script>
-<script>(()=>{const B="20261208113224";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261208114429";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
