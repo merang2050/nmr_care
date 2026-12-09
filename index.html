@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta name="nmr-build" content="20261208150810">
+<meta name="nmr-build" content="20261209094018">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMR Clinic Care</title>
@@ -165,7 +165,7 @@ header .fp{font-size:15px;padding:6px 12px;background:var(--soil2);border-color:
 .iob .sub{margin:0}
 .iob input[type=file]{padding:8px;background:var(--bg)}
 .ipv{display:grid;gap:8px;padding:12px 14px;border-radius:10px;border:1px solid var(--line);background:var(--bg)}
-.ipv ul{max-height:260px;overflow:auto;font-size:14px}
+.ipv ul{max-height:420px;overflow:auto;font-size:14px}
 .ipv li{display:block}
 .ipv .bad{color:var(--warn)}
 .selp p{margin:0 auto 0 0;font-size:15px}
@@ -753,7 +753,7 @@ const st=m=>{$('#status').textContent=m||''};
 const dutyOf=k=>{const d=days[k];return d&&Array.isArray(d.duty)?d.duty.map(String):[]};
 const awayAt=(p,k)=>away.find(a=>a.who===p&&a.from<=k&&k<=a.to);
 const awayOn=k=>[...new Set(away.filter(a=>a.from<=k&&k<=a.to).map(a=>a.who))];
-const people=()=>{const s=new Set(Object.keys(FIX));((rem&&rem.team)||[]).forEach(p=>s.add(p));Object.keys((rem&&rem.emails)||{}).forEach(p=>s.add(p));Object.keys(days).forEach(k=>dutyOf(k).forEach(p=>s.add(p)));away.forEach(a=>s.add(a.who));if(me)s.add(me);const g=new Set((rem&&rem.gone)||[]);return[...s].filter(p=>p&&!g.has(p)).sort()};
+const people=()=>{const s=new Set(Object.keys(FIX));((rem&&rem.team)||[]).forEach(p=>s.add(p));Object.keys((rem&&rem.emails)||{}).forEach(p=>s.add(p));Object.keys(days).forEach(k=>dutyOf(k).forEach(p=>s.add(p)));away.forEach(a=>s.add(a.who));if(me)s.add(me);const g=new Set((rem&&rem.gone)||[]);return[...s].filter(p=>p&&!g.has(p)&&/^[A-Z][A-Z0-9]{0,3}$/.test(p)).sort()};   // only real initials (a name typed into the Email list is not a person)
 const chip=(p,cls='')=>`<span class="chip ${cls}" style="--c:${col(p)}">${esc(p)}</span>`;
 const drop='<svg><use href="#drop"/></svg>';
 const bowl='<svg><use href="#bowl"/></svg>';
@@ -1882,7 +1882,7 @@ const FIELDS=['train','wash','issues','note','was','temp','hum','tasks'];
 const sig=d=>JSON.stringify([(Array.isArray(d.duty)?d.duty.map(String):[]).join(','),!!d.food,...FIELDS.map(f=>{const v=String(d[f]??'').trim();return(f==='temp'||f==='hum')&&v!==''&&!isNaN(+v)?String(+v):v})]);
 const emptyDay=d=>!(d.duty.length||d.food||FIELDS.some(f=>Array.isArray(d[f])?d[f].length:d[f]));
 function rangesOf(ks){ks=[...new Set(ks)].sort();const r=[];for(const k of ks){const l=r[r.length-1];if(l&&add(l.to,1)===k)l.to=k;else r.push({from:k,to:k})}return r}
-function planImport(f){
+function planImport(f){   // the old roster sheet has no away reasons: away days typed in the app with a reason are kept
  const ch=[];for(const k of Object.keys(f.map).sort()){const n=f.map[k],o=days[k];
   const nd={duty:n.duty,food:n.food,...Object.fromEntries(FIELDS.map(x=>[x,n[x]]))};
   if(!o){if(!emptyDay(nd))ch.push({k,type:'new',nd});continue}
@@ -1891,7 +1891,7 @@ function planImport(f){
  if(f.hasAway){const ks=Object.keys(f.map).sort(),lo=ks[0],hi=ks[ks.length-1];
   const ppl=new Set(away.map(a=>a.who));ks.forEach(k=>f.map[k].away.forEach(p=>ppl.add(p)));
   for(const p of ppl){const fileSet=ks.filter(k=>f.map[k].away.includes(p));
-   const ov=away.filter(a=>a.who===p&&a.from<=hi&&a.to>=lo);const keep=[],inSpan=[];
+   const ov=away.filter(a=>a.who===p&&a.from<=hi&&a.to>=lo&&!(f.fmt==='Old roster sheet'&&a.why&&!/^(Imported from CSV|From the old CSV)$/.test(a.why)));const keep=[],inSpan=[];
    ov.forEach(a=>{for(let k=a.from;k<=a.to;k=add(k,1)){if(k>=lo&&k<=hi&&f.map[k])inSpan.push(k);else keep.push(k)}});
    const a1=[...new Set(inSpan)].sort().join(),a2=fileSet.join();if(a1===a2)continue;
    const nr=rangesOf([...keep,...fileSet]),same=(x,y)=>x.from===y.from&&x.to===y.to;
@@ -1905,14 +1905,24 @@ function showPlan(name,f,extra){
  const el=$('#i-prev');if(!f){el.innerHTML='<p class="sub bad">This file has no "Date" and "On duty" columns (or the old "Person" column), so it can\'t be read. Export a CSV from this page to see the expected layout.</p>';plan=null;return}
  plan=planImport(f);plan.extra=extra||{ops:[],lines:[]};plan.name=name;const{ch,aw}=plan,ex=plan.extra,pb=ex.probs||[];
  const nN=ch.filter(c=>c.type==='new').length,nC=ch.filter(c=>c.type==='changed').length,nX=ch.filter(c=>c.type==='cleared').length;
+ const FL={train:'Training',wash:'Cage wash',issues:'Issues',note:'Note',was:'Swapped',temp:'Temp °C',hum:'Humidity %',tasks:'Tasks'};
+ const fv=(f,v)=>f==='tasks'?(Array.isArray(v)?v:[]).map(i=>(tasks.find(t=>t.id===i)||{}).label||i).join(', '):String(v??'').trim();
  const desc=c=>{const a=(c.od?dutyOf(c.k).join(', '):'')||'nobody',b=c.nd.duty.join(', ')||'nobody';
-  return`<li><b>${nice(c.k)}</b>: ${c.type==='new'?'new day, on duty '+esc(b):c.type==='cleared'?'<span class="bad">all details removed</span>':a!==b?'on duty '+esc(a)+' → '+esc(b):'details changed'}</li>`};
+  if(c.type!=='changed')return`<li><b>${nice(c.k)}</b>: ${c.type==='new'?'new day, on duty '+esc(b):'<span class="bad">all details removed</span>'}</li>`;
+  const ds=[];if(a!==b)ds.push('on duty <s>'+esc(a)+'</s> → <b>'+esc(b)+'</b>');if(!!c.od.food!==!!c.nd.food)ds.push('food changed '+(c.nd.food?'✓':'✗'));
+  FIELDS.forEach(f=>{let x=fv(f,c.od[f]),y=fv(f,c.nd[f]);if((f==='temp'||f==='hum')&&x!==''&&y!==''&&+x===+y)return;if(x===y)return;
+   ds.push(esc(FL[f])+': '+(x?'<s>'+esc(x)+'</s> ':'')+(y?'→ <b>'+esc(y)+'</b>':'<span class="bad">removed</span>'))});
+  return`<li><b>${nice(c.k)}</b>: ${ds.join(' · ')||'details changed'}</li>`};
+ const rg=r=>r.from===r.to?nice(r.from):nice(r.from)+' – '+nice(r.to);
+ const awd=a=>{const del=a.del.map(id=>away.find(x=>x.id===id)).filter(Boolean),k=x=>x.from+x.to,dk=new Set(del.map(k)),ak=new Set(a.add.map(k));
+  const rm=del.filter(x=>!ak.has(k(x))),ad=a.add.filter(x=>!dk.has(k(x)));
+  return`<li><b>${esc(a.who)}</b> away: ${rm.map(x=>'<s>'+rg(x)+'</s>'+(x.why&&x.why!=='Imported from CSV'?' <span class="sub">('+esc(x.why)+')</span>':'')).join(', ')}${rm.length&&ad.length?' → ':''}${ad.map(x=>'<b>'+rg(x)+'</b>').join(', ')}${!rm.length&&!ad.length?a.before+' → '+a.after+' days':''}</li>`};
  const pbh=pb.length?`<div class="pbx"><p style="margin:0"><b class="bad">⚠️ ${pb.length} thing${pb.length>1?'s':''} to correct in ${esc(name)}</b> <span class="sub">Fix ${pb.length>1?'them':'it'} there, then tap <b>Check now</b> again. Red = that cell or row is not used until it is fixed.</span></p>
   <div class="rwrap"><table class="rtab pbt"><thead><tr><th>Tab</th><th>Row</th><th>Column</th><th>Typed</th><th>What is wrong</th></tr></thead><tbody>${pb.slice(0,60).map(p=>`<tr class="${p.err?'bad':''}"><td>${esc(p.tab)}</td><td>${p.row}</td><td>${esc(p.col)}</td><td><code>${esc(p.val)||'(empty)'}</code></td><td>${esc(p.msg)}</td></tr>`).join('')}</tbody></table></div>${pb.length>60?`<p class="sub">…and ${pb.length-60} more.</p>`:''}</div>`:'';
  const byh=`<label class="iby">Who is importing?<select id="i-by"><option value="">Choose…</option>${people().map(p=>`<option${p===me?' selected':''}>${esc(p)}</option>`).join('')}</select></label>`;
  el.innerHTML=`<div class="ipv">${pbh}<p style="margin:0"><b>${esc(name)}</b> (${esc(f.fmt)}, ${Object.keys(f.map).length} days)</p>
  ${ch.length||aw.length||ex.ops.length?`<p style="margin:0">${nC} days changed, ${nN} new${nX?`, <span class="bad">${nX} cleared</span>`:''}${aw.length?`; away dates updated for ${esc(aw.map(a=>a.who).join(', '))}`:''}.</p>
- <ul>${ex.lines.join('')}${ch.map(desc).join('')}${aw.map(a=>`<li><b>${esc(a.who)}</b> away: ${a.before} → ${a.after} days in this period</li>`).join('')}</ul>
+ <ul>${ex.lines.join('')}${ch.map(desc).join('')}${aw.map(awd).join('')}</ul>
  ${canWrite?byh:''}<div class="btns" style="justify-content:flex-start">${canWrite?'<button class="pri" id="i-ok">Import these changes</button>':'<span class="sub bad">You have view-only access, so you can\'t import.</span>'}<button id="i-x">Cancel</button></div>`:`<p style="margin:0">Nothing to import: the app already matches${pb.length?' (except the things to correct above)':''}.</p>`}</div>`;
 }
 $('#i-file').addEventListener('change',async e=>{const fl=e.target.files&&e.target.files[0];if(!fl)return;
@@ -2027,6 +2037,6 @@ showView('home');
 })();
 }
 </script>
-<script>(()=>{const B="20261208150810";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261209094018";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
