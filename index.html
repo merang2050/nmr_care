@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta name="nmr-build" content="20261210100322">
+<meta name="nmr-build" content="20261210105152">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMR Clinic Care</title>
@@ -162,6 +162,7 @@ header .fp{font-size:15px;padding:6px 12px;background:var(--soil2);border-color:
 .stabs{margin-top:-8px;border-bottom-width:1px}.stabs[hidden]{display:none}.stabs button{font-size:15px;padding:7px 12px}
 .stabs .adlk{margin-left:auto;align-self:center;border:1px solid var(--line);border-radius:8px;font-size:14px;padding:5px 10px;margin-bottom:4px;background:var(--bg);color:var(--ink)}
 .mfoot{margin:22px 0 0;text-align:center}
+.exw{display:flex;flex-direction:column;gap:6px;margin-top:12px;padding-top:10px;border-top:1px dashed var(--line)}
 .shl{display:grid;gap:10px}.shr{display:flex;gap:12px;align-items:flex-start;padding:12px;border:1px solid var(--line);border-radius:12px;background:var(--bg)}.shi{font-size:24px;line-height:1}.sht{flex:1;display:flex;flex-direction:column;gap:3px;min-width:0}.shb{display:flex;flex-direction:column;gap:6px;align-items:flex-end}.sht label{display:flex;flex-direction:column;gap:4px}
 @media(max-width:560px){.shr{flex-wrap:wrap}.shb{flex-direction:row;width:100%;justify-content:flex-end}}
 #v-more>.tabs{flex-wrap:wrap;overflow-x:visible}@media(max-width:560px){#v-more>.tabs:not(.stabs) button{font-size:16px;padding:8px 10px}}
@@ -421,6 +422,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
    <button type="button" class="pn wide nalert" id="nalert" data-hk="bell" aria-label="Notifications"></button>
    <button type="button" class="pn wide sybar" id="sybar" hidden></button>
    <button type="button" class="pn wide sybar" id="plbar" hidden></button>
+   <button type="button" class="pn wide sybar" id="exbar" hidden></button>
    <div class="pn wide" data-hk="tasks"><div class="tkh"><p class="lab">Today's tasks</p><span class="sub" id="tcount"></span></div><div id="ttasks" class="tirow"></div><p class="sub" id="thint" hidden style="margin:6px 0 0">Not submitted yet: tap <b>Submit</b> to save.</p><form class="trd" id="trd" onsubmit="return false"><p class="lab" style="margin:0">🌡️ Room readings today <span id="tr-st"></span></p><div class="lgr"><span class="lgl">🌡️ Temp °F <small>low / high (82–88)</small></span><input id="tr-tlo" inputmode="decimal" placeholder="Low" aria-label="Lowest temperature °F"><input id="tr-thi" inputmode="decimal" placeholder="High" aria-label="Highest temperature °F"></div><div class="lgr"><span class="lgl">💧 Humidity % <small>low / high (40–60)</small></span><input id="tr-hlo" inputmode="decimal" placeholder="Low" aria-label="Lowest humidity %"><input id="tr-hhi" inputmode="decimal" placeholder="High" aria-label="Highest humidity %"></div></form><button class="fbtn tdone" id="t-all">Submit</button><p class="sub" id="tr-msg" role="status" style="margin:6px 0 0"></p></div>
    <div class="pn wide hlogc" id="hlogc" data-hk="log"><div class="tkh"><p class="lab">Today's logs for the animal facility</p><span id="hlog-s"></span></div><div class="hlt"><button type="button" class="hlb" id="hl-daily" data-lgfocus="1"></button><button type="button" class="hlb" id="hl-wash" data-gowash="1"></button></div><div class="hlmiss" id="hlog-miss" hidden></div></div>
    <div class="pn wide" id="hu" data-hk="hu" hidden><p class="lab">Heads-up</p><div id="tnote"></div></div>
@@ -675,6 +677,11 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
      <p class="sub lgsm" role="status" style="margin:0"></p>
      <div class="shr"><span class="shi" aria-hidden="true">💻</span><span class="sht"><b>4 · Update from a file on this computer</b><span class="sub">An Excel or CSV file, e.g. the roster Xiao edits (NMR care roster.csv). Choose it: you see every change first, and nothing is saved until you tap <b>Import these changes</b>. Days not in the file are left alone. Admin login needed.</span>
        <span id="if-wrap"><label for="i-file" class="sub" style="margin-top:6px">Choose the file<input type="file" id="i-file" accept=".xlsx,.xls,.csv,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"></label></span>
+       <span id="ex-wrap" class="exw"><b>🔗 Or keep it on OneDrive: the app checks it every hour</b>
+        <span class="sub">In OneDrive: the file → <b>Share</b> → <b>Anyone with the link can view</b> → <b>Copy link</b>, and paste it here. When the file changes, Home shows <b>📄 The roster file changed</b>: review it and import (nothing changes before that).</span>
+        <input id="ex-url" type="url" inputmode="url" autocomplete="off" placeholder="https://…sharepoint.com/… or https://1drv.ms/…">
+        <span class="btns" style="justify-content:flex-start;margin:0"><button type="button" class="sb" id="ex-save">Save link</button><button type="button" class="sb" id="ex-chk">Check the file now</button></span></span>
+       <span class="sub" id="ex-st" role="status"></span>
        <button type="button" class="sb" id="if-lock" hidden style="margin-top:6px;align-self:flex-start">🔐 Admin log in to choose a file</button></span></div>
      <p class="sub" style="margin:0"><b>📁 For animal facility</b> folder (both logs, nothing else): share it once with the facility. <a class="lnkb" id="dr-fac" target="_blank" rel="noopener" hidden>Open ↗</a></p>
      <p class="sub" id="dr-none" style="margin:0" hidden>The log links appear after <b>organizeDrive</b> has been run once in Apps Script.</p>
@@ -727,12 +734,13 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
      <label for="as-p2">Type the password again<input id="as-p2" type="password" autocomplete="new-password"></label>
      <div class="btns" style="justify-content:flex-start;align-items:center"><button class="pri" id="as-go">✅ Set up admin</button><span class="sub" id="as-msg" role="status"></span></div>
     </form>
-    <form id="adm-form" class="rqform" autocomplete="on">
-     <label for="adm-u">Admin username<input id="adm-u" autocomplete="username" autocapitalize="none" spellcheck="false"></label>
-     <label for="adm-p">Admin password<input id="adm-p" type="password" autocomplete="current-password"></label>
+    <form id="adm-form" class="rqform" autocomplete="off">
+     <label for="adm-u">Admin username<input id="adm-u" name="nmr-admin-user" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false"></label>
+     <label for="adm-p">Admin password<input id="adm-p" name="nmr-admin-pass" type="password" autocomplete="off"></label>
      <div class="btns" style="justify-content:flex-start;align-items:center"><button class="pri" id="adm-go">🔓 Log in as admin</button><span class="sub" id="adm-msg" role="status"></span></div>
     </form>
     <p class="sub" style="margin:10px 0 0">Admin stays open on this device for 12 hours, or until you tap <b>🔒 Lock admin</b>.</p>
+    <p class="sub" style="margin:6px 0 0">Forgot it, or it keeps saying wrong? In Apps Script run <b>resetAdmin</b> once; this page then shows <b>Set up admin</b> again.</p>
    </div>
    <p class="sub mfoot">On a shared computer? <button type="button" class="lnkb" id="ac-out2">🔓 Log out</button> when you finish.</p>
   </section>
@@ -1003,18 +1011,19 @@ function showTab(n){
  const lock=ADMT.has(n)&&!isAdm();tabWant=lock?n:'';
  document.querySelectorAll('.tp').forEach(x=>x.hidden=x.id!==(lock?'tp-alock':'tp-'+n));
  const lb=$('#adm-lock');if(lb)lb.hidden=!window.nmrCall||!isAdm();
- {const a=isAdm(),fw=$('#if-wrap'),fl=$('#if-lock');if(fw){fw.hidden=!a;fl.hidden=a}}
+ {const a=isAdm(),fw=$('#if-wrap'),fl=$('#if-lock');if(fw){fw.hidden=!a;fl.hidden=a;$('#ex-wrap').hidden=!a}}
  if(lock)admState();
  if(lock)$('#adm-why').innerHTML=(n==='import'?'<b>⬆️ Import</b> changes the app from a file, so it':'<b>'+({people:'👥 People',rem:'📧 Reminders',acct:'🔓 Log in / out'}[n])+'</b>')+' is for the colony manager. Log in with the <b>admin</b> username and password (not the everyday lab login).';
  try{localStorage.setItem('nmr_tab',n);if(g!==n&&!lock)localStorage.setItem('nmr_sub_'+g,n)}catch(e){}
 }
 $('#adm-form').addEventListener('submit',async e=>{e.preventDefault();const m=$('#adm-msg'),u=$('#adm-u').value.trim(),pw=$('#adm-p').value;
  if(!u||!pw){m.textContent='Type the admin username and password.';return}
- m.textContent='Checking…';let r;try{r=await window.nmrCall('admin','',{u,p:pw})}catch(x){m.textContent=/unknown fn/.test(String(x&&x.message))?'The Google script needs updating first (paste Code.gs, Deploy → New version).':'Could not check it. Try again.';return}
+ if(pw.trim()===labPass().trim()){m.textContent='That is the everyday lab password (maybe filled in by the phone). Type the admin password instead.';$('#adm-p').value='';return}
+ m.textContent='Checking…';let r;try{r=await window.nmrCall('admin','',{u,p:pw.trim()})}catch(x){m.textContent=/unknown fn/.test(String(x&&x.message))?'The Google script needs updating first (paste Code.gs, Deploy → New version).':'Could not check it. Try again.';return}
  if(r==='unset'){admSet=false;admState();m.textContent='';return}
  if(r==='same'){m.textContent='Admin is locked: the admin password is the same as the lab login. Change ADMIN_PASS in Apps Script → Script Properties.';$('#adm-p').value='';return}
- if(r!==true){m.textContent='Wrong admin username or password.';$('#adm-p').value='';return}
- try{localStorage.setItem('nmr_adm',String(Date.now()+12*3600e3))}catch(x){}m.textContent='';$('#adm-p').value='';showTab(tabWant||'people')});
+ if(r!==true){m.textContent='Wrong admin username or password. (Forgot it? Run resetAdmin in Apps Script, then set it up again here.)';$('#adm-p').value='';return}
+ try{localStorage.setItem('nmr_adm',String(Date.now()+12*3600e3))}catch(x){}m.textContent='';$('#adm-p').value='';showTab(tabWant||'people');if(extWant){extWant=false;extReview()}});
 let admSet=null;
 async function admState(){const show=v=>{admSet=v;$('#adm-setup').hidden=v!==false;$('#adm-form').hidden=v===false};show(admSet);
  if(admSet!==null||!window.nmrCall)return;try{const r=await window.nmrCall('adminState','',{});show(!!(r&&r.set))}catch(x){show(true)}}
@@ -1662,7 +1671,7 @@ $('#tp-info').addEventListener('click',async e=>{if(e.target.dataset.infdel!==un
  if(e.target.id==='inf-save'){if(!canWrite)return;const m=$('#inf-msg'),cs=infDraft.map(x=>{const o={};['name','role','phone','email'].forEach(f=>{const v=String(x[f]||'').trim().slice(0,120);if(v)o[f]=v});if(x.fac)o.fac=true;return o}).filter(o=>o.name||o.phone||o.email);
   const bad=cs.filter(o=>o.email&&!EMRE.test(o.email));if(bad.length){m.textContent='Check the email for '+(bad[0].name||bad[0].email)+'.';m.className='sub bad';return}
   const v={contacts:cs,notes:$('#inf-notes').value.slice(0,4000)};try{await db.doc('settings/info').set(v);info=v;infDraft=null;$('#inf-ed').open=false;renderInfo();renderSup();m.textContent='Saved.';m.className='sub'}catch(x){m.textContent='Could not save. Try again.';m.className='sub bad'}}});
-function render(){renderLog();renderHome();renderMenu();renderRem();renderFb();renderAcct();renderNotes();renderTop();renderRoom();renderCal();renderTl();renderCards();renderMe()}
+function render(){try{renderExt()}catch(x){}renderLog();renderHome();renderMenu();renderRem();renderFb();renderAcct();renderNotes();renderTop();renderRoom();renderCal();renderTl();renderCards();renderMe()}
 
 async function save(k,d){
  if(!db)return;
@@ -1887,6 +1896,26 @@ async function checkSheet(){if(!window.nmrCall||syBusy||!Object.keys(days).lengt
 setTimeout(checkSheet,6000);setInterval(()=>{if(!document.hidden)checkSheet()},10*60e3);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden&&Date.now()-syAt>2*60e3)setTimeout(checkSheet,3000)});
 $('#sybar').addEventListener('click',()=>pullSheet());
+// ---------- roster file on OneDrive (settings/ext {url, seen, last}; settings/extfile {csv, hash, at} written by the Google script every hour)
+const EXTN='Roster file (OneDrive)';let ext={},extF=null,extWant=false;
+const hm=t=>{const d=new Date(t);return(d.toDateString()===new Date().toDateString()?'':WD[d.getDay()]+' ')+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
+function extPending(){if(!extF||!extF.csv||extF.hash===ext.seen)return 0;try{const f=readFile(parseCSV(extF.csv));if(!f)return 0;const p=planImport(f);return p.ch.length+p.aw.length}catch(x){return 0}}
+function renderExt(){const u=$('#ex-url');if(u&&document.activeElement!==u)u.value=ext.url||'';const l=ext.last||{},n=extPending();
+ $('#ex-st').innerHTML=ext.url?`OneDrive file: ${l.at?'checked '+hm(l.at)+(l.ok?' ✓':` · <span class="bad">${esc(l.err||'could not read it')}</span>`):'not checked yet'}${extF&&extF.at?' · last changed '+hm(extF.at):''}${n?` · <b>${n} change${n>1?'s':''} to review</b> <button type="button" class="lnkb" data-extrev="1">Review ›</button>`:''}`:'';
+ const b=$('#exbar');b.hidden=!n;b.innerHTML=n?`<span aria-hidden="true" style="font-size:22px">📄</span><span><b>The roster file changed: ${n} change${n>1?'s':''} to review</b><span class="nm">On OneDrive, ${hm(extF.at)}. Admin: review and import.</span></span><span class="go">Review ›</span>`:''}
+function extReview(){if(!extF||!extF.csv)return;showView('more');
+ if(!isAdm()){extWant=true;showTab('import');tabWant='sync';$('#adm-why').innerHTML='<b>Importing the roster file</b> changes the roster, so it is for the colony manager. Log in with the <b>admin</b> username and password.';return}
+ showTab('sync');showPlan(EXTN,readFile(parseCSV(extF.csv)));setTimeout(()=>$('#i-prev').scrollIntoView({block:'start'}),50)}
+$('#exbar').addEventListener('click',extReview);
+document.addEventListener('click',e=>{if(e.target.closest('[data-extrev]'))extReview()});
+$('#ex-save').addEventListener('click',async()=>{const m=$('#ex-st'),u=$('#ex-url').value.trim();if(u&&!/^https:\/\//.test(u)){m.textContent='Paste the whole link, starting with https://';return}
+ m.textContent='Saving…';try{await db.doc('settings/ext').set({...ext,url:u});ext={...ext,url:u}}catch(x){m.textContent='Could not save. Try again.';return}
+ if(!u){m.textContent='Link removed: the file is no longer checked.';return}
+ if(!window.nmrCall){m.textContent='Saved.';return}
+ try{await window.nmrCall('extTrigger')}catch(x){m.textContent=/unknown fn/.test(String(x&&x.message))?'Saved, but the Google script needs updating (paste Code.gs, Deploy → New version).':'Saved. To check every hour, run setupFileCheck once in Apps Script.';return}
+ $('#ex-chk').click()});
+$('#ex-chk').addEventListener('click',async()=>{const m=$('#ex-st');if(!window.nmrCall){m.textContent='This works on the live site only.';return}m.textContent='Reading the file…';
+ try{const r=await window.nmrCall('extCheck');m.textContent=r&&r.ok?(r.changed?'✓ Read it: the file has changes.':'✓ Read it: no change since the last check.'):'Could not read it: '+((r&&r.err)||'unknown problem')}catch(x){m.textContent=/unknown fn/.test(String(x&&x.message))?'The Google script needs updating (paste Code.gs, Deploy → New version).':'Could not check it. Try again.'}});
 $('#plbar').addEventListener('click',()=>{showView('cal');const d=$('#pl-d');d.open=true;setTimeout(()=>d.scrollIntoView({block:'start'}),50)});
 $('#lg-sync2').addEventListener('click',()=>lgSync('',false));
 async function pullSheet(){showView('more');showTab('sync');prevIn('sync');const el=$('#i-prev');
@@ -2081,6 +2110,7 @@ async function applyPlan(){
   for(const r of a.add)ops.push({path:'away/i'+Date.now().toString(36)+Math.random().toString(36).slice(2,7),data:{who:a.who,from:r.from,to:r.to,why:r.why,at:Date.now()}})}
  const nOps=ops.length;
  let fail=0;try{fail=await writeMany(ops,el)}catch(x){fail=ops.length}
+ if(!fail&&src===EXTN&&extF){ext={...ext,seen:extF.hash};try{await db.doc('settings/ext').set(ext)}catch(x){}}
  if(!fail){const si={by,at:Date.now(),src,n:nOps};syncInfo=si;try{await db.doc('settings/sync').set(si)}catch(x){}}   // separate, so an older Google script can't block the import
  syN=0;renderSync();setTimeout(checkSheet,4000);
  $('#i-file').value='';
@@ -2166,6 +2196,8 @@ showView('home');
  db.doc('settings/info').onSnapshot(s=>loadInfo(s));
  db.collection('wash').onSnapshot(s=>loadWash(s));
  db.doc('settings/sync').onSnapshot(s=>{syncInfo=s.exists?(s.data()||null):null;try{renderSync()}catch(x){}});
+ db.doc('settings/ext').onSnapshot(s=>{ext=s.exists?(s.data()||{}):{};renderExt()});
+ db.doc('settings/extfile').onSnapshot(s=>{extF=s.exists?(s.data()||null):null;renderExt()});
  window.nmrCall=(fn,...a)=>call(fn,...a);
  window.nmrLogout=()=>{try{['nmr_key','nmr_cache','nmr_user','nmr_adm'].forEach(k=>localStorage.removeItem(k))}catch(e){}location.reload()};
  db.collection('requests').onSnapshot(s=>loadReqs(s));
@@ -2178,6 +2210,6 @@ showView('home');
 })();
 }
 </script>
-<script>(()=>{const B="20261210100322";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261210105152";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
