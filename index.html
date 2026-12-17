@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="en" data-theme="light">
 <head>
-<meta name="nmr-build" content="20261217113039">
+<meta name="nmr-build" content="20261217115332">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMR Clinic Care</title>
@@ -2169,7 +2169,7 @@ const CSVH=['Weekday','Date','Person','Cage wash schedule','Issues? / Note','Not
 // Issues and the day's note share one column: "issue text · Note: note text"
 const issNote=d=>[d.issues||'',d.note?'Note: '+d.note:''].filter(Boolean).join(' · ');
 const splitIssNote=t=>{const m=/^([\s\S]*?)\s*(?:·\s*)?Note:\s*([\s\S]*)$/i.exec(String(t||'').trim());return m?{issues:m[1].replace(/\s*·\s*$/,'').trim(),note:m[2].trim()}:{issues:String(t||'').trim(),note:''}};
-const WSH=['Su','M','T','W','TH','F','S'];
+const WSH=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
 const mdy=k=>{const[y,m,d]=k.split('-');return +m+'/'+ +d+'/'+y};
 const RH9=['Weekday','Date','Person','Cage wash schedule','Issues? / Note','Not available','Tasks done','Training','Swapped'],FOODH=['Weekday','Date','Food menu','Food changed'],ROOMH=['Weekday','Date','Temp (°C)','Humidity (%)'];
 const pick=(H,r)=>H.map(h=>r[CSVH.indexOf(h)]);
@@ -2310,9 +2310,9 @@ function sheetProblems(raw){const P=[],ppl=new Set(people()),from=add(tk(),-30);
  const who=(tab,i,col,v,all)=>splitPeople(v).forEach(p=>{if(all&&/^(all|everyone)$/i.test(p))return;if(!ppl.has(p))pr(tab,i,col,p,'not on the people list: a typo? (or add the person in ⚙️ → 👥 People)')});
  const dt=(tab,i,col,v,req)=>{v=String(v||'').trim();if(!v){if(req)pr(tab,i,col,'','date is missing: this row is not used',1);return null}const k=pDate(v);if(!k)pr(tab,i,col,v,'date not understood (write it like 12/8/2026): '+(req?'this row is not used':'it is ignored'),1);return k};
  const each=(tab,fn)=>{const r=rowsOf(tab);if(!r)return;const h=r[0].map(x=>unq(x).toLowerCase());r.slice(1).forEach((x,j)=>{if(!x.some(v=>String(v).trim()))return;fn((...ns)=>{for(const n of ns){const k=h.indexOf(n);if(k>=0&&unq(x[k]))return unq(x[k])}return''},j+1)})};
- const WDc=['SU','M','T','W','TH','F','S'];
+ const WDc=['SU','M','T','W','TH','F','S'],WD3=['SUN','MON','TUE','WED','THU','FRI','SAT'];
  ['Roster','Food log','Temp & humidity'].forEach(T=>each(T,(g,i)=>{const k=dt(T,i,'Date',g('date'),true);if(!k||k<from)return;
-  const wd=g('weekday').toUpperCase();if(wd&&WDc.includes(wd)&&WDc[dOf(k).getDay()]!==wd)pr(T,i,'Weekday',wd,'does not match the date ('+nice(k)+'): is the date right?');
+  const wd=g('weekday').toUpperCase();if(wd&&(WDc.includes(wd)&&WDc[dOf(k).getDay()]!==wd||WD3.includes(wd)&&WD3[dOf(k).getDay()]!==wd))pr(T,i,'Weekday',wd,'does not match the date ('+nice(k)+'): is the date right?');
   who(T,i,'Person',g('person','on duty'));who(T,i,'Not available',g('not available','away'));
   [['temp (°c)','Temp (°C)',10,45],['humidity (%)','Humidity (%)',0,100]].forEach(([n,l,lo,hi])=>{const v=g(n).replace(',','.');if(!v)return;if(isNaN(+v))pr(T,i,l,v,'not a number: it is not saved',1);else if(+v<lo||+v>hi)pr(T,i,l,v,`looks wrong (expected ${lo}–${hi})`)});
   const fc=g('food changed');if(fc&&!/^(y|yes|n|no|true|false|1|0|x|done|✓)$/i.test(fc))pr(T,i,'Food changed',fc,'write yes (or leave it empty)')}));
@@ -2586,6 +2586,6 @@ showView('home');
 })();
 }
 </script>
-<script>(()=>{const B="20261217113039";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
+<script>(()=>{const B="20261217115332";let busyAt=0;const idle=()=>!document.querySelector('dialog[open]')&&!(document.activeElement&&/^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName))&&!document.getElementById('lk');const chk=async()=>{if(document.hidden||location.protocol==='file:')return;try{const t=await (await fetch(location.pathname+'?v='+Date.now(),{cache:'no-store'})).text();const m=/name="nmr-build" content="(\d+)"/.exec(t);if(m&&m[1]!==B){if(idle())location.reload();else setTimeout(chk,30000)}}catch(e){}};setInterval(chk,300000);document.addEventListener('visibilitychange',()=>{if(!document.hidden)chk()})})();</script>
 </body>
 </html>
