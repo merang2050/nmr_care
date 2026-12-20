@@ -2268,18 +2268,20 @@ $('#sybar').addEventListener('click',()=>pullSheet());
 // ---------- roster file on OneDrive (settings/ext {url, seen, last}; settings/extfile {csv, hash, at} written by the Google script every hour)
 const EXTN='NMR care roster';let ext={},extF=null,extWant=false;
 const hm=t=>{const d=new Date(t);return(d.toDateString()===new Date().toDateString()?'':WD[d.getDay()]+' ')+d.toLocaleTimeString([],{hour:'numeric',minute:'2-digit'})};
-const curExt=()=>{const a=extF&&extF.csv?extF:null,b=macF&&macF.csv?macF:null;return a&&b?(b.at>=a.at?b:a):(a||b)};
+const curExt=()=>{const a=extF&&extF.csv?extF:null,b=macF&&macF.csv?macF:null;return b||a};   // a file linked on this computer always wins (the script's copy is stamped with its check time, not the file's)
 // ---------- NMR care roster linked on this computer (Chrome / Edge: File System Access; the handle is kept in IndexedDB)
 let macF=null,macH=null;const MFOK=typeof window.showOpenFilePicker==='function';
 const idb=(op,val)=>new Promise((res,rej)=>{const r=indexedDB.open('nmr',1);r.onupgradeneeded=()=>r.result.createObjectStore('h');r.onerror=()=>rej(r.error);r.onsuccess=()=>{try{const t=r.result.transaction('h',op==='get'?'readonly':'readwrite'),st0=t.objectStore('h'),q=op==='get'?st0.get('roster'):op==='del'?st0.delete('roster'):st0.put(val,'roster');q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}catch(e){rej(e)}}});
 const hash32=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16)};
 async function fileCsv(f){if(/\.xlsx?$/i.test(f.name)){const X=await loadXL(),wb=X.read(await f.arrayBuffer(),{type:'array',cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]];return X.utils.sheet_to_csv(ws,{dateNF:'m/d/yyyy',blankrows:false})}return await f.text()}
 function mfShow(t){const m=$('#mf-st');if(m)m.innerHTML=t}
-async function macCheck(ask){if(!macH)return false;if(!window.__macLinked){window.__macLinked=true;renderExt()}try{let p=await macH.queryPermission({mode:'read'});if(p!=='granted'&&ask)p=await macH.requestPermission({mode:'read'});
+async function macCheck(ask){if(!macH)return false;if(!window.__macLinked){window.__macLinked=true;renderExt()}
+ if(ext&&(/sharepoint\.com|1drv\.ms|onedrive\.live/i.test(ext.url||'')||(ext.last&&ext.last.ok===false))){const{url,last,...rest}=ext;ext={...rest};if(!/sharepoint|1drv|onedrive/i.test(url||''))ext.url=url;try{db.doc('settings/ext').set(ext)}catch(x){}renderExt()}
+ try{let p=await macH.queryPermission({mode:'read'});if(p!=='granted'&&ask)p=await macH.requestPermission({mode:'read'});
   if(p!=='granted'){mfShow(`💻 Linked: <b>${esc(macH.name)}</b> · <span class="bad">tap 🔄 Update to allow reading it</span>`);return true}
   const f=await macH.getFile();if(macF&&macF.lm===f.lastModified&&!ask){mfShow(`💻 Linked: <b>${esc(f.name)}</b> · checked ${hm(Date.now())} ✓`);return true}
   const csv=await fileCsv(f),h=hash32(csv);macF={csv,hash:'m'+h,at:f.lastModified,lm:f.lastModified,name:f.name};
-  if(!extF||extF.hash!==macF.hash){try{await db.doc('settings/extfile').set({csv,hash:macF.hash,at:f.lastModified})}catch(x){}}   // so everyone sees it (if the script allows it)
+  if(!extF||extF.hash!==macF.hash){try{await db.doc('settings/extfile').set({csv,hash:macF.hash,at:Date.now(),src:'mac'})}catch(x){}}   // so everyone sees it (if the script allows it)
   const n=extPending();mfShow(`💻 Linked: <b>${esc(f.name)}</b> · saved ${hm(f.lastModified)} · checked ${hm(Date.now())} ${n?`· <b>${n} change${n>1?'s':''} to review</b> <button type="button" class="lnkb" data-extrev="1">Review ›</button>`:'✓ no change'}`);renderExt();return true}
  catch(x){mfShow(`💻 <span class="bad">Could not read ${esc(macH.name)}: ${esc(String(x&&x.message||x))}. Link it again.</span>`);return true}}
 if(MFOK)idb('get').then(h=>{if(h){macH=h;macCheck(false)}}).catch(()=>{});
@@ -2317,7 +2319,7 @@ async function pullSheet(){showView('more');showTab('sync');prevIn('sync');const
  try{const tabs=await window.nmrCall('sheetTabs');if(!tabs||typeof tabs!=='object')throw new Error('empty');
   syN=readTabs(tabsRaw(tabs),'Google Sheet',true)||0;syAt=Date.now();renderSync();
   readTabs(tabsRaw(tabs),'Google Sheet')}
- catch(x){el.innerHTML='<p class="sub bad">Could not read the Google Sheet. '+(/unknown fn/.test(String(x&&x.message))?'The Google script needs updating (paste the new Code.gs and deploy a New version).':'Check the connection and try again.')+'</p>'}}
+ catch(x){el.innerHTML='<p class="sub bad">Could not read the Google Sheet. '+(/unknown fn/.test(String(x&&x.message))?'The Google script needs updating (paste the new Code.gs and deploy a New version).':'Try again in a minute.')+' <span class="sub">('+esc(String(x&&x.message||x).slice(0,160))+')</span></p>';console.error('Check now',x)}}
 $('#gs-pull').addEventListener('click',pullSheet);$('#gs-pull2').addEventListener('click',pullSheet);
 // Email list tab: LAB (Initials, Name, Email + Supervisor row) and ANIMAL FACILITY (Name, Role, Email, Phone, Supplies). Old 2-column layout still read.
 function parseEmailList(v){let mode='',h=null;const out={lab:[],fac:[],sup:null,hasFac:false},low=x=>String(x||'').trim().toLowerCase();
