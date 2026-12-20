@@ -545,7 +545,6 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
    <div id="an-mon"></div></div>
   </section>
   <section class="view" id="v-free" hidden>
-   <div class="sec"><h2>Availability</h2></div>
    <div class="tabs" role="tablist" aria-label="Availability">
     <button role="tab" data-atab="away" aria-selected="true">✈ Away</button>
     <button role="tab" data-atab="mine" aria-selected="false">📅 My shifts</button>
@@ -2340,7 +2339,8 @@ function sheetProblems(raw){const P=[],ppl=new Set(people()),from=add(tk(),-30);
  const dt=(tab,i,col,v,req)=>{v=String(v||'').trim();if(!v){if(req)pr(tab,i,col,'','date is missing: this row is not used',1);return null}const k=pDate(v);if(!k)pr(tab,i,col,v,'date not understood (write it like 12/8/2026): '+(req?'this row is not used':'it is ignored'),1);return k};
  const each=(tab,fn)=>{const r=rowsOf(tab);if(!r)return;const h=r[0].map(x=>unq(x).toLowerCase());r.slice(1).forEach((x,j)=>{if(!x.some(v=>String(v).trim()))return;fn((...ns)=>{for(const n of ns){const k=h.indexOf(n);if(k>=0&&unq(x[k]))return unq(x[k])}return''},j+1)})};
  const WDc=['SU','M','T','W','TH','F','S'],WD3=['SUN','MON','TUE','WED','THU','FRI','SAT'];
- ['Roster','Food log','Temp & humidity'].forEach(T=>each(T,(g,i)=>{const k=dt(T,i,'Date',g('date'),true);if(!k||k<from)return;
+ ['Roster','Food log','Temp & humidity'].forEach(T=>each(T,(g,i)=>{if(!g('date')&&!['person','on duty','not available','away','cage wash','issues? / note','issues','note','notes','training','temp (°c)','humidity (%)','food changed','tasks'].some(n=>{const v=g(n);return v&&!/^(true|false|-|—|0)$/i.test(v)}))return;   // an empty row (only a weekday or checkboxes): not a problem
+  const k=dt(T,i,'Date',g('date'),true);if(!k||k<from)return;
   const wd=g('weekday').toUpperCase();if(wd&&(WDc.includes(wd)&&WDc[dOf(k).getDay()]!==wd||WD3.includes(wd)&&WD3[dOf(k).getDay()]!==wd))pr(T,i,'Weekday',wd,'does not match the date ('+nice(k)+'): is the date right?');
   who(T,i,'Person',g('person','on duty'));who(T,i,'Not available',g('not available','away'));
   [['temp (°c)','Temp (°C)',10,45],['humidity (%)','Humidity (%)',0,100]].forEach(([n,l,lo,hi])=>{const v=g(n).replace(',','.');if(!v)return;if(isNaN(+v))pr(T,i,l,v,'not a number: it is not saved',1);else if(+v<lo||+v>hi)pr(T,i,l,v,`looks wrong (expected ${lo}–${hi})`)});
