@@ -2275,7 +2275,7 @@ const idb=(op,val)=>new Promise((res,rej)=>{const r=indexedDB.open('nmr',1);r.on
 const hash32=t=>{let h=2166136261;for(let i=0;i<t.length;i++){h^=t.charCodeAt(i);h=Math.imul(h,16777619)}return(h>>>0).toString(16)};
 async function fileCsv(f){if(/\.xlsx?$/i.test(f.name)){const X=await loadXL(),wb=X.read(await f.arrayBuffer(),{type:'array',cellDates:true}),ws=wb.Sheets[wb.SheetNames[0]];return X.utils.sheet_to_csv(ws,{dateNF:'m/d/yyyy',blankrows:false})}return await f.text()}
 function mfShow(t){const m=$('#mf-st');if(m)m.innerHTML=t}
-async function macCheck(ask){if(!macH)return false;try{let p=await macH.queryPermission({mode:'read'});if(p!=='granted'&&ask)p=await macH.requestPermission({mode:'read'});
+async function macCheck(ask){if(!macH)return false;if(!window.__macLinked){window.__macLinked=true;renderExt()}try{let p=await macH.queryPermission({mode:'read'});if(p!=='granted'&&ask)p=await macH.requestPermission({mode:'read'});
   if(p!=='granted'){mfShow(`💻 Linked: <b>${esc(macH.name)}</b> · <span class="bad">tap 🔄 Update to allow reading it</span>`);return true}
   const f=await macH.getFile();if(macF&&macF.lm===f.lastModified&&!ask){mfShow(`💻 Linked: <b>${esc(f.name)}</b> · checked ${hm(Date.now())} ✓`);return true}
   const csv=await fileCsv(f),h=hash32(csv);macF={csv,hash:'m'+h,at:f.lastModified,lm:f.lastModified,name:f.name};
@@ -2287,7 +2287,7 @@ setInterval(()=>{if(macH&&!document.hidden)macCheck(false)},120000);document.add
 function extPending(){const c=curExt();if(!c||c.hash===ext.seen)return 0;try{const f=readFile(parseCSV(c.csv));if(!f)return 0;const p=planImport(f);return p.ch.length+p.aw.length}catch(x){return 0}}
 function renderExt(){const u=$('#ex-url');if(u&&document.activeElement!==u)u.value=ext.url||'';const l=ext.last||{},n=extPending(),c=curExt();
  const rv=n?` · <b>${n} change${n>1?'s':''} to review</b> <button type="button" class="lnkb" data-extrev="1">Review ›</button>`:'';
- $('#ex-st').innerHTML=(ext.url||l.at)?`Roster file: ${l.at?'checked '+hm(l.at)+(l.ok?' ✓':` · <span class="bad">${esc(l.err||'could not read it')}</span>`):'not checked yet'}${extF&&extF.at?' · last changed '+hm(extF.at):''}${rv}`:'';
+ $('#ex-st').innerHTML=window.__macLinked?'':(ext.url||l.at)?`Roster file: ${l.at?'checked '+hm(l.at)+(l.ok?' ✓':` · <span class="bad">${esc(l.err||'could not read it')}</span>`):'not checked yet'}${extF&&extF.at?' · last changed '+hm(extF.at):''}${rv}`:'';
  const b=$('#exbar');b.hidden=!n;
  b.innerHTML=n?`<span aria-hidden="true" style="font-size:22px">📄</span><span><b>The roster file changed: ${n} change${n>1?'s':''} to review</b><span class="nm">Saved ${hm(c.at)}. Admin: review and import.</span></span><span class="go">Review ›</span>`
   :'';try{renderAlerts()}catch(x){}}
