@@ -1176,7 +1176,7 @@ const NTABS=[['swap','🔄','Swap'],['help','🙋','Need help'],['food','🍲','
 const ntTab=()=>ntKind;
 function renderNtFT(){const f=$('#nt-from');if(!f)return;const ppl=people(),cur=me&&ppl.includes(me)?me:'';
  f.innerHTML=(cur?'':'<option value="">Choose…</option>')+ppl.map(p=>`<option${p===cur?' selected':''}>${esc(p)}</option>`).join('');
- [...ntSel].forEach(p=>{if(p!=='ALL'&&(!ppl.includes(p)||p===me))ntSel.delete(p)});if(!ntSel.size&&!ntFacSel.size)ntSel.add('ALL');
+ [...ntSel].forEach(p=>{if(p!=='ALL'&&!ppl.includes(p))ntSel.delete(p)});if(!ntSel.size&&!ntFacSel.size)ntSel.add('ALL');
  const fl=facList(),lab=[...(ntSel.has('ALL')?['👥 Everyone']:[...ntSel]),...fl.filter(c=>ntFacSel.has(c.email)).map(c=>'🏢 '+(c.name||c.email))];
  $('#nt-tobtn').innerHTML=esc(lab.join(', ')||'Choose…')+' <span class="sub">✎ change</span>'}
 function renderNtTabs(){if(!ntKind){ntKind='note';ntPrep();return}try{renderNtFT()}catch(x){}const tb=ntTab();
@@ -1225,7 +1225,7 @@ function renderNotes(){const t=tk();try{renderSup()}catch(x){}
  try{renderNtTabs()}catch(x){}$('#nt-kind').innerHTML=NK.map(([k,ic,l])=>`<button type="button" class="ntc${ntKind===k?' on':''}" data-nk="${k}" aria-pressed="${ntKind===k}">${ic} ${l}</button>`).join('');
  $('#nt-sup').innerHTML=SUP.map(([id,l,ic])=>`<button type="button" class="ntc${ntSup===id?' on':''}" data-ntsup="${id}" aria-pressed="${ntSup===id}">${ic} ${esc(l)}</button>`).join('');
  renderFacTo();
- $('#nt-to').innerHTML=`<button type="button" class="ntc${ntSel.has('ALL')?' on':''}" data-ntto="ALL" aria-pressed="${ntSel.has('ALL')}">👥 Everyone</button>`+ppl.filter(p=>p!==me).map(p=>`<button type="button" class="ntc${ntSel.has(p)?' on':''}" data-ntto="${esc(p)}" aria-pressed="${ntSel.has(p)}">${chip(p)}</button>`).join('');
+ $('#nt-to').innerHTML=`<button type="button" class="ntc${ntSel.has('ALL')?' on':''}" data-ntto="ALL" aria-pressed="${ntSel.has('ALL')}">👥 Everyone</button>`+ppl.map(p=>`<button type="button" class="ntc${ntSel.has(p)?' on':''}" data-ntto="${esc(p)}" aria-pressed="${ntSel.has(p)}">${chip(p)}</button>`).join('');
  const em=(rem&&rem.emails)||{};
  const li=n=>{const to=noteTo(n);const x=n.due?dOf(n.due):null,due=!n.doneBy&&n.due&&n.due<=t;
   return`<li class="ntli${due?' due':''}${n.doneBy?' done':''}${!n.doneBy&&forMe(n)&&me?' me':''}"><div class="ntb"><span class="nt">${esc(n.text)}</span>
@@ -1315,7 +1315,7 @@ $('#nt-form').addEventListener('click',e=>{const f=e.target.closest('[data-ntfac
 $('#nt-due').addEventListener('change',ntDayInfo);
 $('#nt-from').addEventListener('change',e=>{if(e.target.value)setMe(e.target.value)});
 $('#nt-tobtn').addEventListener('click',async()=>{const k=ntKind,fl=(k==='swap'||k==='help')?[]:facList();
- const r=await askWho({title:'Send to whom?',sub:'Tap 👥 Everyone, or one or more people, then Confirm.',skip:[me],extra:[['ALL','👥 Everyone'],...fl.map(c=>['fac:'+c.email,'🏢 '+(c.name||c.email)])],pre:[...ntSel,...[...ntFacSel].map(x=>'fac:'+x)]});
+ const r=await askWho({title:'Send to whom?',sub:'Tap 👥 Everyone (you included), or one or more people (you can pick yourself), then Confirm.',extra:[['ALL','👥 Everyone'],...fl.map(c=>['fac:'+c.email,'🏢 '+(c.name||c.email)])],pre:[...ntSel,...[...ntFacSel].map(x=>'fac:'+x)]});
  if(!r)return;ntFacSel=new Set(r.filter(x=>x.startsWith('fac:')).map(x=>x.slice(4)));ntSel=new Set(r.filter(x=>!x.startsWith('fac:')));if(!ntSel.size&&ntFacSel.size)ntSel.add('ALL');renderNtFT()});
 $('#nt-tabs').addEventListener('click',e=>{const b=e.target.closest('[data-ntab]');if(!b)return;const k=b.dataset.ntab;ntKind=k;ntSup='';$('#nt-msg').textContent='';
  const sj=$('#nt-subj'),[,ic,l]=NTABS.find(x=>x[0]===k);if(!sj.value.trim()||sj.value===ntSubjAuto){ntSubjAuto=k==='note'?'':ic+' '+l;sj.value=ntSubjAuto}ntPrep();renderNotes()});
@@ -1330,7 +1330,7 @@ async function ntSubmit(){const m=$('#nt-msg'),k=ntKind,msg=$('#nt-text').value.
  if(k!=='supply'&&k!=='swap'&&k!=='help'&&!msg&&!$('#nt-subj').value.trim()){bad('Type a subject or a message.');$('#nt-subj').focus();return}
  if(!me){bad('Choose who it is from.');$('#nt-from').focus();return}
  if(k==='swap'||k==='help')ntFacSel=new Set();
- const to=[...ntSel],all=to.includes('ALL'),em=(rem&&rem.emails)||{},who=all?people().filter(p=>p!==me):to,got=who.filter(p=>em[p]),no=who.filter(p=>!em[p]);
+ const to=[...ntSel],all=to.includes('ALL'),em=(rem&&rem.emails)||{},who=all?people():to,got=who.filter(p=>em[p]),no=who.filter(p=>!em[p]);
  let done='Sent to '+(all?'everyone':to.join(', '))+'.';
  try{
   if(k==='swap'||k==='help'){
@@ -1363,8 +1363,8 @@ $('#v-note').addEventListener('click',async e=>{const b=e.target.closest('button
  if(b.dataset.nsolve){const n=notes.find(x=>x.id===b.dataset.nsolve);if(!n)return;const w=await askWho({title:'Who solved it?'});if(!w)return;b.disabled=true;await saveNote(n,{...noteDoc(n),doneBy:w.join('/'),doneAt:Date.now()});return}
  if(b.dataset.nask){const n=notes.find(x=>x.id===b.dataset.nask);if(!n)return;
   if(!me){const f=await askWho({multi:false,title:'Who is asking?'});if(!f)return;setMe(f[0])}
-  const r=await askWho({title:'Ask whom?',sub:'Tap one or more, add a message if you like, then Confirm. It stays open until someone takes it or solves it.',skip:[me],extra:[['ALL','👥 Everyone']],pre:[],text:'Message (optional)'});if(!r)return;
-  const msg=(whoText||'').trim().slice(0,300),all=r.includes('ALL'),ppl=all?people().filter(p=>p!==me):r,to=all?['ALL']:[...new Set([...(noteTo(n).includes('ALL')?[]:noteTo(n)),...r])];
+  const r=await askWho({title:'Ask whom?',sub:'Tap one or more, add a message if you like, then Confirm. It stays open until someone takes it or solves it.',extra:[['ALL','👥 Everyone']],pre:[],text:'Message (optional)'});if(!r)return;
+  const msg=(whoText||'').trim().slice(0,300),all=r.includes('ALL'),ppl=all?people():r,to=all?['ALL']:[...new Set([...(noteTo(n).includes('ALL')?[]:noteTo(n)),...r])];
   const v={...noteDoc(n),to:all?['ALL']:to,replies:[...(n.replies||[]),{by:me,at:Date.now(),text:'📨 to '+(all?'everyone':r.join(', '))+(msg?': '+msg:'')}]};await saveNote(n,v);
   const em=(rem&&rem.emails)||{},mails=ppl.map(p=>em[p]).filter(Boolean),no=ppl.filter(p=>!em[p]);
   if(mails.length){const subj='NMR room: '+(n.text.length>60?n.text.slice(0,57)+'…':n.text),body=`Hi,\n\n${msg?msg+'\n\n':''}Notification${n.by?' from '+n.by:''}: ${n.text}\n\nPlease open the NMR Clinic Care app → 🔔 to take it or mark it solved.\n\n${me}`;
