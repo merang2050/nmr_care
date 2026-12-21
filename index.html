@@ -224,7 +224,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .icr{display:flex;flex-wrap:wrap;gap:2px;font-size:13px;line-height:1.15}
 .ici{filter:grayscale(1);opacity:.22;border-radius:4px}.ici.on{filter:none;opacity:1}.ici.due{filter:none;opacity:1;background:color-mix(in srgb,var(--pink) 45%,var(--bg))}.ici.bad{outline:2px solid var(--warn);border-radius:4px}
 .tirow{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.hq{display:grid;gap:8px;margin-top:12px}.hqr{display:grid;grid-template-columns:1fr auto;border-radius:14px;overflow:hidden;border:2px solid var(--line)}.hqr button{font:inherit;color:inherit;border:0;border-radius:0;margin:0;cursor:pointer;display:flex;align-items:center;gap:10px;text-align:left;padding:10px 12px;min-height:58px;background:var(--bg)}.hqr .hqa{min-width:0}.hqr .hqa>span:nth-child(2){flex:1;min-width:0;display:grid}.hqr .hli{font-size:26px}.hqr .go{font-size:22px;font-weight:700}.hqr .hqb{flex-direction:column;align-items:center;justify-content:center;gap:0;border-left:2px solid var(--line);min-width:92px}.hqr.todo{border-color:#e8a33d}.hqr.todo .hqa{background:color-mix(in srgb,#e8a33d 10%,var(--bg))}.hqr.done{border-color:#2b8a3e}.hqr.done .hqa{background:color-mix(in srgb,#2b8a3e 16%,var(--bg))}.hqr.done .go{color:#2b8a3e}.hqr.chg{border-style:dashed}.hqr.none .hqa{opacity:.6}.hqr .hqa:disabled{cursor:default}.twho{margin-top:12px}.twho .tchips{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}.twho .twb{font:inherit;font-weight:700;padding:6px 12px;border-radius:8px;border:2px solid var(--c);background:var(--bg);color:var(--c);min-height:40px}.twho .twb.on{background:var(--c);color:#fff}.nalert .nm .chip{font-size:12.5px;padding:0 6px;margin-right:2px}
-.tdone{display:block;width:100%;margin-top:12px;min-height:44px;font-size:16px}
+.tdone{display:block;width:100%;margin-top:12px;min-height:44px;font-size:16px}.tsub{display:flex;gap:8px;align-items:stretch;margin-top:12px}.tsub .tdone{flex:1 1 auto;margin-top:0;min-width:0}.tsub .tedit{flex:0 0 auto;min-height:44px;padding:0 16px;font-size:15px;background:#fff;color:var(--ink);border:1px solid var(--line)}
 .trd.lock input{background:transparent;border-color:transparent;font-weight:600}
 .tib{position:relative;width:54px;height:54px;padding:0;border-radius:14px;font-size:27px;line-height:1;background:var(--bg);border:1px solid var(--line);filter:grayscale(1);opacity:.5}
 .tib.due{border:2px dashed var(--pink);opacity:.75}
@@ -271,16 +271,16 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .rmp{display:grid;gap:8px}
 #v-home .now{margin-top:4px}
 .dday{margin:0 0 8px;font-size:16px;color:var(--mut)}.dday b{color:var(--ink);font-family:Rubik,sans-serif;font-size:19px}
-.dtop{display:flex;align-items:center;gap:18px}.dtop .big{flex:0 0 auto;flex-direction:column}.dtop .bc{font-size:clamp(40px,6vw,56px);padding:14px 20px;border-radius:14px;text-align:center}
-.dinfo{flex:1;min-width:0;display:grid;gap:6px}.di{display:flex;gap:8px;align-items:baseline;font-size:15px;line-height:1.3}.di i{font-style:normal;width:1.3em;text-align:center;flex:0 0 auto}.di b{font-weight:600;color:var(--mut);margin-right:4px}
-@media(max-width:720px){.dtop{gap:12px}.di{font-size:14px}.dtop .bc{font-size:40px;padding:12px 16px}}
+.dtop{display:flex;align-items:stretch;gap:14px}.dtop .big{flex:0 0 auto;flex-direction:column;flex-wrap:nowrap;gap:6px}.dtop .bc{flex:1 1 0;display:flex;align-items:center;justify-content:center;min-width:76px;min-height:64px;font-size:clamp(30px,5vw,44px);padding:8px 14px;border-radius:16px;text-align:center}
+.dinfo{flex:1;min-width:0;display:flex;flex-direction:column}.dg{padding:8px 0;display:grid;gap:8px}.dg+.dg{border-top:1px solid var(--line)}.dg:first-child{padding-top:2px}.dg:last-child{padding-bottom:2px}.di{display:flex;gap:10px;align-items:flex-start;font-size:15px;line-height:1.35}.di i{font-style:normal;width:1.4em;font-size:18px;text-align:center;flex:0 0 auto;line-height:1.2}.di b{display:block;font-weight:700;font-size:11.5px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin:0 0 1px}.di .dv{color:var(--ink)}.di .dwb{margin-top:4px}
+@media(max-width:720px){.dtop{gap:12px}.di{font-size:14.5px}.dtop .bc{font-size:32px;padding:8px 12px;min-width:70px}}
 .nxh{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}
 .hweek{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
-.hwd{display:flex;flex-direction:column;align-items:stretch;gap:4px;padding:6px 4px;min-height:84px;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:inherit;text-align:center;cursor:pointer}
+.hwd{display:flex;flex-direction:column;align-items:stretch;justify-content:center;gap:5px;padding:7px 2px;min-height:0;border:1px solid var(--line);border-radius:10px;background:var(--bg);font:inherit;color:inherit;text-align:center;cursor:pointer}
 .hwd.today{border:2px solid var(--pink)}.hwd.mine{background:color-mix(in srgb,var(--pink) 14%,var(--bg))}
-.hwn{font-size:12.5px;color:var(--mut)}.hwn b{color:var(--ink);font-size:15px}.hwp{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}.hwp .chip{font-size:11.5px;padding:1px 5px}.hwi{font-size:14px;min-height:18px}
+.hwn{display:flex;flex-direction:column;align-items:center;font-size:11.5px;line-height:1.2;color:var(--mut)}.hwn b{color:var(--ink);font-size:17px;line-height:1.1}.wk .tkh{margin-bottom:8px}.hwp{display:flex;flex-wrap:wrap;gap:3px;justify-content:center}.hwp .chip{font-size:11.5px;padding:1px 5px}.hwi{font-size:14px;min-height:18px}
 .hch{display:grid;grid-template-columns:1fr 1fr;gap:10px}.hch .ch{background:var(--bg);border-radius:10px;padding:6px}
-@media(max-width:720px){.hch{grid-template-columns:1fr}.hwd{min-height:76px;padding:5px 2px}.hwn{font-size:11px}.hwn b{font-size:13px}}
+@media(max-width:720px){.hch{grid-template-columns:1fr}.hwd{padding:6px 1px}.hwn{font-size:11px}.hwn b{font-size:16px}.hweek{gap:4px}}
 .awf{display:grid;gap:8px;margin-bottom:12px}.awr{display:flex;flex-wrap:wrap;gap:8px;align-items:end}.awr label{display:grid;gap:2px;font-size:13px;color:var(--mut)}.awr #aw-why{flex:1;min-width:150px}
 .awmine{margin:0 0 6px}.awl{list-style:none;margin:0;padding:0;display:grid;gap:6px}.awl li{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.awl input{flex:1;min-width:120px}
 .vt{overflow:auto;max-height:75vh;border:1px solid var(--line);border-radius:12px}
@@ -318,11 +318,11 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 .misspill{background:var(--warn);color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:999px}.lgt td.sub.miss{color:var(--warn);font-weight:600}
 @keyframes flash{0%,100%{box-shadow:none}30%{box-shadow:0 0 0 4px #e8a33d}}.hlogc.flash,#ttasks.flash{animation:flash 1.2s;border-radius:14px}.tib.lgtk{font-size:24px}
 .plf{display:grid;gap:10px;margin-top:10px}.plul{margin:4px 0 0;padding-left:18px;font-size:14px}.ck{display:flex;gap:8px;align-items:flex-start}
-.dtop button.bc{border:0;cursor:pointer;font:inherit;font-family:Rubik,sans-serif;font-weight:700}.dtop button.bc:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
+.dtop button.bc{border:0;cursor:pointer;font:inherit;font-family:Rubik,sans-serif;font-weight:700}.dtop button.bc{font-size:clamp(30px,5vw,44px);letter-spacing:.02em}@media(max-width:720px){.dtop button.bc{font-size:30px}}.dtop button.bc:focus-visible{outline:3px solid var(--ink);outline-offset:2px}
 .pchip{display:inline-flex;padding:3px;margin:-3px;border-radius:6px}.pchip:hover{background:color-mix(in srgb,var(--ink) 8%,transparent)}
 .ppl{display:grid;gap:6px}.pprow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:12px;background:var(--card)}.pprow .ppm{flex:1;min-width:120px;overflow-wrap:anywhere}.ppb{display:flex;gap:6px;margin-left:auto}.ppb button{min-height:40px}.ppdel{color:var(--warn)}.pprow.ed{border:2px solid var(--ink)}.pprow.ed label{display:grid;gap:2px;font-size:13px}.pprow.ed #pp-ini{width:5.5em}.pprow.ed .ppe{flex:1;min-width:180px}#pp-top{margin:4px 0}
 .swst{display:grid;gap:12px;margin-top:18px}@media(min-width:760px){.swst{grid-template-columns:1fr 1fr}}
-.hk-duty #v-home [data-hk=duty],.hk-bell #v-home [data-hk=bell],.hk-tasks #v-home [data-hk=tasks],.hk-log #v-home [data-hk=log],.hk-hu #v-home [data-hk=hu],.hk-room #v-home [data-hk=room]{display:none!important}.hcl-go{display:block;margin:14px auto 0}.hcl{display:grid;gap:6px}.lghome{margin:0 0 10px}
+.hk-duty #v-home [data-hk=duty],.hk-week #v-home [data-hk=week],.hk-bell #v-home [data-hk=bell],.hk-tasks #v-home [data-hk=tasks],.hk-log #v-home [data-hk=log],.hk-hu #v-home [data-hk=hu],.hk-room #v-home [data-hk=room]{display:none!important}.hcl-go{display:block;margin:14px auto 0}.hcl{display:grid;gap:6px}.lghome{margin:0 0 10px}
 .atbar{border:2px solid var(--warn);background:color-mix(in srgb,var(--warn) 9%,var(--card))}.atbar .lab{color:var(--warn)}.atbar ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:6px}.atb{display:flex;width:100%;gap:8px;align-items:center;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid color-mix(in srgb,var(--warn) 40%,transparent);border-radius:10px;padding:8px 10px;min-height:44px;cursor:pointer}.atb .go{margin-left:auto;color:var(--mut);font-weight:700}#hwdlg .crf input{flex:1}.cr{display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--ink) 4%,transparent);font-size:14px}.cr.warn{background:#fff3e0;border:1px solid #f59f00}.cr.ok{background:color-mix(in srgb,#2b8a3e 10%,transparent)}.crf{display:flex;gap:6px;align-items:center}.crf input{width:70px;min-height:38px}.cr button{min-height:38px}
 .suprow{display:flex;flex-wrap:wrap;gap:6px}.supb{min-height:40px;border-radius:20px;padding:4px 12px}.supb.on{border-color:#e8590c;background:#fff4e6}.supb.cur{outline:3px solid var(--ink)}.supf{display:grid;gap:8px;margin-top:10px;padding:10px;border:1px dashed var(--line);border-radius:10px}.supl{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:6px}.supl li{display:flex;flex-wrap:wrap;gap:6px;align-items:baseline;padding:6px 8px;border-radius:8px;background:#fff4e6}
 .ctl{display:grid;gap:8px}.ctc{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px}.ctb{display:flex;flex-wrap:wrap;gap:6px}.pill{font-size:12px;padding:1px 8px;border-radius:10px;background:#fff4e6;border:1px solid #f59f00;color:#7a3e00;font-weight:600}.infn{margin:0;padding-left:20px;display:grid;gap:4px}
@@ -424,12 +424,13 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
    <div class="now">
    <div class="pn wide" id="qfail" role="alert" hidden style="border:2px solid var(--bad,#c92a2a)"></div>
    <button type="button" id="nalert" hidden></button>
-   <div class="pn wide duty" data-hk="duty"><p class="dday" id="tlab">Today</p><div class="dtop"><div class="big" id="tnames">Loading…</div><div class="dinfo" id="ttrain"></div></div><div class="tkh nxh"><p class="lab">Next 7 days</p><button class="lnkb" data-view="cal">Calendar ›</button></div><div id="hweek" class="hweek"></div></div>
+   <div class="pn wide duty" data-hk="duty"><p class="dday" id="tlab">Today</p><div class="dtop"><div class="big" id="tnames">Loading…</div><div class="dinfo" id="ttrain"></div></div></div>
+   <div class="pn wide wk" data-hk="week"><div class="tkh"><p class="lab">Next 7 days</p><button class="lnkb" data-view="cal">Calendar ›</button></div><div id="hweek" class="hweek"></div></div>
    <div class="pn tom" hidden><p class="lab" id="mlab">Tomorrow</p><div id="ttom"></div></div>
    <button type="button" class="pn wide sybar" id="sybar" hidden></button>
    <button type="button" class="pn wide sybar" id="plbar" hidden></button>
    <button type="button" class="pn wide sybar" id="exbar" hidden></button>
-   <div class="pn wide" data-hk="tasks"><div class="tkh"><p class="lab">Today's tasks</p><span class="sub" id="tcount"></span></div><form class="trd" id="trd" onsubmit="return false"><span id="tr-st" hidden></span><div class="lgr"><span class="lgl">🌡️ Temp °F <small>low / high (82–88)</small></span><input id="tr-tlo" inputmode="decimal" placeholder="Low" aria-label="Lowest temperature °F"><input id="tr-thi" inputmode="decimal" placeholder="High" aria-label="Highest temperature °F"></div><div class="lgr"><span class="lgl">💧 Humidity % <small>low / high (40–60)</small></span><input id="tr-hlo" inputmode="decimal" placeholder="Low" aria-label="Lowest humidity %"><input id="tr-hhi" inputmode="decimal" placeholder="High" aria-label="Highest humidity %"></div></form><div id="ttasks" class="tirow"></div><div class="hq" id="hlogc"><div class="hqr" id="hq-daily"></div><div class="hqr" id="hq-wash"></div><span id="hlog-s"></span><div class="hlmiss" id="hlog-miss" hidden></div></div><p class="sub" id="thint" hidden style="margin:6px 0 0">Not saved yet: tap <b>Submit</b> to confirm.</p><button class="fbtn tdone" id="t-all">Submit</button><p class="sub" id="tr-msg" role="status" style="margin:6px 0 0"></p></div>
+   <div class="pn wide" data-hk="tasks"><div class="tkh"><p class="lab">Today's tasks</p><span class="sub" id="tcount"></span></div><form class="trd" id="trd" onsubmit="return false"><span id="tr-st" hidden></span><div class="lgr"><span class="lgl">🌡️ Temp °F <small>low / high (82–88)</small></span><input id="tr-tlo" inputmode="decimal" placeholder="Low" aria-label="Lowest temperature °F"><input id="tr-thi" inputmode="decimal" placeholder="High" aria-label="Highest temperature °F"></div><div class="lgr"><span class="lgl">💧 Humidity % <small>low / high (40–60)</small></span><input id="tr-hlo" inputmode="decimal" placeholder="Low" aria-label="Lowest humidity %"><input id="tr-hhi" inputmode="decimal" placeholder="High" aria-label="Highest humidity %"></div></form><div id="ttasks" class="tirow"></div><div class="hq" id="hlogc"><div class="hqr" id="hq-daily"></div><div class="hqr" id="hq-wash"></div><span id="hlog-s"></span><div class="hlmiss" id="hlog-miss" hidden></div></div><p class="sub" id="thint" hidden style="margin:6px 0 0">Not saved yet: tap <b>Submit</b> to confirm.</p><div class="tsub"><button class="fbtn tdone" id="t-all">Submit</button><button type="button" class="fbtn tedit" id="t-edit" hidden>✏️ Edit</button></div><p class="sub" id="tr-msg" role="status" style="margin:6px 0 0"></p></div>
    </div>
    <button type="button" class="lnkb hcl-go" data-gohome="1">⚙️ Customize Home ›</button>
   </section>
@@ -907,7 +908,11 @@ function renderTop(){
  $('#tlab').innerHTML='Today · <b>'+WD[dt.getDay()]+' '+MO[dt.getMonth()]+' '+dt.getDate()+'</b> · on duty';
  const n=$('#tnames');n.className='big'+(duty.length?'':' none');
  n.innerHTML=!duty.length&&canWrite?`<button type="button" class="lnkb bad" data-day="${t}">Nobody on duty yet: tap to take today</button>`:duty.length?duty.map(p=>`<button type="button" class="bc" style="--c:${col(p)}" data-pinfo="${esc(p)}" title="About ${esc(p)}" aria-label="${esc(p)}: open their info">${esc(p)}</button>`).join(''):'Nobody assigned yet';
- {const ml=menuOf(t),w=d.wash&&!/^none$/i.test(d.wash)?d.wash:'';$('#ttrain').innerHTML=[d.train?`<span class="di"><i aria-hidden="true">🎓</i><span><b>Training</b> ${esc(d.train)}</span></span>`:'',`<span class="di"><i aria-hidden="true">${w?(wt==='toilet'?'🚽':'🧽'):'🧼'}</i><span><b>Cage wash</b> ${w?esc(w):'none today'}${wt==='whole'?(washes.some(x=>x.day===t)?' · <button type="button" class="lnkb" data-gowash="1">✓ in the wash log</button>':' · <button type="button" class="lnkb" data-gowash="1">🧽 Fill the wash log ›</button>'):''}</span></span>`,ml.length?`<span class="di"><i aria-hidden="true">🥕</i><span><b>Food</b> ${esc(ml.join(', '))}</span></span>`:'',aw.length?`<span class="di"><i aria-hidden="true">✈</i><span><b>Away</b> ${esc(aw.join(', '))}</span></span>`:'',d.note?`<span class="di"><i aria-hidden="true">📝</i><span>${esc(d.note)}</span></span>`:''].join('')}
+ {const ml=menuOf(t),w=d.wash&&!/^none$/i.test(d.wash)?d.wash:'',row=(ic,lab,val)=>`<div class="di"><i aria-hidden="true">${ic}</i><span><b>${lab}</b><span class="dv">${val}</span></span></div>`;
+  const food=ml.length?row('🥕','Food',esc(ml.join(', '))):'';
+  const wash=row(w?(wt==='toilet'?'🚽':'🧽'):'🧼','Cage wash',(w?esc(w):'none today')+(wt==='whole'?`<br>${washes.some(x=>x.day===t)?'<button type="button" class="lnkb" data-gowash="1">✓ in the wash log</button>':'<button type="button" class="lnkb dwb" data-gowash="1">🧽 Fill the wash log ›</button>'}`:''));
+  const other=[d.train?row('🎓','Training',esc(d.train)):'',aw.length?row('✈️','Away',esc(aw.join(', '))):'',d.note?row('📝','Note',esc(d.note)):''].join('');
+  $('#ttrain').innerHTML=[food,wash,other].filter(Boolean).map(g=>`<div class="dg">${g}</div>`).join('')}
  const due=new Set(['food',...(wt?[wt]:[])]),todo=todayList(d);let nd=0;
  if(tSel&&tSel.day!==t)tSel=null;const saved=new Set(todo.filter(c=>isDone(d,c.id)).map(c=>c.id)),sel=tSel?tSel.s:saved,dirty=!!tSel&&(sel.size!==saved.size||[...sel].some(x=>!saved.has(x)));
  if(tRd&&tRd.day!==t)tRd=null;if(tEdit&&tEdit!==t)tEdit=null;
@@ -923,7 +928,8 @@ function renderTop(){
 
  renderAlerts();
  const ab=$('#t-all'),alld=todo.every(c=>isDone(d,c.id)),left=[...todo.filter(c=>!isDone(d,c.id)).map(c=>c.icon),top.rdOk?'':'🌡️',logs[t]||tQ&&tQ.daily?'':'📋',(d.wash&&!/^none$/i.test(d.wash))&&!washes.some(x=>x.day===t)&&!(tQ&&tQ.wash)?'🧽':''].filter(Boolean);
- ab.textContent=top.dirty?'✅ Submit':top.locked?'✏️ Edit'+(left.length?' · still to do: '+left.join(' '):' · all done ✓'):tEdit===t?'✅ Submit (nothing changed yet)':'Submit';
+ ab.textContent=top.dirty?'✅ Submit':top.locked?'✓ Submitted'+(left.length?' · '+left.length+' to do':' · all done'):tEdit===t?'✅ Submit':'Submit';
+ {const eb=$('#t-edit');eb.hidden=!(canWrite&&(top.locked||tEdit===t));eb.textContent=tEdit===t?'✕ Cancel':'✏️ Edit';eb.title=tEdit===t?'Stop editing; nothing is changed':'Change what was submitted today'}
  ab.classList.toggle('ok',top.locked&&!left.length);ab.classList.toggle('pri',top.dirty);ab.disabled=!canWrite;ab.title=top.dirty?'Save the jobs you ticked and the readings':top.locked?'Change what was submitted today':'Tap the icons of the jobs you did and type the readings, then Submit';
  $('#thint').hidden=!top.dirty;
 
@@ -1438,7 +1444,7 @@ document.getElementById('help-fb').addEventListener('click',()=>{$('#help').clos
 function renderHome(){const t=tk();
  {const end=schedEnd(),left=Math.round((dOf(end)-dOf(t))/864e5),b=$('#plbar');b.hidden=left>28;if(left<=28)b.innerHTML=`<span aria-hidden="true" style="font-size:22px">📅</span><span><b>The roster ends ${left<0?'':'in '+left+' day'+(left===1?'':'s')+', '}${nice(end)}</b><span class="nm">Plan the next weeks: Calendar → Plan ahead.</span></span><span class="go">Plan ›</span>`;try{renderAlerts()}catch(x){}}
  $('#hweek').innerHTML=Array.from({length:7},(_,i)=>add(t,i+1)).map(k=>{const x=dOf(k),d=days[k]||{},duty=dutyOf(k),wt=washTask(d.wash),aw=awayOn(k),mineDay=me&&duty.includes(me);
-  return`<button class="hwd${k===t?' today':''}${mineDay?' mine':''}" data-day="${k}" aria-label="${nice(k)}: ${esc(duty.join(', ')||'nobody')}"><span class="hwn">${WD[x.getDay()]} <b>${x.getDate()}</b></span><span class="hwp">${duty.length?duty.map(p=>`<span class="pchip" data-pinfo="${esc(p)}" title="About ${esc(p)}">${chip(p)}</span>`).join(''):'<span class="bad sm" title="Nobody on duty">—</span>'}</span><span class="hwi">${wt?(wt==='toilet'?'🚽':'🧽'):''}${reqOpen(k).length?'🔄':''}${notesOn(k).some(n=>!n.doneBy)?'📝':''}${aw.length?`<span class="sub sm" title="Away: ${esc(aw.join(', '))}">✈ ${aw.length}</span>`:''}</span></button>`}).join('');
+  return`<button class="hwd${k===t?' today':''}${mineDay?' mine':''}" data-day="${k}" aria-label="${nice(k)}: ${esc(duty.join(', ')||'nobody')}"><span class="hwn">${WD[x.getDay()]}<b>${x.getDate()}</b></span><span class="hwp">${duty.length?duty.map(p=>`<span class="pchip" data-pinfo="${esc(p)}" title="About ${esc(p)}">${chip(p)}</span>`).join(''):'<span class="bad sm" title="Nobody on duty">—</span>'}</span></button>`}).join('');
  {const mid=(k,a,b)=>{const r=rdOf(k),m=avg2(r[a],r[b]);return m===null?null:Math.round(m*10)/10};roomChart($('#hc-temp'),k=>mid(k,'tLo','tHi'),LT,'°','🌡️ Temperature (°F)',30);roomChart($('#hc-hum'),k=>mid(k,'hLo','hHi'),LH,'%','💧 Humidity (%)',30)}}
 $('#v-home').addEventListener('click',e=>{const c=e.target.closest('circle[data-day]');if(c)openDay(c.dataset.day)});
 // ---------- daily check & feeding log (log/YYYY-MM-DD): tLo,tHi (°F), hLo,hHi (%), c{id:1}, who[], note?, at, by
@@ -1472,7 +1478,7 @@ function renderLogForm(){const d=days[lgDay]||{},v=logs[lgDay];
  {const b=$('#lg-save');b.textContent=v&&!lgDirty?'✓ Saved'+(v.who&&v.who.length?' · '+v.who.join('/'):''):'Submit';b.classList.toggle('ok',!!v&&!lgDirty)}
  $('#lg-form').querySelectorAll('input,button').forEach(x=>x.disabled=!canWrite);$('#lg-del').hidden=!v||!canWrite}
 // ---------- Customize Home (per phone: localStorage nmr_hide = list of hidden cards)
-const HK=[['duty','👤 On duty today & next 7 days'],['tasks',"✅ Today's tasks"]];
+const HK=[['duty','👤 On duty today'],['week','📅 Next 7 days'],['tasks',"✅ Today's tasks"]];
 let hHide=new Set();try{hHide=new Set(JSON.parse(localStorage.getItem('nmr_hide')||'[]'))}catch(x){}
 const homeShow=k=>!hHide.has(k);
 function applyHome(){HK.forEach(([k])=>document.body.classList.toggle('hk-'+k,hHide.has(k)));
@@ -2141,9 +2147,12 @@ document.addEventListener('click',async e=>{
  if(b.dataset.hq){const k=tk(),key=b.dataset.hq;if(!canWrite)return;if(!tQ||tQ.day!==k)tQ={day:k};
   if(key==='daily'&&!tQ.daily){const c=await askChecks(k);if(!c)return;tQ.dailyC=c}
   tQ[key]=!tQ[key];$('#tr-msg').textContent='';renderTop();return}
+ if(b.id==='t-edit'){const k=tk(),msg=$('#tr-msg');if(!canWrite)return;
+  if(tEdit===k){tEdit=null;tSel=null;tRd=null;tQ=null;msg.textContent='';renderTop();return}
+  tEdit=k;msg.textContent='Change what you need, then Submit.';msg.className='sub';renderTop();setTimeout(()=>$('#ttasks').scrollIntoView({block:'center',behavior:'smooth'}),30);return}
  if(b.id==='t-all'){const k=tk(),msg=$('#tr-msg');if(!canWrite)return;
-  if(top.locked){tEdit=k;msg.textContent='Change what you need, then Submit.';msg.className='sub';renderTop();setTimeout(()=>$('#ttasks').scrollIntoView({block:'center',behavior:'smooth'}),30);return}
-  if(!top.dirty){if(tEdit===k){tEdit=null;msg.textContent='Nothing changed.';msg.className='sub';renderTop();return}const tt=$('#ttasks');tt.classList.remove('flash');void tt.offsetWidth;tt.classList.add('flash');return}
+  if(top.locked){msg.textContent='Already submitted. Tap ✏️ Edit to change it.';msg.className='sub';return}
+  if(!top.dirty){if(tEdit===k){msg.textContent='Nothing changed yet. Change something, or tap ✕ Cancel.';msg.className='sub';return}const tt=$('#ttasks');tt.classList.remove('flash');void tt.offsetWidth;tt.classList.add('flash');return}
   const r=readRd('tr-');if(r.bad){msg.textContent='Readings: numbers only.';msg.className='sub bad';$('#'+r.bad).focus();return}
   {const r0x=rdOf(k),chx=!!tRd&&RDF.some(([f,i])=>rdNorm(tRd.v[i])!==rdNorm(r0x[f]));var act='';if(chx&&rdBad(r)){act=await askAction(r);if(!act)return}}
   const who=await askWho();if(!who)return;
