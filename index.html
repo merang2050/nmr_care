@@ -338,6 +338,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
 #tp-qr{padding:0}
 @media(max-width:720px){#helpb{padding:0 10px}}
 #nt-tabs{display:flex;flex-wrap:wrap;gap:6px}#nt-tabs button{display:inline-flex;align-items:center;gap:4px;min-height:40px;padding:4px 10px;font-size:14px}#nt-tabs .nti{font-size:19px;line-height:1}
+.ntsum{font-size:14px;color:var(--mut);margin-left:4px}#nt-send.sentok{background:#2b8a3e;border-color:#2b8a3e;color:#fff}
 .ntft{display:flex;flex-wrap:wrap;gap:10px;align-items:flex-end}.ntft label{flex:0 0 auto;min-width:110px}.ntto2{display:flex;flex-direction:column;gap:4px;flex:1 1 180px;min-width:0}.ntl2{font-size:15px}#nt-tobtn{min-height:44px;justify-content:flex-start;text-align:left;white-space:normal}
 #tka .tkr{display:flex;gap:6px;align-items:center;padding:6px 0;border-bottom:1px solid var(--line)}#tka input.tki,.tkadd #tka-ic{width:52px;text-align:center;font-size:20px;padding:4px}#tka input.tkl{flex:1;min-width:0}#tka .ck{white-space:nowrap;font-size:12.5px;gap:3px;padding:0}#tka .ndel{flex:0 0 auto}.tkadd{display:flex;gap:6px;margin-top:10px}.tkadd #tka-l{flex:1;min-width:0}#tka .sysb{font-size:12px;color:var(--mut);white-space:nowrap}
 .hbell{flex:1 1 auto;justify-content:center;min-width:112px;font-size:17px}.hbell .bics{font-size:16px;letter-spacing:1px;margin-left:2px}.hbell .bics0{font-size:13px;font-weight:600;opacity:.75}.hbell.on{animation:bpulse 2.4s ease-in-out infinite}@keyframes bpulse{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--warn) 30%,transparent)}50%{box-shadow:0 0 0 7px color-mix(in srgb,var(--warn) 12%,transparent)}}@media(prefers-reduced-motion:reduce){.hbell.on{animation:none}}
@@ -597,7 +598,7 @@ fieldset.tasks legend{font-weight:600;padding:0 6px}
      <p class="sub" id="nt-dinfo" style="margin:0" hidden></p>
      <label for="nt-subj">Subject<input id="nt-subj" maxlength="80" autocomplete="off" placeholder="e.g. Colony 2 water bottle leaking"></label>
      <label for="nt-text"><span id="nt-tlab">Message</span><textarea id="nt-text" rows="3" maxlength="500"></textarea></label>
-     <div class="btns" style="justify-content:flex-start;align-items:center;flex-wrap:wrap"><button class="pri" id="nt-send">🔔 Send</button></div>
+     <div class="btns" style="justify-content:flex-start;align-items:center;flex-wrap:wrap"><button class="pri" id="nt-send">🔔 Send</button><span id="nt-sum" class="ntsum" aria-live="polite"></span></div>
     </div>
     <p class="sub" id="nt-msg" style="margin:0"></p>
    </form>
@@ -1178,7 +1179,10 @@ function renderNtFT(){const f=$('#nt-from');if(!f)return;const ppl=people(),cur=
  f.innerHTML=(cur?'':'<option value="">Choose…</option>')+ppl.map(p=>`<option${p===cur?' selected':''}>${esc(p)}</option>`).join('');
  [...ntSel].forEach(p=>{if(p!=='ALL'&&!ppl.includes(p))ntSel.delete(p)});if(!ntSel.size&&!ntFacSel.size)ntSel.add('ALL');
  const fl=facList(),lab=[...(ntSel.has('ALL')?['👥 Everyone']:[...ntSel]),...fl.filter(c=>ntFacSel.has(c.email)).map(c=>'🏢 '+(c.name||c.email))];
- $('#nt-tobtn').innerHTML=esc(lab.join(', ')||'Choose…')+' <span class="sub">✎ change</span>'}
+ $('#nt-tobtn').innerHTML=esc(lab.join(', ')||'Choose…')+' <span class="sub">✎ change</span>';ntToLab=lab.join(', ');ntSum()}
+let ntToLab='',ntSentT=0;
+function ntSum(){const e=$('#nt-sum'),b=$('#nt-send');if(!e||!b)return;const sent=Date.now()-ntSentT<6000;b.classList.toggle('sentok',sent);if(sent)return;
+ e.innerHTML=me?`From <b>${esc(me)}</b> → to <b>${esc(ntToLab||'…')}</b>`:'<span class="bad">Pick who it is from</span>'}
 function renderNtTabs(){if(!ntKind){ntKind='note';ntPrep();return}try{renderNtFT()}catch(x){}const tb=ntTab();
  if(0)$('#nt-tabs').innerHTML=NTABS.map(([k,ic,l])=>`<button type="button" class="ntc${tb===k?' on':''}" data-ntab="${k}" aria-pressed="${tb===k}"><span class="nti" aria-hidden="true">${ic}</span>${l}</button>`).join('');
  const o=$('#nt-oth');o.hidden=true;o.innerHTML=NOTH.map(k=>{const[,ic,l]=nkOf(k);return`<button type="button" class="ntc${ntKind===k?' on':''}" data-nk="${k}" aria-pressed="${ntKind===k}">${ic} ${l}</button>`}).join('')}
@@ -1190,7 +1194,7 @@ function ntPrep(){if(!ntKind)ntKind='note';const k=ntKind==='other'?'':ntKind,t=
  $('#nt-sup').hidden=k!=='supply';
  $('#nt-text').placeholder={swap:'e.g. conference that week, can swap for any day',help:'e.g. big cage wash, need a second person',food:'e.g. no sweet potato today, gave extra carrot instead',supply:'Details (optional), e.g. enough for tomorrow only',facility:'e.g. room too cold, door not closing, light timer wrong',animal:'e.g. Colony 2: one animal not eating; fighting in C3',note:'Details, e.g. please check it today'}[k];
  $('#nt-tlab').textContent=rq||k==='supply'?'Message (optional)':'Message';$('#nt-dlab').textContent=k==='note'?'Remind on (optional)':'Which day?';
- $('#nt-send').textContent={swap:'🔄 Send swap request',help:'🙋 Ask for help',supply:'🛒 Report',facility:'📨 Send',food:'📨 Send',animal:'📨 Send',note:'📨 Send'}[k];
+ $('#nt-send').textContent={swap:'🔄 Send swap request',help:'🙋 Ask for help',supply:'🛒 Report',facility:'📨 Send',food:'📨 Send',animal:'📨 Send',note:'📨 Send'}[k];if(Date.now()-ntSentT<6000)$('#nt-send').textContent='✓ Sent';
  ntFac();ntDayInfo()}
 function ntFac(){const k=ntKind,sp=k==='supply'&&SUP.find(x=>x[0]===ntSup);   // pick the facility contacts that fit the subject
  ntFacSel=new Set(k==='facility'||(sp&&sp[3]==='fac')?facList().filter(c=>c.fac).map(c=>c.email):[])}
@@ -1350,6 +1354,7 @@ async function ntSubmit(){const m=$('#nt-msg'),k=ntKind,msg=$('#nt-text').value.
    await db.collection('notes').add(n);if(fac)done+=' Send the email that just opened.';
   }
   if(k!=='supply'){if(got.length)done+=' Email to '+got.join(', ')+'.';if(no.length)done+=' No email saved for '+no.join(', ')+' (add it in ⚙️ → 👥 People).'}
+  {const fr=me,tl=ntToLab;ntSentT=Date.now();setTimeout(()=>{const b=$('#nt-send');if(b){b.dataset.lab='';ntSum();ntPrep()}},6000);setTimeout(()=>{const b=$('#nt-send'),e=$('#nt-sum');if(b)b.textContent='✓ Sent';if(e)e.innerHTML=`<span class="ok">✓ Sent from <b>${esc(fr)}</b> to <b>${esc(tl)}</b></span>`},0)}
   $('#nt-text').value='';$('#nt-subj').value='';ntSubjAuto='';ntKind='note';ntSup='';ntSel=new Set(['ALL']);ntFacSel=new Set();ntPrep();m.textContent=done;m.className='sub';renderNotes()}
  catch(x){bad('Could not send. Try again.')}}
 const noteDoc=n=>{const v={text:n.text,day:noteDay(n),at:n.at};if(n.kind){v.kind=n.kind;if(n.item)v.item=n.item}if(n.due)v.due=n.due;if(n.by)v.by=n.by;if(Array.isArray(n.to)&&n.to.length)v.to=n.to;if(n.asg){v.asg=n.asg;if(n.asgBy)v.asgBy=n.asgBy;if(n.asgAt)v.asgAt=n.asgAt}if(n.doneBy){v.doneBy=n.doneBy;v.doneAt=n.doneAt}if(n.replies&&n.replies.length)v.replies=n.replies;if(n.fac&&n.fac.length)v.fac=n.fac;return v};
