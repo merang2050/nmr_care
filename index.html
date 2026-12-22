@@ -1266,10 +1266,11 @@ $('#nt-warn').addEventListener('click',async e=>{const b=e.target.closest('butto
   renderNotes();renderTop();return}});
 $('#nt-done').addEventListener('click',async e=>{const b=e.target.closest('[data-wundo]');if(!b||!canWrite)return;e.stopPropagation();const[id,k]=b.dataset.wundo.split('|');await wUndo(id,k);renderNotes();renderTop()});
 let ppEdit=null;   // initials being edited, '+' = adding, null = none
-function renderEm(){const f=$('#em-form');if(ppEdit!==null&&f.contains(document.activeElement))return;const em=(rem&&rem.emails)||{},nm=(rem&&rem.names)||{},ps=people();
+function renderEm(){const f=$('#em-form');if(ppEdit!==null&&f.contains(document.activeElement))return;const dr=ppEdit!==null&&$('#pp-ini')?{i:$('#pp-ini').value,n:$('#pp-nm').value,e:$('#pp-em').value,k:ppEdit}:null;const em=(rem&&rem.emails)||{},nm=(rem&&rem.names)||{},ps=people();
  const ed=(p,e)=>`<div class="pprow ed"><label>Initials<input id="pp-ini" maxlength="4" autocomplete="off" value="${esc(p)}" placeholder="e.g. JD" style="text-transform:uppercase"></label><label class="ppe">Name<input id="pp-nm" maxlength="60" autocomplete="off" value="${esc(nm[p]||'')}" placeholder="Jane Doe"></label><label class="ppe">Email (optional)<input id="pp-em" type="email" autocomplete="off" value="${esc(e||'')}" placeholder="name@example.com"></label><span class="ppb"><button type="button" class="pri" data-ppsave="${esc(p||'+')}">${p?'Save':'Add'}</button><button type="button" data-ppx="1">Cancel</button></span></div>`;
  $('#pp-top').innerHTML=ppEdit==='+'?ed('',''):`<button type="button" class="pri" data-ppedit="+">＋ Add person</button>`;
  $('#em-people').innerHTML=ps.map(p=>ppEdit===p?ed(p,em[p]):`<div class="pprow">${chip(p)}<span class="ppm">${nm[p]?'<b>'+esc(nm[p])+'</b> · ':''}${em[p]?esc(em[p]):'<span class="sub">no email</span>'}</span><span class="ppb"><button type="button" data-ppedit="${esc(p)}" aria-label="Edit ${esc(p)}">✏️ Edit</button><button type="button" class="ppdel" data-ppdel="${esc(p)}" aria-label="Remove ${esc(p)}">🗑 Remove</button></span></div>`).join('')||'<p class="sub">Nobody yet.</p>';
+ if(dr&&dr.k===ppEdit&&$('#pp-ini')){$('#pp-ini').value=dr.i;$('#pp-nm').value=dr.n;$('#pp-em').value=dr.e}
  const n=ps.length;$('#nt-emc').textContent=n+' '+(n===1?'person':'people');f.querySelectorAll('input,button').forEach(x=>x.disabled=!canWrite)}
 const ppMsg=(t,bad)=>{const m=$('#pp-msg');m.textContent=t;m.className='sub'+(bad?' bad':'')};
 const remBase=()=>({...(rem||{}),team:[...((rem&&rem.team)||[])],emails:{...((rem&&rem.emails)||{})},names:{...((rem&&rem.names)||{})},gone:[...((rem&&rem.gone)||[])]});
@@ -1412,7 +1413,8 @@ const loadReqs=s=>{reqs=s.docs.map(x=>{const v=x.data()||{};return{id:x.id,type:
 // ---------- reminder settings (settings/remind); the Google script sends the emails
 const EMRE=/^[^\s@,;]+@[^\s@,;]+\.[^\s@,;]+$/;
 const hourOpts=(sel,from,to,v)=>{sel.innerHTML=Array.from({length:to-from+1},(_,i)=>from+i).map(h=>`<option value="${h}"${h===v?' selected':''}>${h<12?h+' am':h===12?'12 pm':(h-12)+' pm'}</option>`).join('')};
-function renderRem(){const f=$('#rm-form');if(f.contains(document.activeElement))return;
+let rmDirty=false;
+function renderRem(){const f=$('#rm-form');if(f.contains(document.activeElement)||rmDirty)return;
  const r={on:false,morning:true,check:true,alerts:true,swaps:true,mHour:7,cHour:14,emails:{},supervisor:'',...rem};
  $('#rm-on').checked=r.on===true;
  $('#rm-morning').checked=r.morning!==false;$('#rm-check').checked=r.check!==false;$('#rm-alerts').checked=r.alerts!==false;$('#rm-swaps').checked=r.swaps!==false;
@@ -1422,13 +1424,14 @@ function renderRem(){const f=$('#rm-form');if(f.contains(document.activeElement)
 $('#rm-goem').addEventListener('click',()=>{showView('more');showTab('people')});
 $('#rm-on').addEventListener('change',()=>$('#rm-opts').classList.toggle('off',!$('#rm-on').checked));
 const loadRem=s=>{const v=s.exists?s.data():null;rem=v&&typeof v==='object'?v:{};renderRem();renderNotes();render()};
+$('#rm-form').addEventListener('input',()=>{rmDirty=true});$('#rm-form').addEventListener('change',()=>{rmDirty=true});
 $('#rm-form').addEventListener('submit',async e=>{e.preventDefault();if(!canWrite)return;const m=$('#rm-msg'),emails={},bad=[];
  Object.assign(emails,rem.emails||{});
  const sup=$('#rm-sup').value.split(/[,;\s]+/).filter(Boolean),badS=sup.filter(x=>!EMRE.test(x)),tm=$('#rm-teams').value.trim();if(tm&&!EMRE.test(tm))badS.push('the Teams channel');
  if(bad.length||badS.length){m.textContent='Check the email for '+[...bad,...badS].join(', ')+'.';m.className='sub bad';return}
  const v={...rem,on:$('#rm-on').checked,morning:$('#rm-morning').checked,check:$('#rm-check').checked,alerts:$('#rm-alerts').checked,swaps:$('#rm-swaps').checked,mHour:+$('#rm-mh').value,cHour:+$('#rm-ch').value,supervisor:sup.join(', '),emails,teams:tm,doneMsg:$('#rm-done').checked,lHour:+$('#rm-lh').value};
  document.activeElement?.blur();rem=v;
- try{await db.doc('settings/remind').set(v);m.textContent=v.on?'Saved. Email reminders are on.':'Saved. Email reminders are off.';m.className='sub'}catch(x){m.textContent='Could not save. Try again.';m.className='sub bad'}});
+ try{await db.doc('settings/remind').set(v);rmDirty=false;m.textContent=v.on?'Saved. Email reminders are on.':'Saved. Email reminders are off.';m.className='sub'}catch(x){m.textContent='Could not save. Try again.';m.className='sub bad'}});
 $('#rm-test').addEventListener('click',async()=>{const m=$('#rm-msg');if(!window.nmrCall){m.textContent='Test emails work on the live site only.';return}
  m.textContent='Sending…';m.className='sub';
  try{const r=await window.nmrCall('testMail');m.textContent=r&&r.to?'Sent to '+r.to+'. Check the inbox (and spam).':'No supervisor email saved yet. Add one and tap Save first.';m.className=r&&r.to?'sub':'sub bad'}
@@ -2415,7 +2418,8 @@ async function macCheck(ask){if(!macH)return false;if(!window.__macLinked){windo
 if(MFOK)idb('get').then(h=>{if(h){macH=h;macCheck(false)}}).catch(()=>{});
 setInterval(()=>{if(macH&&!document.hidden)macCheck(false)},120000);document.addEventListener('visibilitychange',()=>{if(macH&&!document.hidden)macCheck(false)});
 function extPending(){const c=curExt();if(!c||c.hash===ext.seen)return 0;try{const f=readFile(parseCSV(c.csv));if(!f)return 0;const p=planImport(f);return p.ch.length+p.aw.length}catch(x){return 0}}
-function renderExt(){const u=$('#ex-url');if(u&&document.activeElement!==u)u.value=ext.url||'';const l=ext.last||{},n=extPending(),c=curExt();
+let exDirty=false;
+function renderExt(){const u=$('#ex-url');if(u&&!exDirty&&document.activeElement!==u)u.value=ext.url||'';const l=ext.last||{},n=extPending(),c=curExt();
  const rv=n?` · <b>${n} change${n>1?'s':''} to review</b> <button type="button" class="lnkb" data-extrev="1">Review ›</button>`:'';
  $('#ex-st').innerHTML=window.__macLinked?'':(ext.url||l.at)?`Roster file: ${l.at?'checked '+hm(l.at)+(l.ok?' ✓':` · <span class="bad">${esc(l.err||'could not read it')}</span>`):'not checked yet'}${extF&&extF.at?' · last changed '+hm(extF.at):''}${rv}`:'';
  const b=$('#exbar');b.hidden=!n;
@@ -2429,7 +2433,8 @@ $('#exbar').addEventListener('click',extReview);
 document.addEventListener('click',e=>{if(e.target.closest('[data-extrev]'))extReview()});
 const driveCsv=u=>{let m=/docs\.google\.com\/spreadsheets\/d\/([\w-]+)/.exec(u);if(m){const g=/[#&?]gid=(\d+)/.exec(u);return'https://docs.google.com/spreadsheets/d/'+m[1]+'/export?format=csv'+(g?'&gid='+g[1]:'')}
  m=/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=download&)?id=)([\w-]+)/.exec(u);if(m)return'https://drive.google.com/uc?export=download&id='+m[1];return u};
-$('#ex-save').addEventListener('click',async()=>{const m=$('#ex-st'),u=driveCsv($('#ex-url').value.trim());$('#ex-url').value=u;if(u&&!/^https:\/\//.test(u)){m.textContent='Paste the whole link, starting with https://';return}
+$('#ex-url').addEventListener('input',()=>{exDirty=true});
+$('#ex-save').addEventListener('click',async()=>{exDirty=false;const m=$('#ex-st'),u=driveCsv($('#ex-url').value.trim());$('#ex-url').value=u;if(u&&!/^https:\/\//.test(u)){m.textContent='Paste the whole link, starting with https://';return}
  m.textContent='Saving…';try{await db.doc('settings/ext').set({...ext,url:u});ext={...ext,url:u}}catch(x){m.textContent='Could not save. Try again.';return}
  if(!u){m.textContent='Link removed: the file is no longer checked.';return}
  if(!window.nmrCall){m.textContent='Saved.';return}
